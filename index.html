@@ -401,6 +401,15 @@
             transform: translateX(5px);
         }
 
+        /* NEW DASHBOARD BUTTON */
+        .btn-dashboard-stack:hover {
+            background: linear-gradient(135deg, #0284c7, #3b82f6);
+            border-color: #38bdf8;
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(56, 189, 248, 0.5);
+            transform: translateX(5px);
+        }
+
         .btn-writing-income-stack:hover {
             background: linear-gradient(135deg, #059669, #d97706);
             border-color: #34d399;
@@ -676,13 +685,13 @@
             animation: fadeInModal 0.25s ease forwards;
         }
 
-        /* WIDENED RESPONSIVE CONTAINER (From Left to Right) */
+        /* WIDENED RESPONSIVE CONTAINER */
         .portal-modal-box {
             background: #0f172a;
             border: 1px solid var(--border-panel);
             border-radius: 26px;
             width: 100%;
-            max-width: 900px; /* WIDE DESKTOP WIDTH */
+            max-width: 900px;
             padding: 38px 46px;
             box-shadow: 0 30px 70px rgba(0,0,0,0.9);
             position: relative;
@@ -732,7 +741,6 @@
             margin-bottom: 26px;
         }
 
-        /* 2-Column Responsive Layout */
         .form-grid-two {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1034,37 +1042,43 @@
                 <span class="arrow-symbol">➔</span>
             </button>
 
-            <!-- 4. WRITING AND USD INCOME -->
+            <!-- 4. NEW: DASHBOARD -->
+            <a href="https://sites.google.com/view/usdpoound-income/video-lecture" target="_blank" class="btn-stack-action btn-dashboard-stack">
+                <span class="icon-label">💻 DASHBOARD</span>
+                <span class="arrow-symbol">➔</span>
+            </a>
+
+            <!-- 5. WRITING AND USD INCOME -->
             <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" class="btn-stack-action btn-writing-income-stack">
                 <span class="icon-label">✍️ WRITING AND USD INCOME</span>
                 <span class="arrow-symbol">➔</span>
             </a>
 
-            <!-- 5. Market Place -->
+            <!-- 6. Market Place -->
             <a href="https://jobs.massbd.org/job-login/?redirect_to=https%3A%2F%2Fjobs.massbd.org%2F" target="_blank" class="btn-stack-action btn-marketplace-stack">
                 <span class="icon-label">💼 MARKET PLACE</span>
                 <span class="arrow-symbol">➔</span>
             </a>
 
-            <!-- 6. Make Payment -->
+            <!-- 7. Make Payment -->
             <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" class="btn-stack-action btn-pay-stack">
                 <span class="icon-label">💳 MAKE PAYMENT (পেমেন্ট পেজ)</span>
                 <span class="arrow-symbol">➔</span>
             </a>
 
-            <!-- 7. Other Training -->
+            <!-- 8. Other Training -->
             <a href="https://sites.google.com/view/ai-based-marketing-/training-list?authuser=2" target="_blank" class="btn-stack-action btn-other-stack">
                 <span class="icon-label">🎓 OTHER TRAINING</span>
                 <span class="arrow-symbol">➔</span>
             </a>
 
-            <!-- 8. AI Training -->
+            <!-- 9. AI Training -->
             <a href="https://sites.google.com/view/aibased-trainign-program/ai-automation" target="_blank" class="btn-stack-action btn-ai-stack">
                 <span class="icon-label">🤖 AI TRAINING</span>
                 <span class="arrow-symbol">➔</span>
             </a>
 
-            <!-- 9. DIRECT ADMIN LOGIN BUTTON ON DOCK -->
+            <!-- 10. DIRECT ADMIN LOGIN BUTTON ON DOCK -->
             <button type="button" onclick="openAdminModal()" class="btn-stack-action btn-admin-direct-dock">
                 <span class="icon-label">🛡️ DIRECT ADMIN LOGIN</span>
                 <span class="arrow-symbol">➔</span>
