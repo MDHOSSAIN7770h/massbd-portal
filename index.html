@@ -657,17 +657,17 @@
             box-shadow: 0 8px 25px rgba(245, 158, 11, 0.6);
         }
 
-        /* ---------------- MODALS (SPACIOUS WIDE DESIGN) ---------------- */
+        /* ---------------- MODALS (ULTRA WIDE FROM LEFT TO RIGHT) ---------------- */
         .portal-modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(3, 7, 18, 0.90);
-            backdrop-filter: blur(18px);
+            background: rgba(3, 7, 18, 0.92);
+            backdrop-filter: blur(20px);
             z-index: 999;
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 24px;
             overflow-y: auto;
         }
 
@@ -676,15 +676,15 @@
             animation: fadeInModal 0.25s ease forwards;
         }
 
-        /* WIDE & ELEGANT FORM CONTAINER */
+        /* WIDENED RESPONSIVE CONTAINER (From Left to Right) */
         .portal-modal-box {
             background: #0f172a;
             border: 1px solid var(--border-panel);
-            border-radius: 24px;
+            border-radius: 26px;
             width: 100%;
-            max-width: 840px; /* PROMINENT WIDE VIEW */
-            padding: 36px 40px;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+            max-width: 900px; /* WIDE DESKTOP WIDTH */
+            padding: 38px 46px;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.9);
             position: relative;
             margin: auto;
         }
@@ -700,8 +700,8 @@
             background: rgba(255, 255, 255, 0.08);
             border: none;
             color: #cbd5e1;
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             cursor: pointer;
             font-size: 18px;
@@ -712,31 +712,31 @@
         }
 
         .modal-close-cross:hover {
-            background: rgba(239, 68, 68, 0.8);
+            background: rgba(239, 68, 68, 0.85);
             color: #fff;
         }
 
         .modal-heading {
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 900;
             margin-bottom: 6px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             color: #ffffff;
         }
 
         .modal-subline {
-            font-size: 13.5px;
+            font-size: 14px;
             color: var(--text-sub);
-            margin-bottom: 24px;
+            margin-bottom: 26px;
         }
 
-        /* 2-Column Responsive Form Grid */
+        /* 2-Column Responsive Layout */
         .form-grid-two {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 16px 20px;
+            gap: 16px 24px;
         }
 
         .form-grid-full {
@@ -744,7 +744,7 @@
         }
 
         .portal-form-group {
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .portal-label {
@@ -754,12 +754,12 @@
             color: #94a3b8;
             margin-bottom: 6px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
         }
 
         .portal-input {
             width: 100%;
-            padding: 12px 16px;
+            padding: 13px 18px;
             border-radius: 12px;
             background: rgba(255, 255, 255, 0.06);
             border: 1.5px solid rgba(255, 255, 255, 0.16);
@@ -772,20 +772,20 @@
         .portal-input:focus {
             border-color: var(--brand-cyan);
             background: rgba(255, 255, 255, 0.1);
-            box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+            box-shadow: 0 0 16px rgba(6, 182, 212, 0.35);
         }
 
         .portal-btn-primary {
             width: 100%;
-            padding: 14px;
-            border-radius: 12px;
+            padding: 15px;
+            border-radius: 14px;
             background: linear-gradient(135deg, #0284c7, #2563eb);
             color: #fff;
-            font-size: 15.5px;
+            font-size: 16px;
             font-weight: 800;
             border: none;
             cursor: pointer;
-            box-shadow: 0 4px 18px rgba(37, 99, 235, 0.45);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
             transition: all 0.25s ease;
             margin-top: 14px;
         }
@@ -795,13 +795,13 @@
             transform: translateY(-2px);
         }
 
-        /* Payment Error Alert Box */
+        /* Payment Error Alert Box with Countdown */
         .payment-error-alert {
-            background: rgba(239, 68, 68, 0.12);
+            background: rgba(239, 68, 68, 0.14);
             border: 1.5px solid #ef4444;
-            border-radius: 14px;
-            padding: 18px 22px;
-            margin-top: 18px;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-top: 20px;
             display: none;
             text-align: left;
             animation: fadeInDown 0.3s ease;
@@ -810,32 +810,38 @@
         .payment-error-title {
             color: #f87171;
             font-weight: 900;
-            font-size: 16px;
+            font-size: 18px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             margin-bottom: 8px;
         }
 
         .payment-error-msg {
             color: #fca5a5;
-            font-size: 13.5px;
+            font-size: 14px;
             line-height: 1.6;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         .btn-pay-direct-alert {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             background: #10b981;
             color: #ffffff;
-            padding: 8px 16px;
+            padding: 10px 20px;
             border-radius: 10px;
             text-decoration: none;
-            font-size: 13px;
-            font-weight: 700;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+            font-size: 14px;
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .btn-pay-direct-alert:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
         }
 
         /* Admin Dashboard Components */
@@ -931,7 +937,7 @@
                 grid-template-columns: 1fr;
             }
             .portal-modal-box {
-                padding: 24px 20px;
+                padding: 24px 18px;
             }
         }
 
@@ -1140,7 +1146,7 @@
         </section>
     </main>
 
-    <!-- ---------------- MODALS (WIDE & SPACIOUS) ---------------- -->
+    <!-- ---------------- MODALS (ULTRA WIDE FROM LEFT TO RIGHT) ---------------- -->
 
     <!-- 1. Certificate Verification Modal -->
     <div class="portal-modal-overlay" id="certModal">
@@ -1160,7 +1166,7 @@
         </div>
     </div>
 
-    <!-- 2. WIDE STUDENT LOGIN & PAYMENT CONFIRMATION MODAL -->
+    <!-- 2. WIDENED STUDENT LOGIN & PAYMENT CONFIRMATION MODAL -->
     <div class="portal-modal-overlay" id="loginModal">
         <div class="portal-modal-box">
             <button class="modal-close-cross" onclick="closeLoginModal()">✕</button>
@@ -1169,33 +1175,33 @@
 
             <form onsubmit="handleStudentLogin(event)">
                 <div class="form-grid-two">
-                    <!-- Name -->
+                    <!-- Column 1: Full Name -->
                     <div class="portal-form-group">
-                        <label class="portal-label">আপনার নাম (Full Name)</label>
+                        <label class="portal-label">আপনার নাম (FULL NAME)</label>
                         <input type="text" id="stuName" class="portal-input" placeholder="e.g. Abdullah Al Mamun" required>
                     </div>
 
-                    <!-- Email -->
+                    <!-- Column 2: Registered Email -->
                     <div class="portal-form-group">
-                        <label class="portal-label">ইমেইল এড্রেস (Registered Email)</label>
+                        <label class="portal-label">ইমেইল এড্রেস (REGISTERED EMAIL)</label>
                         <input type="email" id="stuEmail" class="portal-input" placeholder="name@example.com" required>
                     </div>
 
-                    <!-- Phone -->
+                    <!-- Column 1: Mobile -->
                     <div class="portal-form-group">
-                        <label class="portal-label">মোবাইল নম্বর (Phone / Bkash / Nagad)</label>
+                        <label class="portal-label">মোবাইল নম্বর (PHONE / BKASH / NAGAD)</label>
                         <input type="tel" id="stuPhone" class="portal-input" placeholder="017XXXXXXXX" required>
                     </div>
 
-                    <!-- TrxID -->
+                    <!-- Column 2: TrxID -->
                     <div class="portal-form-group">
-                        <label class="portal-label">পেমেন্ট মেথড ও ট্রানজেকশন আইডি (TrxID)</label>
+                        <label class="portal-label">পেমেন্ট মেথড ও ট্রানজেকশন আইডি (TRXID)</label>
                         <input type="text" id="stuTrxId" class="portal-input" placeholder="e.g. Bkash TrxID: 9X7F2..." required>
                     </div>
 
-                    <!-- Paid Amount (Full Width) -->
+                    <!-- Full Width: Paid Amount -->
                     <div class="portal-form-group form-grid-full">
-                        <label class="portal-label">পরিশোধিত টাকার পরিমাণ (Paid Amount - BDT)</label>
+                        <label class="portal-label">পরিশোধিত টাকার পরিমাণ (PAID AMOUNT - BDT)</label>
                         <input type="number" id="stuPaidAmount" class="portal-input" placeholder="e.g. 18500 অথবা কিস্তির পরিমাণ" min="500" required>
                     </div>
                 </div>
@@ -1203,17 +1209,20 @@
                 <button type="submit" class="portal-btn-primary">লগইন ও ড্যাশবোর্ডে প্রবেশ করুন</button>
             </form>
 
-            <!-- Verification Failure Alert -->
+            <!-- Verification Failure Alert & Auto-Redirect Notice -->
             <div class="payment-error-alert" id="paymentAlertBox">
                 <div class="payment-error-title">
                     ⚠️ Your Payment is not Verified
                 </div>
                 <div class="payment-error-msg" id="paymentAlertText">
-                    আপনার পেমেন্ট রেকর্ড ক্লাউড ডেটাবেসে যুক্ত হয়েছে, কিন্তু এখনও অ্যাডমিন কর্তৃক অনুমোদিত (Verified) হয়নি। অনুগ্রহ করে অ্যাডমিন ভেরিফিকেশনের জন্য অপেক্ষা করুন।
+                    আপনার পেমেন্ট রেকর্ড এখনও অ্যাডমিন কর্তৃক অনুমোদিত হয়নি। অনুগ্রহ করে কোর্স ফি পরিশোধ সম্পন্ন করুন। আপনাকে স্বয়ংক্রিয়ভাবে পেমেন্ট পেজে রিডাইরেক্ট করা হচ্ছে...
                 </div>
-                <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" class="btn-pay-direct-alert">
-                    💳 ফি পরিশোধ করুন (Pay Now)
-                </a>
+                <div style="display:flex; align-items:center; gap: 12px; flex-wrap: wrap;">
+                    <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" class="btn-pay-direct-alert">
+                        💳 এখনই ফি পরিশোধ করুন (Pay Now)
+                    </a>
+                    <span id="countdownText" style="font-size: 13px; color: #fde047; font-weight:700;">রিডাইরেক্ট হচ্ছে...</span>
+                </div>
             </div>
         </div>
     </div>
@@ -1225,8 +1234,8 @@
             
             <!-- Auth Guard -->
             <div id="adminAuthSection">
-                <div class="modal-heading">🛡️ ADMIN DIRECT LOGIN PANEL</div>
-                <div class="modal-subline">সিস্টেম কনট্রোল ও ফিন্যান্সিয়াল ভেরিফিকেশনে মাস্টার পাসওয়ার্ড দিন</div>
+                <div class="modal-heading" style="justify-content: center;">🛡️ ADMIN DIRECT LOGIN PANEL</div>
+                <div class="modal-subline" style="text-align: center;">সিস্টেম কনট্রোল ও ফিন্যান্সিয়াল ভেরিফিকেশনে মাস্টার পাসওয়ার্ড দিন</div>
                 <div class="portal-form-group" style="max-width: 480px; margin: 0 auto 15px;">
                     <label class="portal-label">মাস্টার পাসওয়ার্ড (ADMIN PASSWORD)</label>
                     <input type="password" id="adminPassInput" class="portal-input" placeholder="পাসওয়ার্ড লিখুন..." autofocus onkeydown="if(event.key==='Enter') checkAdminPassword()">
@@ -1310,12 +1319,8 @@
 
     <!-- ---------------- UNIVERSAL SYNC & LOGIC CONTROLLERS ---------------- -->
     <script>
-        // ==========================================
-        // UNIVERSAL CLOUD STORAGE ENGINE
-        // (Free cloud sync endpoint ensuring all devices sync instantly)
-        // ==========================================
         const CLOUD_SYNC_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/students.json";
-
+        const PAYMENT_GATEWAY_URL = "https://sites.google.com/view/massbd-payment/payment?authuser=1";
         const STANDARD_COURSE_FEE = 18500;
 
         // Notification Drawer Toggle
@@ -1364,7 +1369,7 @@
         }
 
         // ==========================================
-        // ROBUST STUDENT REGISTRATION & PAYMENT AUDIT
+        // ROBUST STUDENT REGISTRATION & PAYMENT REDIRECTION
         // ==========================================
         async function handleStudentLogin(e) {
             e.preventDefault();
@@ -1376,8 +1381,8 @@
             const timestamp = new Date().toLocaleString();
             const alertBox = document.getElementById('paymentAlertBox');
             const alertText = document.getElementById('paymentAlertText');
+            const countdownText = document.getElementById('countdownText');
 
-            // 1. Fetch live cloud data first to verify against admin edits
             let records = await fetchCloudRecords();
             let existingIndex = records.findIndex(r => r.email === email || r.phone === phone);
 
@@ -1409,16 +1414,30 @@
             // Save both to Cloud & Local Storage
             await syncToCloud(records);
 
-            // Redirection logic: ONLY if status is verified
+            // Redirection logic
             if (record.status === 'VERIFIED') {
                 alertBox.style.display = 'none';
                 window.location.href = "https://sites.google.com/view/marketing-traingin-/income-project";
             } else {
+                // Payment is not verified -> Show Notice & AUTO REDIRECT to Payment Page
                 alertText.innerHTML = `
-                    আপনার পেমেন্ট রেকর্ড <strong>(গৃহীত: ৳${record.receivedAmount.toLocaleString()})</strong> ক্লাউড ডেটাবেসে তালিকাভুক্ত হয়েছে।<br>
-                    <strong>বর্তমান স্ট্যাটাস:</strong> অ্যাডমিন কর্তৃক ভেরিফিকেশন প্রক্রিয়াধীন। অ্যাডমিন অনুমোদন করার সাথে সাথে যে কোনো ডিভাইস থেকে আপনি ক্লাসরুমে প্রবেশ করতে পারবেন।
+                    আপনার পেমেন্ট রেকর্ড <strong>(গৃহীত: ৳${record.receivedAmount.toLocaleString()})</strong> ক্লাউড ডেটাবেসে তালিকাভুক্ত হয়েছে, কিন্তু এখনও অ্যাডমিন কর্তৃক অনুমোদিত হয়নি।<br>
+                    <strong>অনুগ্রহ করে কোর্স ফি পরিশোধ সম্পন্ন করুন। আপনাকে স্বয়ংক্রিয়ভাবে পেমেন্ট পেজে রিডাইরেক্ট করা হচ্ছে...</strong>
                 `;
                 alertBox.style.display = 'block';
+
+                let secondsLeft = 3;
+                countdownText.innerText = `পেমেন্ট পেজে রিডাইরেক্ট হচ্ছে (${secondsLeft}s)...`;
+
+                const interval = setInterval(() => {
+                    secondsLeft--;
+                    if (secondsLeft > 0) {
+                        countdownText.innerText = `পেমেন্ট পেজে রিডাইরেক্ট হচ্ছে (${secondsLeft}s)...`;
+                    } else {
+                        clearInterval(interval);
+                        window.location.href = PAYMENT_GATEWAY_URL;
+                    }
+                }, 1000);
             }
         }
 
@@ -1545,12 +1564,9 @@
             }
         }
 
-        // ==========================================
-        // CLOUD & LOCAL STORAGE SYNC HELPERS
-        // ==========================================
+        // Cloud & Local Sync Helpers
         async function fetchCloudRecords() {
             try {
-                // Try fetching live cloud records
                 const res = await fetch(CLOUD_SYNC_ENDPOINT);
                 if (res.ok) {
                     const data = await res.json();
@@ -1562,7 +1578,6 @@
             } catch (err) {
                 console.warn("Cloud sync offline fallback:", err);
             }
-            // Fallback to local
             return JSON.parse(localStorage.getItem('MASSBD_LOGIN_SPREADSHEET') || '[]');
         }
 
