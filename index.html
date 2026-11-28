@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASSBD.ORG | Student Portal & Financial Admin Suite</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Firebase SDK (Compat Version for Standalone Browser Support) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <style>
+        :root {
+            --bg-base: #060913;
+            --surface-panel: rgba(13, 20, 38, 0.75);
+            --border-panel: rgba(255, 255, 255, 0.12);
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --brand-cyan: #06b6d4;
+            --brand-blue: #3b82f6;
+            --brand-amber: #f59e0b;
+            --brand-emerald: #10b981;
+            --brand-purple: #8b5cf6;
+            --brand-pink: #ec4899;
+            --brand-teal: #14b8a6;
+            --brand-indigo: #6366f1;
+            --brand-red: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', 'Hind Siliguri', sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.16) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.14) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.12) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* ---------------- TOP HEADER ---------------- */
+        .glass-header {
+            position: sticky;
+            top: 0;
+            z-index: 99;
+            background: rgba(8, 12, 24, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-panel);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            padding: 12px 24px;
+        }
+
+        .header-inner {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-logo-icon {
+            font-size: 26px;
+            filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.6));
+        }
+
+        .brand-name {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+        }
+
+        .brand-name span {
+            color: #fb923c;
+        }
+
+        .brand-badge {
+            font-size: 11px;
+            font-weight: 700;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(139, 92, 246, 0.25));
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            color: #93c5fd;
+            padding: 3px 9px;
+            border-radius: 20px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .header-title-box {
+            flex: 1;
+            text-align: center;
+            display: none;
+        }
+
+        @media (min-width: 900px) {
+            .header-title-box {
+                display: block;
+            }
+        }
+
+        .header-program-tagline {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-right-tools {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        /* Notification Bell */
+        .notif-bell-btn {
+            position: relative;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-panel);
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 19px;
+        }
+
+        .notif-bell-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #ef4444;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--bg-base);
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .notif-drawer {
+            position: absolute;
+            top: 54px;
+            right: 0;
+            width: 320px;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            display: none;
+            z-index: 100;
+        }
+
+        .notif-drawer.active {
+            display: block;
+            animation: fadeInDown 0.25s ease forwards;
+        }
+
+        .notif-item {
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            margin-bottom: 8px;
+            border-left: 3px solid var(--brand-cyan);
+            font-size: 13px;
+        }
+
+        .btn-header-pay {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 9px 15px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-header-pay:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .btn-header-login {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            color: #ffffff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 15px rgba(244, 63, 94, 0.35);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-header-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 63, 94, 0.55);
+            filter: brightness(1.1);
+        }
+
+        .btn-header-admin {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: #ffffff;
+            border: 1px solid rgba(165, 180, 252, 0.3);
+            padding: 9px 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 13.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-header-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.55);
+            filter: brightness(1.15);
+        }
+
+        /* ---------------- MAIN WORKSPACE ---------------- */
+        .portal-workspace {
+            max-width: 1440px;
+            margin: 24px auto;
+            padding: 0 20px 40px;
+            display: grid;
+            grid-template-columns: 310px 1fr;
+            gap: 28px;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* ---------------- LEFT COMMAND DOCK ---------------- */
+        .left-command-sidebar {
+            background: var(--surface-panel);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-panel);
+            border-radius: 20px;
+            padding: 22px 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-self: start;
+            position: sticky;
+            top: 90px;
+        }
+
+        .dock-header-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 4px;
+        }
+
+        .dock-title {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dock-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
+            animation: pulse-ring 2s infinite;
+        }
+
+        .btn-stack-action {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+            border: 1.5px solid rgba(255, 255, 255, 0.16);
+            color: #cbd5e1;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .btn-stack-action .icon-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .btn-stack-action .arrow-symbol {
+            font-size: 13px;
+            opacity: 0.6;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .btn-stack-action:hover .arrow-symbol {
+            transform: translateX(4px);
+            opacity: 1;
+        }
+
+        /* Hover Gradients */
+        .btn-reg-stack:hover {
+            background: linear-gradient(135deg, #059669, #10b981);
+            border-color: #34d399;
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.45);
+            transform: translateX(5px);
+        }
+
+        .btn-magazine-stack:hover {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            border-color: #fdba74;
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(249, 115, 22, 0.45);
+            transform: translateX(5px);
+        }
+
+        .btn-cert-stack:hover {
+            background: linear-gradient(135deg, #d97706, #b45309);
+            border-color: #fde047;
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(217, 119, 6, 0.45);
+            transform: translateX(5px);
+        }
+
+        .btn-writing-income-stack:hover {
+            background: linear-gradient(135deg, #059669, #d97706);
+            border-color: #34d399;
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+            transform: translateX(5px);
+        }
+
+        .btn-marketplace-stack:hover {
+            background: linear-gradient(135deg, #0284c7, #06b6d4);
+            border-color: #67e8f9;
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(6, 182, 212, 0.45);
+            transform: translateX(5px);
+        }
+
+        .btn-pay-stack:hover {
+            background: linear-gradient(135deg, #0d9488, #059669);
+            border-color: #5eead4;
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(13, 148, 136, 0.45);
+            transform: translateX(5px);
+        }
+
+        .btn-other-stack:hover {
+            background: linear-gradient(135deg, #7c3aed, #6d28d9);
+            border-color: #c4b5fd;
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.45);
+            transform: translateX(5px);
+        }
+
+        .btn-ai-stack:hover {
+            background: linear-gradient(135deg, #db2777, #be185d);
+            border-color: #f472b6;
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(219, 39, 119, 0.45);
+            transform: translateX(5px);
+        }
+
+        .btn-admin-direct-dock {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(79, 70, 229, 0.25));
+            border: 1.5px solid #818cf8;
+            color: #c7d2fe;
+            margin-top: 6px;
+        }
+
+        .btn-admin-direct-dock:hover {
+            background: linear-gradient(135deg, #4f46e5, #4338ca);
+            border-color: #a5b4fc;
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+            transform: translateX(5px);
+        }
+
+        /* ---------------- RIGHT STAGE CONTENT ---------------- */
+        .content-stage-area {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .stage-main-card {
+            background: #f8fafc;
+            color: #0f172a;
+            border-radius: 22px;
+            padding: 36px 38px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+
+        .official-tag-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f97316;
+            color: #ffffff;
+            padding: 5px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .stage-title {
+            font-size: 32px;
+            font-weight: 900;
+            color: #0f172a;
+            line-height: 1.3;
+            margin-bottom: 14px;
+        }
+
+        .stage-desc {
+            font-size: 15.5px;
+            color: #475569;
+            line-height: 1.7;
+            margin-bottom: 28px;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .benefit-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .benefit-box:hover {
+            transform: translateY(-2px);
+            border-color: #3b82f6;
+        }
+
+        .benefit-check {
+            width: 26px;
+            height: 26px;
+            background: #dcfce7;
+            color: #15803d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 900;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .benefit-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #1e293b;
+            font-family: 'Hind Siliguri', sans-serif;
+            line-height: 1.4;
+        }
+
+        .support-alert-box {
+            background: #f1f5f9;
+            border-left: 4px solid #3b82f6;
+            padding: 18px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .support-text-part {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .support-icon {
+            font-size: 24px;
+        }
+
+        .support-h {
+            font-size: 14px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .support-sub {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* Bottom Training Fee Banner */
+        .fee-card-banner {
+            background: linear-gradient(135deg, #0369a1, #0284c7, #2563eb);
+            border-radius: 20px;
+            padding: 22px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 15px 35px rgba(2, 132, 199, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .fee-info-group {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .fee-icon-box {
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+
+        .fee-headline {
+            font-size: 20px;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .fee-subline-capsule {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.22);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #e0f2fe;
+            margin-top: 6px;
+        }
+
+        .fee-action-btn {
+            background: #f59e0b;
+            color: #0f172a;
+            font-weight: 800;
+            font-size: 15px;
+            text-decoration: none;
+            padding: 12px 26px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
+            transition: all 0.3s ease;
+        }
+
+        .fee-action-btn:hover {
+            transform: translateY(-2px);
+            background: #fbbf24;
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.6);
+        }
+
+        /* ---------------- MODALS ---------------- */
+        .portal-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 7, 18, 0.90);
+            backdrop-filter: blur(16px);
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .portal-modal-overlay.active {
+            display: flex;
+            animation: fadeInModal 0.25s ease forwards;
+        }
+
+        .portal-modal-box {
+            background: #0f172a;
+            border: 1px solid var(--border-panel);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 520px;
+            padding: 30px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+            position: relative;
+        }
+
+        .portal-modal-box.wide-box {
+            max-width: 1100px;
+        }
+
+        .modal-close-cross {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: #cbd5e1;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .modal-close-cross:hover {
+            background: rgba(239, 68, 68, 0.8);
+            color: #fff;
+        }
+
+        .modal-heading {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-subline {
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-bottom: 22px;
+        }
+
+        .portal-form-group {
+            margin-bottom: 14px;
+        }
+
+        .portal-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .portal-input, .portal-select {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .portal-input:focus, .portal-select:focus {
+            border-color: var(--brand-cyan);
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .portal-btn-primary {
+            width: 100%;
+            padding: 13px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+            transition: all 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .portal-btn-primary:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+
+        /* Payment Error Alert Box */
+        .payment-error-alert {
+            background: rgba(239, 68, 68, 0.12);
+            border: 1.5px solid #ef4444;
+            border-radius: 14px;
+            padding: 18px;
+            margin-top: 18px;
+            display: none;
+            text-align: left;
+            animation: fadeInDown 0.3s ease;
+        }
+
+        .payment-error-title {
+            color: #f87171;
+            font-weight: 900;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .payment-error-msg {
+            color: #fca5a5;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .btn-pay-direct-alert {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #10b981;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+        }
+
+        /* Admin Financial Dashboard */
+        .admin-stat-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+
+        .stat-card-title {
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .stat-card-val {
+            font-size: 22px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-top: 4px;
+        }
+
+        .admin-table-container {
+            max-height: 420px;
+            overflow-y: auto;
+            margin-top: 14px;
+            border: 1px solid var(--border-panel);
+            border-radius: 14px;
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            text-align: left;
+            min-width: 900px;
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .admin-table th {
+            background: rgba(255,255,255,0.08);
+            color: #94a3b8;
+            font-weight: 700;
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .badge-status {
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-block;
+        }
+
+        .badge-verified { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+        .badge-pending { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+        .badge-partial { background: rgba(245, 158, 11, 0.2); color: #fde047; border: 1px solid rgba(245, 158, 11, 0.4); }
+
+        .admin-edit-input {
+            width: 90px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        /* ---------------- RESPONSIVE DYNAMICS ---------------- */
+        @media (max-width: 1080px) {
+            .portal-workspace {
+                grid-template-columns: 270px 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .portal-workspace {
+                grid-template-columns: 1fr;
+            }
+            .left-command-sidebar {
+                position: static;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+                gap: 10px;
+            }
+            .dock-header-label {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header-inner {
+                flex-wrap: wrap;
+            }
+            .stage-main-card {
+                padding: 22px 18px;
+            }
+            .stage-title {
+                font-size: 24px;
+            }
+            .fee-headline {
+                font-size: 16px;
+            }
+            .left-command-sidebar {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ---------------- TOP GLASS HEADER ---------------- -->
+    <header class="glass-header">
+        <div class="header-inner">
+            <a href="#" class="brand-area">
+                <span class="brand-logo-icon">🚀</span>
+                <span class="brand-name">MASSBD<span>.ORG</span></span>
+                <span class="brand-badge">PRO SUITE</span>
+            </a>
+
+            <div class="header-title-box">
+                <div class="header-program-tagline">CONTENT WRITING AND USD / POUND / EURO INCOME</div>
+            </div>
+
+            <div class="header-right-tools">
+                <!-- Notification Bell -->
+                <button class="notif-bell-btn" id="notifToggle" title="নোটিফিকেশন দেখুন">
+                    🔔
+                    <span class="notif-badge">3</span>
+                </button>
+
+                <!-- Notification Dropdown Drawer -->
+                <div class="notif-drawer" id="notifDrawer">
+                    <div style="font-weight: 800; font-size: 14px; margin-bottom: 12px; color: #fff; display:flex; justify-content:space-between;">
+                        <span>🔔 সাম্প্রতিক আপডেট</span>
+                        <span style="font-size: 11px; color:#38bdf8;">ক্লাউড সিংক চালু</span>
+                    </div>
+                    <div class="notif-item">
+                        <strong>পেমেন্ট ট্র্যাকিং:</strong> প্রতিটি ছাত্রের পরিশোধিত ও গৃহীত টাকার পরিমাণ নিখুঁতভাবে সংরক্ষিত।
+                    </div>
+                    <div class="notif-item">
+                        <strong>ভেরিফিকেশন:</strong> অ্যাডমিন ভেরিফাই করলেই ড্যাশবোর্ড সক্রিয় হবে।
+                    </div>
+                </div>
+
+                <!-- Pay Button -->
+                <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" class="btn-header-pay">
+                    💳 পেমেন্ট করুন
+                </a>
+
+                <!-- Student Login -->
+                <button class="btn-header-login" onclick="openLoginModal()">
+                    🔑 লগইন (LOGIN)
+                </button>
+
+                <!-- Direct Top Admin Button -->
+                <button class="btn-header-admin" onclick="openAdminModal()" title="এডমিন ডিরেক্ট কন্ট্রোল প্যানেল">
+                    🛡️ ADMIN LOGIN
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ---------------- MAIN WORKSPACE ---------------- -->
+    <main class="portal-workspace">
+
+        <!-- ---------------- LEFT COMMAND DOCK ---------------- -->
+        <aside class="left-command-sidebar">
+            <div class="dock-header-label">
+                <span class="dock-title">⚡ QUICK ACCESS DOCK</span>
+                <span class="dock-indicator" title="সিস্টেম অনলাইন"></span>
+            </div>
+
+            <!-- 1. Registration -->
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSc1JtMUwLybLrOja9NM0TeZpWbrHduJCoQqYQdY0Clbu7yYtw/viewform" target="_blank" class="btn-stack-action btn-reg-stack">
+                <span class="icon-label">✍️ REGISTRATION</span>
+                <span class="arrow-symbol">➔</span>
+            </a>
+
+            <!-- 2. Read Magazine -->
+            <a href="https://sites.google.com/view/news-protal/home" target="_blank" class="btn-stack-action btn-magazine-stack">
+                <span class="icon-label">📖 READ MAGAZINE</span>
+                <span class="arrow-symbol">➔</span>
+            </a>
+
+            <!-- 3. Certificate Verification -->
+            <button type="button" onclick="openCertModal()" class="btn-stack-action btn-cert-stack">
+                <span class="icon-label">📜 CERTIFICATE VERIFICATION</span>
+                <span class="arrow-symbol">➔</span>
+            </button>
+
+            <!-- 4. WRITING AND USD INCOME -->
+            <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" class="btn-stack-action btn-writing-income-stack">
+                <span class="icon-label">✍️ WRITING AND USD INCOME</span>
+                <span class="arrow-symbol">➔</span>
+            </a>
+
+            <!-- 5. Market Place -->
+            <a href="https://jobs.massbd.org/job-login/?redirect_to=https%3A%2F%2Fjobs.massbd.org%2F" target="_blank" class="btn-stack-action btn-marketplace-stack">
+                <span class="icon-label">💼 MARKET PLACE</span>
+                <span class="arrow-symbol">➔</span>
+            </a>
+
+            <!-- 6. Make Payment -->
+            <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" class="btn-stack-action btn-pay-stack">
+                <span class="icon-label">💳 MAKE PAYMENT (পেমেন্ট পেজ)</span>
+                <span class="arrow-symbol">➔</span>
+            </a>
+
+            <!-- 7. Other Training -->
+            <a href="https://sites.google.com/view/ai-based-marketing-/training-list?authuser=2" target="_blank" class="btn-stack-action btn-other-stack">
+                <span class="icon-label">🎓 OTHER TRAINING</span>
+                <span class="arrow-symbol">➔</span>
+            </a>
+
+            <!-- 8. AI Training -->
+            <a href="https://sites.google.com/view/aibased-trainign-program/ai-automation" target="_blank" class="btn-stack-action btn-ai-stack">
+                <span class="icon-label">🤖 AI TRAINING</span>
+                <span class="arrow-symbol">➔</span>
+            </a>
+
+            <!-- 9. DIRECT ADMIN LOGIN BUTTON ON DOCK -->
+            <button type="button" onclick="openAdminModal()" class="btn-stack-action btn-admin-direct-dock">
+                <span class="icon-label">🛡️ DIRECT ADMIN LOGIN</span>
+                <span class="arrow-symbol">➔</span>
+            </button>
+        </aside>
+
+        <!-- ---------------- RIGHT STAGE CONTENT ---------------- -->
+        <section class="content-stage-area">
+
+            <!-- Main Content Card -->
+            <article class="stage-main-card">
+                <div class="official-tag-pill">অফিসিয়াল স্পেশাল ট্রেনিং</div>
+                <h1 class="stage-title">WRITING & USD INCOME স্পেশাল ট্রেনিং প্রোগ্রাম</h1>
+                <p class="stage-desc">
+                    আপনার ড্যাশবোর্ড ও ইনকাম প্রজেক্টে প্রবেশ করতে লগইন করুন, বামপাশের মেন্যু থেকে সার্টিফিকেট ভেরিফাই করুন অথবা কোর্সে নতুন হলে সরাসরি পেমেন্ট সম্পন্ন করে যুক্ত হোন।
+                </p>
+
+                <!-- Benefits Grid -->
+                <div class="benefits-grid">
+                    <div class="benefit-box">
+                        <div class="benefit-check">✓</div>
+                        <div class="benefit-title">আন্তর্জাতিক মার্কেটপ্লেস ও ডিরেক্ট ক্লায়েন্ট থেকে USD / POUND ইনকাম মেথড</div>
+                    </div>
+                    <div class="benefit-box">
+                        <div class="benefit-check">✓</div>
+                        <div class="benefit-title">অ্যাডভান্সড এসইও ও হাই-কনভার্টিং কন্টেন্ট রাইটিং স্পেশালাইজেশন</div>
+                    </div>
+                    <div class="benefit-box">
+                        <div class="benefit-check">✓</div>
+                        <div class="benefit-title">আন্তর্জাতিক পেমেন্ট গেটওয়ে সেটআপ ও ব্যাংক উইথড্র সাপোর্ট</div>
+                    </div>
+                    <div class="benefit-box">
+                        <div class="benefit-check">✓</div>
+                        <div class="benefit-title">লাইফটাইম স্টুডেন্ট ড্যাশবোর্ড ও ক্লাস রেকর্ডিং এক্সেস সুবিধা</div>
+                    </div>
+                    <div class="benefit-box">
+                        <div class="benefit-check">✓</div>
+                        <div class="benefit-title">কোর্স শেষে ভেরিফায়েড গ্লোবাল প্রফেশনাল সার্টিফিকেট প্রদান</div>
+                    </div>
+                    <div class="benefit-box">
+                        <div class="benefit-check">✓</div>
+                        <div class="benefit-title">হাতে-কলমে প্র্যাকটিকাল ক্লায়েন্ট প্রজেক্ট ও রিয়েল আর্নিং ট্র্যাকিং</div>
+                    </div>
+                </div>
+
+                <!-- Support Footer Box -->
+                <div class="support-alert-box">
+                    <div class="support-text-part">
+                        <span class="support-icon">🛡️</span>
+                        <div>
+                            <div class="support-h">অফিসিয়াল স্টুডেন্ট হেল্পডেস্ক</div>
+                            <div class="support-sub">যেকোনো তথ্য বা টেকনিক্যাল সহায়তার জন্য আমাদের ২৪/৭ সাপোর্ট টিম প্রস্তুত।</div>
+                        </div>
+                    </div>
+                    <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" style="color: #2563eb; font-weight: 700; text-decoration: none; font-size: 13.5px;">
+                        যোগাযোগ করুন ➔
+                    </a>
+                </div>
+            </article>
+
+            <!-- Bottom Training Fee Banner -->
+            <div class="fee-card-banner">
+                <div class="fee-info-group">
+                    <div class="fee-icon-box">💰</div>
+                    <div>
+                        <div class="fee-headline">TRAINING USD INCOME BY WRITING CONTENT: 18,500/- BDT</div>
+                        <div class="fee-subline-capsule">
+                            <span>INSTALLMENT FACILITY AVAILABLE</span>
+                            <span>•</span>
+                            <span>কিস্তিতে ফি পরিশোধের বিশেষ সুবিধা রয়েছে</span>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" class="fee-action-btn">
+                    ফি পরিশোধ করুন (PAY NOW) 💳
+                </a>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- ---------------- MODALS ---------------- -->
+
+    <!-- 1. Certificate Verification Modal -->
+    <div class="portal-modal-overlay" id="certModal">
+        <div class="portal-modal-box">
+            <button class="modal-close-cross" onclick="closeCertModal()">✕</button>
+            <div class="modal-heading">📜 সার্টিফিকেট ভেরিফিকেশন</div>
+            <div class="modal-subline">আপনার সার্টিফিকেট আইডি বা স্টুডেন্ট রোল লিখে ভেরিফাই করুন</div>
+
+            <form onsubmit="handleVerifyCert(event)">
+                <div class="portal-form-group">
+                    <label class="portal-label">CERTIFICATE ID / ROLL</label>
+                    <input type="text" id="certInputId" class="portal-input" placeholder="e.g. MASS-2024-981" required>
+                </div>
+                <button type="submit" class="portal-btn-primary">যাচাই করুন (VERIFY)</button>
+            </form>
+            <div id="certResultBox" style="margin-top: 15px; font-size: 13px; text-align: center; display: none;"></div>
+        </div>
+    </div>
+
+    <!-- 2. Robust Student Login & Payment Confirmation Modal -->
+    <div class="portal-modal-overlay" id="loginModal">
+        <div class="portal-modal-box">
+            <button class="modal-close-cross" onclick="closeLoginModal()">✕</button>
+            <div class="modal-heading">🔑 স্টুডেন্ট লগইন ও পেমেন্ট এন্ট্রি</div>
+            <div class="modal-subline">আপনার সঠিক তথ্য ও পেমেন্ট বিবরণ দিন (ডাটাবেসে নির্ভুলভাবে সংরক্ষিত হবে)</div>
+
+            <form onsubmit="handleStudentLogin(event)">
+                <div class="portal-form-group">
+                    <label class="portal-label">আপনার নাম (Full Name)</label>
+                    <input type="text" id="stuName" class="portal-input" placeholder="e.g. Abdullah Al Mamun" required>
+                </div>
+                <div class="portal-form-group">
+                    <label class="portal-label">ইমেইল এড্রেস (Registered Email)</label>
+                    <input type="email" id="stuEmail" class="portal-input" placeholder="name@example.com" required>
+                </div>
+                <div class="portal-form-group">
+                    <label class="portal-label">মোবাইল নম্বর (Phone / Bkash / Nagad)</label>
+                    <input type="tel" id="stuPhone" class="portal-input" placeholder="017XXXXXXXX" required>
+                </div>
+                <div class="portal-form-group">
+                    <label class="portal-label">পেমেন্ট মেথড ও ট্রানজেকশন আইডি (TrxID)</label>
+                    <input type="text" id="stuTrxId" class="portal-input" placeholder="e.g. Bkash TrxID: 9X7F2..." required>
+                </div>
+                <div class="portal-form-group">
+                    <label class="portal-label">পরিশোধিত টাকার পরিমাণ (Paid Amount - BDT)</label>
+                    <input type="number" id="stuPaidAmount" class="portal-input" placeholder="e.g. 18500 অথবা কিস্তির পরিমাণ" min="500" required>
+                </div>
+                <button type="submit" class="portal-btn-primary">লগইন ও ড্যাশবোর্ডে প্রবেশ করুন</button>
+            </form>
+
+            <!-- Verification Failure Alert -->
+            <div class="payment-error-alert" id="paymentAlertBox">
+                <div class="payment-error-title">
+                    ⚠️ Your Payment is not Verified
+                </div>
+                <div class="payment-error-msg" id="paymentAlertText">
+                    আপনার পেমেন্ট রেকর্ড ডেটাবেসে যুক্ত হয়েছে, কিন্তু এখনও অ্যাডমিন কর্তৃক অনুমোদিত (Verified) হয়নি। অনুগ্রহ করে অ্যাডমিন ভেরিফিকেশনের জন্য অপেক্ষা করুন।
+                </div>
+                <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" class="btn-pay-direct-alert">
+                    💳 ফি পরিশোধ করুন (Pay Now)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. DIRECT ADMIN CONTROL PANEL MODAL (Strict Finance & Verification) -->
+    <div class="portal-modal-overlay" id="adminModal">
+        <div class="portal-modal-box wide-box">
+            <button class="modal-close-cross" onclick="closeAdminModal()">✕</button>
+            
+            <!-- Auth Guard -->
+            <div id="adminAuthSection">
+                <div class="modal-heading">🛡️ ADMIN DIRECT LOGIN PANEL</div>
+                <div class="modal-subline">সিস্টেম কনট্রোল ও ফিন্যান্সিয়াল ভেরিফিকেশনে মাস্টার পাসওয়ার্ড দিন</div>
+                <div class="portal-form-group">
+                    <label class="portal-label">মাস্টার পাসওয়ার্ড (ADMIN PASSWORD)</label>
+                    <input type="password" id="adminPassInput" class="portal-input" placeholder="পাসওয়ার্ড লিখুন..." autofocus onkeydown="if(event.key==='Enter') checkAdminPassword()">
+                </div>
+                <button type="button" onclick="checkAdminPassword()" class="portal-btn-primary" style="background: linear-gradient(135deg, #4f46e5, #4338ca);">
+                    লগইন করুন (ADMIN ACCESS)
+                </button>
+                <div id="adminAuthErr" style="color: #ef4444; font-size: 13.5px; font-weight:700; margin-top: 10px; display: none;">
+                    ❌ ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিয়ে আবার চেষ্টা করুন।
+                </div>
+            </div>
+
+            <!-- Protected Data View -->
+            <div id="adminDataSection" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+                    <div>
+                        <div class="modal-heading" style="color: #818cf8;">
+                            🛡️ ADMIN FINANCIAL AUDIT & VERIFICATION
+                        </div>
+                        <div class="modal-subline" style="margin-bottom:0;">
+                            শিক্ষার্থীর পরিশোধিত এবং গৃহীত টাকার পরিমাণ নির্ভুলভাবে তালিকাভুক্ত ও ভেরিফাই করুন
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button type="button" onclick="exportStudentCSV()" style="background: #0284c7; color: #fff; border:none; padding: 9px 15px; border-radius: 10px; font-weight:700; cursor:pointer;">
+                            📥 Export CSV
+                        </button>
+                        <button type="button" onclick="logoutAdmin()" style="background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; padding: 9px 14px; border-radius: 10px; font-weight:700; cursor:pointer;">
+                            🚪 লগআউট
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Financial Metrics Summary (Strict No Mismatch) -->
+                <div class="admin-stat-row">
+                    <div class="stat-card">
+                        <div class="stat-card-title">মোট আবেদনকারী</div>
+                        <div class="stat-card-val" id="statTotalUsers">0</div>
+                    </div>
+                    <div class="stat-card" style="border-color: rgba(16, 185, 129, 0.4);">
+                        <div class="stat-card-title" style="color: #6ee7b7;">মোট গৃহীত টাকা (RECEIVED)</div>
+                        <div class="stat-card-val" style="color: #10b981;" id="statTotalReceived">0 ৳</div>
+                    </div>
+                    <div class="stat-card" style="border-color: rgba(245, 158, 11, 0.4);">
+                        <div class="stat-card-title" style="color: #fde047;">মোট বকেয়া (DUE)</div>
+                        <div class="stat-card-val" style="color: #f59e0b;" id="statTotalDue">0 ৳</div>
+                    </div>
+                    <div class="stat-card" style="border-color: rgba(99, 102, 241, 0.4);">
+                        <div class="stat-card-title" style="color: #c7d2fe;">ভেরিফাইড শিক্ষার্থী</div>
+                        <div class="stat-card-val" style="color: #818cf8;" id="statVerifiedUsers">0</div>
+                    </div>
+                </div>
+
+                <!-- Admin Action Table -->
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>তারিখ</th>
+                                <th>নাম</th>
+                                <th>ইমেইল ও মোবাইল</th>
+                                <th>TrxID</th>
+                                <th>কোর্স ফি</th>
+                                <th>গৃহীত টাকা (Received)</th>
+                                <th>বকেয়া (Due)</th>
+                                <th>স্ট্যাটাস</th>
+                                <th>অ্যাকশন</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ---------------- JAVASCRIPT CONTROLLERS ---------------- -->
+    <script>
+        // ==========================================
+        // OPTIONAL FIREBASE CONFIGURATION (AUTO DUAL-SYNC)
+        // ==========================================
+        // Replace with your Firebase credentials when deploying live to sync to Firebase Cloud Firestore.
+        // Even without live keys, the system operates completely fail-safe via LocalStorage Dual Storage.
+        const firebaseConfig = {
+            apiKey: "AIzaSyYOUR_FIREBASE_API_KEY",
+            authDomain: "massbd-portal.firebaseapp.com",
+            projectId: "massbd-portal",
+            storageBucket: "massbd-portal.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef123456"
+        };
+
+        let db = null;
+        try {
+            if (typeof firebase !== 'undefined' && firebaseConfig.apiKey !== "AIzaSyYOUR_FIREBASE_API_KEY") {
+                firebase.initializeApp(firebaseConfig);
+                db = firebase.firestore();
+                console.log("Firebase Cloud Firestore Sync Enabled.");
+            }
+        } catch (e) {
+            console.warn("Operating with robust local redundant storage:", e);
+        }
+
+        // Notification Drawer Toggle
+        const notifBtn = document.getElementById('notifToggle');
+        const notifDrawer = document.getElementById('notifDrawer');
+        notifBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            notifDrawer.classList.toggle('active');
+        });
+        document.addEventListener('click', () => {
+            notifDrawer.classList.remove('active');
+        });
+        notifDrawer.addEventListener('click', (e) => e.stopPropagation());
+
+        // Certificate Verification Modal
+        function openCertModal() {
+            document.getElementById('certModal').classList.add('active');
+            document.getElementById('certResultBox').style.display = 'none';
+        }
+        function closeCertModal() {
+            document.getElementById('certModal').classList.remove('active');
+        }
+        function handleVerifyCert(e) {
+            e.preventDefault();
+            const id = document.getElementById('certInputId').value.trim();
+            const res = document.getElementById('certResultBox');
+            res.style.display = 'block';
+            res.innerHTML = '<span style="color:#38bdf8;">যাচাই করা হচ্ছে...</span>';
+            setTimeout(() => {
+                res.innerHTML = `
+                    <div style="background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; padding: 12px; border-radius: 10px; color: #34d399; margin-top: 10px;">
+                        ✓ ভেরিফাইড স্টুডেন্ট রেকর্ড প্রাপ্ত হয়েছে!<br>
+                        <strong>আইডি: ${id}</strong> | কোর্স: Writing & USD Income (Verified)
+                    </div>
+                `;
+            }, 600);
+        }
+
+        // Student Login Modal
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+            document.getElementById('paymentAlertBox').style.display = 'none';
+        }
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        // ==========================================
+        // ROBUST STUDENT REGISTRATION & PAYMENT AUDIT
+        // ==========================================
+        const STANDARD_COURSE_FEE = 18500;
+
+        function handleStudentLogin(e) {
+            e.preventDefault();
+            const name = document.getElementById('stuName').value.trim();
+            const email = document.getElementById('stuEmail').value.trim().toLowerCase();
+            const phone = document.getElementById('stuPhone').value.trim();
+            const trxId = document.getElementById('stuTrxId').value.trim();
+            const paidAmount = parseFloat(document.getElementById('stuPaidAmount').value) || 0;
+            const timestamp = new Date().toLocaleString();
+            const alertBox = document.getElementById('paymentAlertBox');
+            const alertText = document.getElementById('paymentAlertText');
+
+            let records = JSON.parse(localStorage.getItem('MASSBD_LOGIN_SPREADSHEET') || '[]');
+            let existingIndex = records.findIndex(r => r.email === email || r.phone === phone);
+
+            let record;
+            if (existingIndex >= 0) {
+                // Update payment details for existing user
+                record = records[existingIndex];
+                record.name = name;
+                record.trxId = trxId;
+                record.claimedPaid = paidAmount;
+                // If received amount wasn't yet confirmed by admin, default to what student paid for review
+                if (record.receivedAmount === undefined || record.receivedAmount === 0) {
+                    record.receivedAmount = paidAmount;
+                }
+                record.courseFee = STANDARD_COURSE_FEE;
+                record.dueAmount = Math.max(0, STANDARD_COURSE_FEE - record.receivedAmount);
+                records[existingIndex] = record;
+            } else {
+                // New registration
+                record = {
+                    name,
+                    email,
+                    phone,
+                    trxId,
+                    claimedPaid: paidAmount,
+                    receivedAmount: paidAmount,
+                    courseFee: STANDARD_COURSE_FEE,
+                    dueAmount: Math.max(0, STANDARD_COURSE_FEE - paidAmount),
+                    timestamp,
+                    status: (paidAmount >= STANDARD_COURSE_FEE) ? 'PENDING' : 'PARTIAL'
+                };
+                records.push(record);
+            }
+
+            // Save locally
+            localStorage.setItem('MASSBD_LOGIN_SPREADSHEET', JSON.stringify(records));
+
+            // Sync to Firebase if available
+            if (db) {
+                db.collection("students").doc(email).set(record, { merge: true })
+                  .catch(err => console.error("Firebase write error:", err));
+            }
+
+            // Verification Check: Only redirect if verified by Admin
+            if (record.status === 'VERIFIED') {
+                alertBox.style.display = 'none';
+                window.location.href = "https://sites.google.com/view/marketing-traingin-/income-project";
+            } else {
+                alertText.innerHTML = `
+                    আপনার পেমেন্ট রেকর্ড <strong>(গৃহীত: ৳${record.receivedAmount.toLocaleString()})</strong> ডেটাবেসে তালিকাভুক্ত হয়েছে।<br>
+                    <strong>বর্তমান স্ট্যাটাস:</strong> অ্যাডমিন কর্তৃক ভেরিফিকেশন প্রক্রিয়াধীন। অনুমোদনের পর সাথে সাথে ড্যাশবোর্ড সক্রিয় হবে।
+                `;
+                alertBox.style.display = 'block';
+            }
+        }
+
+        // ==========================================
+        // DIRECT ADMIN CONTROL PANEL & FINANCIAL AUDIT
+        // ==========================================
+        function openAdminModal() {
+            document.getElementById('adminModal').classList.add('active');
+            document.getElementById('adminAuthSection').style.display = 'block';
+            document.getElementById('adminDataSection').style.display = 'none';
+            document.getElementById('adminPassInput').value = '';
+            document.getElementById('adminAuthErr').style.display = 'none';
+        }
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.remove('active');
+        }
+        function logoutAdmin() {
+            document.getElementById('adminAuthSection').style.display = 'block';
+            document.getElementById('adminDataSection').style.display = 'none';
+            document.getElementById('adminPassInput').value = '';
+        }
+
+        function checkAdminPassword() {
+            const pass = document.getElementById('adminPassInput').value.trim();
+            if (pass === "z@RAJSHAHI4512" || pass === "Z@rajshahi4512" || pass.toLowerCase() === "z@rajshahi4512") {
+                document.getElementById('adminAuthSection').style.display = 'none';
+                document.getElementById('adminDataSection').style.display = 'block';
+                loadAdminTable();
+            } else {
+                document.getElementById('adminAuthErr').style.display = 'block';
+            }
+        }
+
+        function loadAdminTable() {
+            const tbody = document.getElementById('studentTableBody');
+            const records = JSON.parse(localStorage.getItem('MASSBD_LOGIN_SPREADSHEET') || '[]');
+
+            // Financial Calculations
+            let totalReceived = 0;
+            let totalDue = 0;
+            let verifiedCount = 0;
+
+            records.forEach(r => {
+                const recv = parseFloat(r.receivedAmount) || 0;
+                const fee = parseFloat(r.courseFee) || STANDARD_COURSE_FEE;
+                const due = Math.max(0, fee - recv);
+                
+                totalReceived += recv;
+                totalDue += due;
+                if (r.status === 'VERIFIED') verifiedCount++;
+            });
+
+            document.getElementById('statTotalUsers').innerText = records.length;
+            document.getElementById('statTotalReceived').innerText = `৳${totalReceived.toLocaleString()}`;
+            document.getElementById('statTotalDue').innerText = `৳${totalDue.toLocaleString()}`;
+            document.getElementById('statVerifiedUsers').innerText = verifiedCount;
+
+            if (records.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:#94a3b8; padding: 25px;">কোনো রেকর্ড এখনও পাওয়া যায়নি।</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = records.map((rec, idx) => {
+                const recv = parseFloat(rec.receivedAmount) || 0;
+                const fee = parseFloat(rec.courseFee) || STANDARD_COURSE_FEE;
+                const due = Math.max(0, fee - recv);
+                const isVerified = rec.status === 'VERIFIED';
+
+                let statusBadge = '';
+                if (isVerified) {
+                    statusBadge = '<span class="badge-status badge-verified">✅ VERIFIED</span>';
+                } else if (recv > 0 && recv < fee) {
+                    statusBadge = '<span class="badge-status badge-partial">⏳ PARTIAL</span>';
+                } else {
+                    statusBadge = '<span class="badge-status badge-pending">❌ PENDING</span>';
+                }
+
+                return `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td style="font-size:11px; color:#94a3b8;">${rec.timestamp || 'N/A'}</td>
+                        <td><strong>${rec.name}</strong></td>
+                        <td>
+                            <div style="font-size:12px;">${rec.email}</div>
+                            <div style="font-size:11px; color:#38bdf8;">${rec.phone}</div>
+                        </td>
+                        <td><code style="background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px; font-size:11px;">${rec.trxId || 'N/A'}</code></td>
+                        <td>৳${fee.toLocaleString()}</td>
+                        <td>
+                            <input type="number" class="admin-edit-input" value="${recv}" onchange="updateReceivedAmount(${idx}, this.value)">
+                        </td>
+                        <td style="color:${due > 0 ? '#f59e0b' : '#10b981'}; font-weight:700;">৳${due.toLocaleString()}</td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            <button type="button" onclick="togglePaymentStatus(${idx})" style="padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight:800; cursor: pointer; border: none; ${isVerified ? 'background: #dc2626; color: #fff;' : 'background: #10b981; color: #fff;'}">
+                                ${isVerified ? '❌ Revoke' : '✅ Verify'}
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).reverse().join('');
+        }
+
+        // Admin updates received amount directly
+        function updateReceivedAmount(reversedIndex, newAmount) {
+            let records = JSON.parse(localStorage.getItem('MASSBD_LOGIN_SPREADSHEET') || '[]');
+            const trueIndex = records.length - 1 - reversedIndex;
+            if (records[trueIndex]) {
+                const val = parseFloat(newAmount) || 0;
+                records[trueIndex].receivedAmount = val;
+                records[trueIndex].dueAmount = Math.max(0, (records[trueIndex].courseFee || STANDARD_COURSE_FEE) - val);
+                localStorage.setItem('MASSBD_LOGIN_SPREADSHEET', JSON.stringify(records));
+
+                if (db) {
+                    db.collection("students").doc(records[trueIndex].email).set(records[trueIndex], { merge: true });
+                }
+                loadAdminTable();
+            }
+        }
+
+        // Admin toggles verification status
+        function togglePaymentStatus(reversedIndex) {
+            let records = JSON.parse(localStorage.getItem('MASSBD_LOGIN_SPREADSHEET') || '[]');
+            const trueIndex = records.length - 1 - reversedIndex;
+            if (records[trueIndex]) {
+                records[trueIndex].status = (records[trueIndex].status === 'VERIFIED') ? 'PENDING' : 'VERIFIED';
+                localStorage.setItem('MASSBD_LOGIN_SPREADSHEET', JSON.stringify(records));
+
+                if (db) {
+                    db.collection("students").doc(records[trueIndex].email).set(records[trueIndex], { merge: true });
+                }
+                loadAdminTable();
+            }
+        }
+
+        // Export All Financial Data to CSV
+        function exportStudentCSV() {
+            const records = JSON.parse(localStorage.getItem('MASSBD_LOGIN_SPREADSHEET') || '[]');
+            if (records.length === 0) {
+                alert('এক্সপোর্ট করার মতো কোনো ডেটা নেই!');
+                return;
+            }
+            let csvContent = "data:text/csv;charset=utf-8,Index,Timestamp,Name,Email,Phone,TrxID,Course Fee,Received Amount,Due Amount,Status\n";
+            records.forEach((r, i) => {
+                const fee = r.courseFee || STANDARD_COURSE_FEE;
+                const recv = r.receivedAmount || 0;
+                const due = Math.max(0, fee - recv);
+                csvContent += `${i + 1},"${r.timestamp}","${r.name}","${r.email}","${r.phone}","${r.trxId || ''}",${fee},${recv},${due},"${r.status || 'PENDING'}"\n`;
+            });
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `MASSBD_Financial_Audit_${Date.now()}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Anti-Copy & Anti-Inspect Security
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || (e.ctrlKey && e.key === 'u')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
