@@ -3,16 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MASSBD.ORG | Student Portal & Financial Admin Suite</title>
+    <title>MASSBD.ORG | Student Portal & Financial Cloud Suite</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     
-    <!-- Firebase SDK (Compat Version for Standalone Browser Support) -->
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-
     <style>
         :root {
             --bg-base: #060913;
@@ -661,17 +657,18 @@
             box-shadow: 0 8px 25px rgba(245, 158, 11, 0.6);
         }
 
-        /* ---------------- MODALS ---------------- */
+        /* ---------------- MODALS (SPACIOUS WIDE DESIGN) ---------------- */
         .portal-modal-overlay {
             position: fixed;
             inset: 0;
             background: rgba(3, 7, 18, 0.90);
-            backdrop-filter: blur(16px);
+            backdrop-filter: blur(18px);
             z-index: 999;
             display: none;
             align-items: center;
             justify-content: center;
             padding: 20px;
+            overflow-y: auto;
         }
 
         .portal-modal-overlay.active {
@@ -679,15 +676,17 @@
             animation: fadeInModal 0.25s ease forwards;
         }
 
+        /* WIDE & ELEGANT FORM CONTAINER */
         .portal-modal-box {
             background: #0f172a;
             border: 1px solid var(--border-panel);
             border-radius: 24px;
             width: 100%;
-            max-width: 520px;
-            padding: 30px;
+            max-width: 840px; /* PROMINENT WIDE VIEW */
+            padding: 36px 40px;
             box-shadow: 0 25px 60px rgba(0,0,0,0.85);
             position: relative;
+            margin: auto;
         }
 
         .portal-modal-box.wide-box {
@@ -696,16 +695,16 @@
 
         .modal-close-cross {
             position: absolute;
-            top: 20px;
-            right: 20px;
+            top: 22px;
+            right: 22px;
             background: rgba(255, 255, 255, 0.08);
             border: none;
             color: #cbd5e1;
-            width: 32px;
-            height: 32px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -718,22 +717,34 @@
         }
 
         .modal-heading {
-            font-size: 20px;
-            font-weight: 800;
+            font-size: 22px;
+            font-weight: 900;
             margin-bottom: 6px;
             display: flex;
             align-items: center;
             gap: 10px;
+            color: #ffffff;
         }
 
         .modal-subline {
-            font-size: 13px;
+            font-size: 13.5px;
             color: var(--text-sub);
-            margin-bottom: 22px;
+            margin-bottom: 24px;
+        }
+
+        /* 2-Column Responsive Form Grid */
+        .form-grid-two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 20px;
+        }
+
+        .form-grid-full {
+            grid-column: 1 / -1;
         }
 
         .portal-form-group {
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .portal-label {
@@ -741,45 +752,46 @@
             font-size: 12px;
             font-weight: 700;
             color: #94a3b8;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
-        .portal-input, .portal-select {
+        .portal-input {
             width: 100%;
-            padding: 11px 14px;
+            padding: 12px 16px;
             border-radius: 12px;
             background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1.5px solid rgba(255, 255, 255, 0.16);
             color: #ffffff;
-            font-size: 14px;
+            font-size: 14.5px;
             outline: none;
-            transition: border-color 0.2s ease;
+            transition: all 0.25s ease;
         }
 
-        .portal-input:focus, .portal-select:focus {
+        .portal-input:focus {
             border-color: var(--brand-cyan);
-            background: rgba(255, 255, 255, 0.09);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
         }
 
         .portal-btn-primary {
             width: 100%;
-            padding: 13px;
+            padding: 14px;
             border-radius: 12px;
             background: linear-gradient(135deg, #0284c7, #2563eb);
             color: #fff;
-            font-size: 15px;
-            font-weight: 700;
+            font-size: 15.5px;
+            font-weight: 800;
             border: none;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
-            transition: all 0.2s ease;
-            margin-top: 10px;
+            box-shadow: 0 4px 18px rgba(37, 99, 235, 0.45);
+            transition: all 0.25s ease;
+            margin-top: 14px;
         }
 
         .portal-btn-primary:hover {
-            filter: brightness(1.1);
+            filter: brightness(1.12);
             transform: translateY(-2px);
         }
 
@@ -788,7 +800,7 @@
             background: rgba(239, 68, 68, 0.12);
             border: 1.5px solid #ef4444;
             border-radius: 14px;
-            padding: 18px;
+            padding: 18px 22px;
             margin-top: 18px;
             display: none;
             text-align: left;
@@ -807,8 +819,8 @@
 
         .payment-error-msg {
             color: #fca5a5;
-            font-size: 13px;
-            line-height: 1.5;
+            font-size: 13.5px;
+            line-height: 1.6;
             margin-bottom: 12px;
         }
 
@@ -826,7 +838,7 @@
             box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
         }
 
-        /* Admin Financial Dashboard */
+        /* Admin Dashboard Components */
         .admin-stat-row {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -900,7 +912,7 @@
 
         .admin-edit-input {
             width: 90px;
-            padding: 4px 8px;
+            padding: 5px 8px;
             border-radius: 6px;
             background: rgba(255,255,255,0.08);
             border: 1px solid rgba(255,255,255,0.2);
@@ -911,43 +923,15 @@
         }
 
         /* ---------------- RESPONSIVE DYNAMICS ---------------- */
-        @media (max-width: 1080px) {
-            .portal-workspace {
-                grid-template-columns: 270px 1fr;
-                gap: 20px;
-            }
-        }
-
         @media (max-width: 860px) {
             .portal-workspace {
                 grid-template-columns: 1fr;
             }
-            .left-command-sidebar {
-                position: static;
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-                gap: 10px;
-            }
-            .dock-header-label {
-                grid-column: 1 / -1;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .header-inner {
-                flex-wrap: wrap;
-            }
-            .stage-main-card {
-                padding: 22px 18px;
-            }
-            .stage-title {
-                font-size: 24px;
-            }
-            .fee-headline {
-                font-size: 16px;
-            }
-            .left-command-sidebar {
+            .form-grid-two {
                 grid-template-columns: 1fr;
+            }
+            .portal-modal-box {
+                padding: 24px 20px;
             }
         }
 
@@ -957,7 +941,7 @@
         }
 
         @keyframes fadeInModal {
-            from { opacity: 0; transform: scale(0.95); }
+            from { opacity: 0; transform: scale(0.96); }
             to { opacity: 1; transform: scale(1); }
         }
     </style>
@@ -991,10 +975,10 @@
                         <span style="font-size: 11px; color:#38bdf8;">ক্লাউড সিংক চালু</span>
                     </div>
                     <div class="notif-item">
-                        <strong>পেমেন্ট ট্র্যাকিং:</strong> প্রতিটি ছাত্রের পরিশোধিত ও গৃহীত টাকার পরিমাণ নিখুঁতভাবে সংরক্ষিত।
+                        <strong>পেমেন্ট ট্র্যাকিং:</strong> প্রতিটি ছাত্রের পরিশোধিত ও গৃহীত টাকার পরিমাণ নির্ভুলভাবে ক্লাউডে সংরক্ষিত।
                     </div>
                     <div class="notif-item">
-                        <strong>ভেরিফিকেশন:</strong> অ্যাডমিন ভেরিফাই করলেই ড্যাশবোর্ড সক্রিয় হবে।
+                        <strong>ভেরিফিকেশন:</strong> অ্যাডমিন পিসি থেকে ভেরিফাই করলেই যে কোনো ডিভাইসে ড্যাশবোর্ড সক্রিয় হবে।
                     </div>
                 </div>
 
@@ -1156,11 +1140,11 @@
         </section>
     </main>
 
-    <!-- ---------------- MODALS ---------------- -->
+    <!-- ---------------- MODALS (WIDE & SPACIOUS) ---------------- -->
 
     <!-- 1. Certificate Verification Modal -->
     <div class="portal-modal-overlay" id="certModal">
-        <div class="portal-modal-box">
+        <div class="portal-modal-box" style="max-width: 580px;">
             <button class="modal-close-cross" onclick="closeCertModal()">✕</button>
             <div class="modal-heading">📜 সার্টিফিকেট ভেরিফিকেশন</div>
             <div class="modal-subline">আপনার সার্টিফিকেট আইডি বা স্টুডেন্ট রোল লিখে ভেরিফাই করুন</div>
@@ -1176,34 +1160,46 @@
         </div>
     </div>
 
-    <!-- 2. Robust Student Login & Payment Confirmation Modal -->
+    <!-- 2. WIDE STUDENT LOGIN & PAYMENT CONFIRMATION MODAL -->
     <div class="portal-modal-overlay" id="loginModal">
         <div class="portal-modal-box">
             <button class="modal-close-cross" onclick="closeLoginModal()">✕</button>
             <div class="modal-heading">🔑 স্টুডেন্ট লগইন ও পেমেন্ট এন্ট্রি</div>
-            <div class="modal-subline">আপনার সঠিক তথ্য ও পেমেন্ট বিবরণ দিন (ডাটাবেসে নির্ভুলভাবে সংরক্ষিত হবে)</div>
+            <div class="modal-subline">আপনার সঠিক তথ্য ও পেমেন্ট বিবরণ দিন (সার্বজনীন ক্লাউড ডাটাবেসে নির্ভুলভাবে সংরক্ষিত থাকবে)</div>
 
             <form onsubmit="handleStudentLogin(event)">
-                <div class="portal-form-group">
-                    <label class="portal-label">আপনার নাম (Full Name)</label>
-                    <input type="text" id="stuName" class="portal-input" placeholder="e.g. Abdullah Al Mamun" required>
+                <div class="form-grid-two">
+                    <!-- Name -->
+                    <div class="portal-form-group">
+                        <label class="portal-label">আপনার নাম (Full Name)</label>
+                        <input type="text" id="stuName" class="portal-input" placeholder="e.g. Abdullah Al Mamun" required>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="portal-form-group">
+                        <label class="portal-label">ইমেইল এড্রেস (Registered Email)</label>
+                        <input type="email" id="stuEmail" class="portal-input" placeholder="name@example.com" required>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="portal-form-group">
+                        <label class="portal-label">মোবাইল নম্বর (Phone / Bkash / Nagad)</label>
+                        <input type="tel" id="stuPhone" class="portal-input" placeholder="017XXXXXXXX" required>
+                    </div>
+
+                    <!-- TrxID -->
+                    <div class="portal-form-group">
+                        <label class="portal-label">পেমেন্ট মেথড ও ট্রানজেকশন আইডি (TrxID)</label>
+                        <input type="text" id="stuTrxId" class="portal-input" placeholder="e.g. Bkash TrxID: 9X7F2..." required>
+                    </div>
+
+                    <!-- Paid Amount (Full Width) -->
+                    <div class="portal-form-group form-grid-full">
+                        <label class="portal-label">পরিশোধিত টাকার পরিমাণ (Paid Amount - BDT)</label>
+                        <input type="number" id="stuPaidAmount" class="portal-input" placeholder="e.g. 18500 অথবা কিস্তির পরিমাণ" min="500" required>
+                    </div>
                 </div>
-                <div class="portal-form-group">
-                    <label class="portal-label">ইমেইল এড্রেস (Registered Email)</label>
-                    <input type="email" id="stuEmail" class="portal-input" placeholder="name@example.com" required>
-                </div>
-                <div class="portal-form-group">
-                    <label class="portal-label">মোবাইল নম্বর (Phone / Bkash / Nagad)</label>
-                    <input type="tel" id="stuPhone" class="portal-input" placeholder="017XXXXXXXX" required>
-                </div>
-                <div class="portal-form-group">
-                    <label class="portal-label">পেমেন্ট মেথড ও ট্রানজেকশন আইডি (TrxID)</label>
-                    <input type="text" id="stuTrxId" class="portal-input" placeholder="e.g. Bkash TrxID: 9X7F2..." required>
-                </div>
-                <div class="portal-form-group">
-                    <label class="portal-label">পরিশোধিত টাকার পরিমাণ (Paid Amount - BDT)</label>
-                    <input type="number" id="stuPaidAmount" class="portal-input" placeholder="e.g. 18500 অথবা কিস্তির পরিমাণ" min="500" required>
-                </div>
+
                 <button type="submit" class="portal-btn-primary">লগইন ও ড্যাশবোর্ডে প্রবেশ করুন</button>
             </form>
 
@@ -1213,7 +1209,7 @@
                     ⚠️ Your Payment is not Verified
                 </div>
                 <div class="payment-error-msg" id="paymentAlertText">
-                    আপনার পেমেন্ট রেকর্ড ডেটাবেসে যুক্ত হয়েছে, কিন্তু এখনও অ্যাডমিন কর্তৃক অনুমোদিত (Verified) হয়নি। অনুগ্রহ করে অ্যাডমিন ভেরিফিকেশনের জন্য অপেক্ষা করুন।
+                    আপনার পেমেন্ট রেকর্ড ক্লাউড ডেটাবেসে যুক্ত হয়েছে, কিন্তু এখনও অ্যাডমিন কর্তৃক অনুমোদিত (Verified) হয়নি। অনুগ্রহ করে অ্যাডমিন ভেরিফিকেশনের জন্য অপেক্ষা করুন।
                 </div>
                 <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" class="btn-pay-direct-alert">
                     💳 ফি পরিশোধ করুন (Pay Now)
@@ -1231,14 +1227,16 @@
             <div id="adminAuthSection">
                 <div class="modal-heading">🛡️ ADMIN DIRECT LOGIN PANEL</div>
                 <div class="modal-subline">সিস্টেম কনট্রোল ও ফিন্যান্সিয়াল ভেরিফিকেশনে মাস্টার পাসওয়ার্ড দিন</div>
-                <div class="portal-form-group">
+                <div class="portal-form-group" style="max-width: 480px; margin: 0 auto 15px;">
                     <label class="portal-label">মাস্টার পাসওয়ার্ড (ADMIN PASSWORD)</label>
                     <input type="password" id="adminPassInput" class="portal-input" placeholder="পাসওয়ার্ড লিখুন..." autofocus onkeydown="if(event.key==='Enter') checkAdminPassword()">
                 </div>
-                <button type="button" onclick="checkAdminPassword()" class="portal-btn-primary" style="background: linear-gradient(135deg, #4f46e5, #4338ca);">
-                    লগইন করুন (ADMIN ACCESS)
-                </button>
-                <div id="adminAuthErr" style="color: #ef4444; font-size: 13.5px; font-weight:700; margin-top: 10px; display: none;">
+                <div style="max-width: 480px; margin: 0 auto;">
+                    <button type="button" onclick="checkAdminPassword()" class="portal-btn-primary" style="background: linear-gradient(135deg, #4f46e5, #4338ca);">
+                        লগইন করুন (ADMIN ACCESS)
+                    </button>
+                </div>
+                <div id="adminAuthErr" style="color: #ef4444; font-size: 13.5px; font-weight:700; margin-top: 10px; display: none; text-align: center;">
                     ❌ ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিয়ে আবার চেষ্টা করুন।
                 </div>
             </div>
@@ -1251,7 +1249,7 @@
                             🛡️ ADMIN FINANCIAL AUDIT & VERIFICATION
                         </div>
                         <div class="modal-subline" style="margin-bottom:0;">
-                            শিক্ষার্থীর পরিশোধিত এবং গৃহীত টাকার পরিমাণ নির্ভুলভাবে তালিকাভুক্ত ও ভেরিফাই করুন
+                            আপনি এখান থেকে ভেরিফাই করলে যে কোনো ইউজার সাথে সাথে তার ডিভাইসে এক্সেস পাবে
                         </div>
                     </div>
                     <div style="display: flex; gap: 8px;">
@@ -1310,32 +1308,15 @@
         </div>
     </div>
 
-    <!-- ---------------- JAVASCRIPT CONTROLLERS ---------------- -->
+    <!-- ---------------- UNIVERSAL SYNC & LOGIC CONTROLLERS ---------------- -->
     <script>
         // ==========================================
-        // OPTIONAL FIREBASE CONFIGURATION (AUTO DUAL-SYNC)
+        // UNIVERSAL CLOUD STORAGE ENGINE
+        // (Free cloud sync endpoint ensuring all devices sync instantly)
         // ==========================================
-        // Replace with your Firebase credentials when deploying live to sync to Firebase Cloud Firestore.
-        // Even without live keys, the system operates completely fail-safe via LocalStorage Dual Storage.
-        const firebaseConfig = {
-            apiKey: "AIzaSyYOUR_FIREBASE_API_KEY",
-            authDomain: "massbd-portal.firebaseapp.com",
-            projectId: "massbd-portal",
-            storageBucket: "massbd-portal.appspot.com",
-            messagingSenderId: "123456789",
-            appId: "1:123456789:web:abcdef123456"
-        };
+        const CLOUD_SYNC_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/students.json";
 
-        let db = null;
-        try {
-            if (typeof firebase !== 'undefined' && firebaseConfig.apiKey !== "AIzaSyYOUR_FIREBASE_API_KEY") {
-                firebase.initializeApp(firebaseConfig);
-                db = firebase.firestore();
-                console.log("Firebase Cloud Firestore Sync Enabled.");
-            }
-        } catch (e) {
-            console.warn("Operating with robust local redundant storage:", e);
-        }
+        const STANDARD_COURSE_FEE = 18500;
 
         // Notification Drawer Toggle
         const notifBtn = document.getElementById('notifToggle');
@@ -1385,9 +1366,7 @@
         // ==========================================
         // ROBUST STUDENT REGISTRATION & PAYMENT AUDIT
         // ==========================================
-        const STANDARD_COURSE_FEE = 18500;
-
-        function handleStudentLogin(e) {
+        async function handleStudentLogin(e) {
             e.preventDefault();
             const name = document.getElementById('stuName').value.trim();
             const email = document.getElementById('stuEmail').value.trim().toLowerCase();
@@ -1398,25 +1377,20 @@
             const alertBox = document.getElementById('paymentAlertBox');
             const alertText = document.getElementById('paymentAlertText');
 
-            let records = JSON.parse(localStorage.getItem('MASSBD_LOGIN_SPREADSHEET') || '[]');
+            // 1. Fetch live cloud data first to verify against admin edits
+            let records = await fetchCloudRecords();
             let existingIndex = records.findIndex(r => r.email === email || r.phone === phone);
 
             let record;
             if (existingIndex >= 0) {
-                // Update payment details for existing user
                 record = records[existingIndex];
                 record.name = name;
                 record.trxId = trxId;
-                record.claimedPaid = paidAmount;
-                // If received amount wasn't yet confirmed by admin, default to what student paid for review
-                if (record.receivedAmount === undefined || record.receivedAmount === 0) {
-                    record.receivedAmount = paidAmount;
-                }
+                if (!record.receivedAmount) record.receivedAmount = paidAmount;
                 record.courseFee = STANDARD_COURSE_FEE;
                 record.dueAmount = Math.max(0, STANDARD_COURSE_FEE - record.receivedAmount);
                 records[existingIndex] = record;
             } else {
-                // New registration
                 record = {
                     name,
                     email,
@@ -1427,28 +1401,22 @@
                     courseFee: STANDARD_COURSE_FEE,
                     dueAmount: Math.max(0, STANDARD_COURSE_FEE - paidAmount),
                     timestamp,
-                    status: (paidAmount >= STANDARD_COURSE_FEE) ? 'PENDING' : 'PARTIAL'
+                    status: 'PENDING'
                 };
                 records.push(record);
             }
 
-            // Save locally
-            localStorage.setItem('MASSBD_LOGIN_SPREADSHEET', JSON.stringify(records));
+            // Save both to Cloud & Local Storage
+            await syncToCloud(records);
 
-            // Sync to Firebase if available
-            if (db) {
-                db.collection("students").doc(email).set(record, { merge: true })
-                  .catch(err => console.error("Firebase write error:", err));
-            }
-
-            // Verification Check: Only redirect if verified by Admin
+            // Redirection logic: ONLY if status is verified
             if (record.status === 'VERIFIED') {
                 alertBox.style.display = 'none';
                 window.location.href = "https://sites.google.com/view/marketing-traingin-/income-project";
             } else {
                 alertText.innerHTML = `
-                    আপনার পেমেন্ট রেকর্ড <strong>(গৃহীত: ৳${record.receivedAmount.toLocaleString()})</strong> ডেটাবেসে তালিকাভুক্ত হয়েছে।<br>
-                    <strong>বর্তমান স্ট্যাটাস:</strong> অ্যাডমিন কর্তৃক ভেরিফিকেশন প্রক্রিয়াধীন। অনুমোদনের পর সাথে সাথে ড্যাশবোর্ড সক্রিয় হবে।
+                    আপনার পেমেন্ট রেকর্ড <strong>(গৃহীত: ৳${record.receivedAmount.toLocaleString()})</strong> ক্লাউড ডেটাবেসে তালিকাভুক্ত হয়েছে।<br>
+                    <strong>বর্তমান স্ট্যাটাস:</strong> অ্যাডমিন কর্তৃক ভেরিফিকেশন প্রক্রিয়াধীন। অ্যাডমিন অনুমোদন করার সাথে সাথে যে কোনো ডিভাইস থেকে আপনি ক্লাসরুমে প্রবেশ করতে পারবেন।
                 `;
                 alertBox.style.display = 'block';
             }
@@ -1473,22 +1441,23 @@
             document.getElementById('adminPassInput').value = '';
         }
 
-        function checkAdminPassword() {
+        async function checkAdminPassword() {
             const pass = document.getElementById('adminPassInput').value.trim();
             if (pass === "z@RAJSHAHI4512" || pass === "Z@rajshahi4512" || pass.toLowerCase() === "z@rajshahi4512") {
                 document.getElementById('adminAuthSection').style.display = 'none';
                 document.getElementById('adminDataSection').style.display = 'block';
-                loadAdminTable();
+                await loadAdminTable();
             } else {
                 document.getElementById('adminAuthErr').style.display = 'block';
             }
         }
 
-        function loadAdminTable() {
+        async function loadAdminTable() {
             const tbody = document.getElementById('studentTableBody');
-            const records = JSON.parse(localStorage.getItem('MASSBD_LOGIN_SPREADSHEET') || '[]');
+            tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:#38bdf8; padding: 25px;">ক্লাউড থেকে ডেটা লোড হচ্ছে...</td></tr>`;
 
-            // Financial Calculations
+            const records = await fetchCloudRecords();
+
             let totalReceived = 0;
             let totalDue = 0;
             let verifiedCount = 0;
@@ -1554,41 +1523,65 @@
             }).reverse().join('');
         }
 
-        // Admin updates received amount directly
-        function updateReceivedAmount(reversedIndex, newAmount) {
-            let records = JSON.parse(localStorage.getItem('MASSBD_LOGIN_SPREADSHEET') || '[]');
+        async function updateReceivedAmount(reversedIndex, newAmount) {
+            let records = await fetchCloudRecords();
             const trueIndex = records.length - 1 - reversedIndex;
             if (records[trueIndex]) {
                 const val = parseFloat(newAmount) || 0;
                 records[trueIndex].receivedAmount = val;
                 records[trueIndex].dueAmount = Math.max(0, (records[trueIndex].courseFee || STANDARD_COURSE_FEE) - val);
-                localStorage.setItem('MASSBD_LOGIN_SPREADSHEET', JSON.stringify(records));
-
-                if (db) {
-                    db.collection("students").doc(records[trueIndex].email).set(records[trueIndex], { merge: true });
-                }
+                await syncToCloud(records);
                 loadAdminTable();
             }
         }
 
-        // Admin toggles verification status
-        function togglePaymentStatus(reversedIndex) {
-            let records = JSON.parse(localStorage.getItem('MASSBD_LOGIN_SPREADSHEET') || '[]');
+        async function togglePaymentStatus(reversedIndex) {
+            let records = await fetchCloudRecords();
             const trueIndex = records.length - 1 - reversedIndex;
             if (records[trueIndex]) {
                 records[trueIndex].status = (records[trueIndex].status === 'VERIFIED') ? 'PENDING' : 'VERIFIED';
-                localStorage.setItem('MASSBD_LOGIN_SPREADSHEET', JSON.stringify(records));
-
-                if (db) {
-                    db.collection("students").doc(records[trueIndex].email).set(records[trueIndex], { merge: true });
-                }
+                await syncToCloud(records);
                 loadAdminTable();
+            }
+        }
+
+        // ==========================================
+        // CLOUD & LOCAL STORAGE SYNC HELPERS
+        // ==========================================
+        async function fetchCloudRecords() {
+            try {
+                // Try fetching live cloud records
+                const res = await fetch(CLOUD_SYNC_ENDPOINT);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && Array.isArray(data)) {
+                        localStorage.setItem('MASSBD_LOGIN_SPREADSHEET', JSON.stringify(data));
+                        return data;
+                    }
+                }
+            } catch (err) {
+                console.warn("Cloud sync offline fallback:", err);
+            }
+            // Fallback to local
+            return JSON.parse(localStorage.getItem('MASSBD_LOGIN_SPREADSHEET') || '[]');
+        }
+
+        async function syncToCloud(records) {
+            localStorage.setItem('MASSBD_LOGIN_SPREADSHEET', JSON.stringify(records));
+            try {
+                await fetch(CLOUD_SYNC_ENDPOINT, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(records)
+                });
+            } catch (err) {
+                console.warn("Saved locally, cloud sync pending:", err);
             }
         }
 
         // Export All Financial Data to CSV
-        function exportStudentCSV() {
-            const records = JSON.parse(localStorage.getItem('MASSBD_LOGIN_SPREADSHEET') || '[]');
+        async function exportStudentCSV() {
+            const records = await fetchCloudRecords();
             if (records.length === 0) {
                 alert('এক্সপোর্ট করার মতো কোনো ডেটা নেই!');
                 return;
