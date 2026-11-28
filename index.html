@@ -136,7 +136,6 @@
             position: relative;
         }
 
-        /* Notification Bell */
         .notif-bell-btn {
             position: relative;
             background: rgba(255, 255, 255, 0.06);
@@ -401,7 +400,6 @@
             transform: translateX(5px);
         }
 
-        /* NEW DASHBOARD BUTTON */
         .btn-dashboard-stack:hover {
             background: linear-gradient(135deg, #0284c7, #3b82f6);
             border-color: #38bdf8;
@@ -685,7 +683,6 @@
             animation: fadeInModal 0.25s ease forwards;
         }
 
-        /* WIDENED RESPONSIVE CONTAINER */
         .portal-modal-box {
             background: #0f172a;
             border: 1px solid var(--border-panel);
@@ -803,10 +800,8 @@
             transform: translateY(-2px);
         }
 
-        /* Payment Error Alert Box with Countdown */
-        .payment-error-alert {
-            background: rgba(239, 68, 68, 0.14);
-            border: 1.5px solid #ef4444;
+        /* Status Notice Box */
+        .status-notice-box {
             border-radius: 16px;
             padding: 20px 24px;
             margin-top: 20px;
@@ -815,8 +810,17 @@
             animation: fadeInDown 0.3s ease;
         }
 
-        .payment-error-title {
-            color: #f87171;
+        .status-notice-pending {
+            background: rgba(245, 158, 11, 0.14);
+            border: 1.5px solid #f59e0b;
+        }
+
+        .status-notice-approved {
+            background: rgba(16, 185, 129, 0.14);
+            border: 1.5px solid #10b981;
+        }
+
+        .status-notice-title {
             font-weight: 900;
             font-size: 18px;
             display: flex;
@@ -825,31 +829,22 @@
             margin-bottom: 8px;
         }
 
-        .payment-error-msg {
-            color: #fca5a5;
+        .status-notice-msg {
             font-size: 14px;
             line-height: 1.6;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
-        .btn-pay-direct-alert {
+        .btn-action-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: #10b981;
-            color: #ffffff;
             padding: 10px 20px;
             border-radius: 10px;
             text-decoration: none;
             font-size: 14px;
             font-weight: 800;
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
             transition: all 0.2s ease;
-        }
-
-        .btn-pay-direct-alert:hover {
-            filter: brightness(1.1);
-            transform: translateY(-2px);
         }
 
         /* Admin Dashboard Components */
@@ -921,8 +916,7 @@
         }
 
         .badge-verified { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
-        .badge-pending { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
-        .badge-partial { background: rgba(245, 158, 11, 0.2); color: #fde047; border: 1px solid rgba(245, 158, 11, 0.4); }
+        .badge-pending { background: rgba(245, 158, 11, 0.2); color: #fde047; border: 1px solid rgba(245, 158, 11, 0.4); }
 
         .admin-edit-input {
             width: 90px;
@@ -976,37 +970,29 @@
             </div>
 
             <div class="header-right-tools">
-                <!-- Notification Bell -->
                 <button class="notif-bell-btn" id="notifToggle" title="নোটিফিকেশন দেখুন">
                     🔔
                     <span class="notif-badge">3</span>
                 </button>
 
-                <!-- Notification Dropdown Drawer -->
                 <div class="notif-drawer" id="notifDrawer">
                     <div style="font-weight: 800; font-size: 14px; margin-bottom: 12px; color: #fff; display:flex; justify-content:space-between;">
                         <span>🔔 সাম্প্রতিক আপডেট</span>
                         <span style="font-size: 11px; color:#38bdf8;">ক্লাউড সিংক চালু</span>
                     </div>
                     <div class="notif-item">
-                        <strong>পেমেন্ট ট্র্যাকিং:</strong> প্রতিটি ছাত্রের পরিশোধিত ও গৃহীত টাকার পরিমাণ নির্ভুলভাবে ক্লাউডে সংরক্ষিত।
-                    </div>
-                    <div class="notif-item">
-                        <strong>ভেরিফিকেশন:</strong> অ্যাডমিন পিসি থেকে ভেরিফাই করলেই যে কোনো ডিভাইসে ড্যাশবোর্ড সক্রিয় হবে।
+                        <strong>অ্যাকাউন্ট ভেরিফিকেশন:</strong> সাইন আপ করার পর অ্যাডমিন অনুমোদন করলেই ড্যাশবোর্ডে প্রবেশাধিকার পাবেন।
                     </div>
                 </div>
 
-                <!-- Pay Button -->
                 <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" class="btn-header-pay">
                     💳 পেমেন্ট করুন
                 </a>
 
-                <!-- Student Login -->
                 <button class="btn-header-login" onclick="openLoginModal()">
-                    🔑 লগইন (LOGIN)
+                    🔑 সাইন আপ / লগইন
                 </button>
 
-                <!-- Direct Top Admin Button -->
                 <button class="btn-header-admin" onclick="openAdminModal()" title="এডমিন ডিরেক্ট কন্ট্রোল প্যানেল">
                     🛡️ ADMIN LOGIN
                 </button>
@@ -1042,7 +1028,7 @@
                 <span class="arrow-symbol">➔</span>
             </button>
 
-            <!-- 4. NEW: DASHBOARD -->
+            <!-- 4. DASHBOARD -->
             <a href="https://sites.google.com/view/usdpoound-income/video-lecture" target="_blank" class="btn-stack-action btn-dashboard-stack">
                 <span class="icon-label">💻 DASHBOARD</span>
                 <span class="arrow-symbol">➔</span>
@@ -1160,7 +1146,7 @@
         </section>
     </main>
 
-    <!-- ---------------- MODALS (ULTRA WIDE FROM LEFT TO RIGHT) ---------------- -->
+    <!-- ---------------- MODALS (WIDE & SPACIOUS) ---------------- -->
 
     <!-- 1. Certificate Verification Modal -->
     <div class="portal-modal-overlay" id="certModal">
@@ -1180,12 +1166,12 @@
         </div>
     </div>
 
-    <!-- 2. WIDENED STUDENT LOGIN & PAYMENT CONFIRMATION MODAL -->
+    <!-- 2. WIDENED STUDENT SIGN UP / LOGIN MODAL -->
     <div class="portal-modal-overlay" id="loginModal">
         <div class="portal-modal-box">
             <button class="modal-close-cross" onclick="closeLoginModal()">✕</button>
-            <div class="modal-heading">🔑 স্টুডেন্ট লগইন ও পেমেন্ট এন্ট্রি</div>
-            <div class="modal-subline">আপনার সঠিক তথ্য ও পেমেন্ট বিবরণ দিন (সার্বজনীন ক্লাউড ডাটাবেসে নির্ভুলভাবে সংরক্ষিত থাকবে)</div>
+            <div class="modal-heading">🔑 স্টুডেন্ট সাইন আপ / লগইন</div>
+            <div class="modal-subline">আপনার সঠিক তথ্য ও পেমেন্ট বিবরণ দিন (অ্যাডমিন অনুমোদনের পর ক্লাসরুম ড্যাশবোর্ড সক্রিয় হবে)</div>
 
             <form onsubmit="handleStudentLogin(event)">
                 <div class="form-grid-two">
@@ -1220,23 +1206,14 @@
                     </div>
                 </div>
 
-                <button type="submit" class="portal-btn-primary">লগইন ও ড্যাশবোর্ডে প্রবেশ করুন</button>
+                <button type="submit" class="portal-btn-primary">সাইন আপ / ড্যাশবোর্ডে প্রবেশ করুন</button>
             </form>
 
-            <!-- Verification Failure Alert & Auto-Redirect Notice -->
-            <div class="payment-error-alert" id="paymentAlertBox">
-                <div class="payment-error-title">
-                    ⚠️ Your Payment is not Verified
-                </div>
-                <div class="payment-error-msg" id="paymentAlertText">
-                    আপনার পেমেন্ট রেকর্ড এখনও অ্যাডমিন কর্তৃক অনুমোদিত হয়নি। অনুগ্রহ করে কোর্স ফি পরিশোধ সম্পন্ন করুন। আপনাকে স্বয়ংক্রিয়ভাবে পেমেন্ট পেজে রিডাইরেক্ট করা হচ্ছে...
-                </div>
-                <div style="display:flex; align-items:center; gap: 12px; flex-wrap: wrap;">
-                    <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" class="btn-pay-direct-alert">
-                        💳 এখনই ফি পরিশোধ করুন (Pay Now)
-                    </a>
-                    <span id="countdownText" style="font-size: 13px; color: #fde047; font-weight:700;">রিডাইরেক্ট হচ্ছে...</span>
-                </div>
+            <!-- User Approval Status Notice Box -->
+            <div class="status-notice-box" id="statusNoticeBox">
+                <div class="status-notice-title" id="statusNoticeTitle"></div>
+                <div class="status-notice-msg" id="statusNoticeMsg"></div>
+                <div id="statusNoticeActions"></div>
             </div>
         </div>
     </div>
@@ -1249,7 +1226,7 @@
             <!-- Auth Guard -->
             <div id="adminAuthSection">
                 <div class="modal-heading" style="justify-content: center;">🛡️ ADMIN DIRECT LOGIN PANEL</div>
-                <div class="modal-subline" style="text-align: center;">সিস্টেম কনট্রোল ও ফিন্যান্সিয়াল ভেরিফিকেশনে মাস্টার পাসওয়ার্ড দিন</div>
+                <div class="modal-subline" style="text-align: center;">স্টুডেন্ট অনুমোদন ও ফিন্যান্সিয়াল ভেরিফিকেশনে মাস্টার পাসওয়ার্ড দিন</div>
                 <div class="portal-form-group" style="max-width: 480px; margin: 0 auto 15px;">
                     <label class="portal-label">মাস্টার পাসওয়ার্ড (ADMIN PASSWORD)</label>
                     <input type="password" id="adminPassInput" class="portal-input" placeholder="পাসওয়ার্ড লিখুন..." autofocus onkeydown="if(event.key==='Enter') checkAdminPassword()">
@@ -1269,10 +1246,10 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
                     <div>
                         <div class="modal-heading" style="color: #818cf8;">
-                            🛡️ ADMIN FINANCIAL AUDIT & VERIFICATION
+                            🛡️ ADMIN APPROVAL & FINANCIAL SUITE
                         </div>
                         <div class="modal-subline" style="margin-bottom:0;">
-                            আপনি এখান থেকে ভেরিফাই করলে যে কোনো ইউজার সাথে সাথে তার ডিভাইসে এক্সেস পাবে
+                            যাদের অনুমোদন (Approve) করবেন তারা সাথে সাথে ড্যাশবোর্ডে প্রবেশ করতে পারবে
                         </div>
                     </div>
                     <div style="display: flex; gap: 8px;">
@@ -1285,7 +1262,7 @@
                     </div>
                 </div>
 
-                <!-- Financial Metrics Summary (Strict No Mismatch) -->
+                <!-- Financial Metrics Summary -->
                 <div class="admin-stat-row">
                     <div class="stat-card">
                         <div class="stat-card-title">মোট আবেদনকারী</div>
@@ -1300,7 +1277,7 @@
                         <div class="stat-card-val" style="color: #f59e0b;" id="statTotalDue">0 ৳</div>
                     </div>
                     <div class="stat-card" style="border-color: rgba(99, 102, 241, 0.4);">
-                        <div class="stat-card-title" style="color: #c7d2fe;">ভেরিফাইড শিক্ষার্থী</div>
+                        <div class="stat-card-title" style="color: #c7d2fe;">অনুমোদিত (APPROVED)</div>
                         <div class="stat-card-val" style="color: #818cf8;" id="statVerifiedUsers">0</div>
                     </div>
                 </div>
@@ -1316,8 +1293,8 @@
                                 <th>ইমেইল ও মোবাইল</th>
                                 <th>TrxID</th>
                                 <th>কোর্স ফি</th>
-                                <th>গৃহীত টাকা (Received)</th>
-                                <th>বকেয়া (Due)</th>
+                                <th>গৃহীত টাকা</th>
+                                <th>বকেয়া</th>
                                 <th>স্ট্যাটাস</th>
                                 <th>অ্যাকশন</th>
                             </tr>
@@ -1331,10 +1308,10 @@
         </div>
     </div>
 
-    <!-- ---------------- UNIVERSAL SYNC & LOGIC CONTROLLERS ---------------- -->
+    <!-- ---------------- JAVASCRIPT LOGIC CONTROLLERS ---------------- -->
     <script>
         const CLOUD_SYNC_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/students.json";
-        const PAYMENT_GATEWAY_URL = "https://sites.google.com/view/massbd-payment/payment?authuser=1";
+        const DASHBOARD_URL = "https://sites.google.com/view/usdpoound-income/video-lecture";
         const STANDARD_COURSE_FEE = 18500;
 
         // Notification Drawer Toggle
@@ -1376,14 +1353,14 @@
         // Student Login Modal
         function openLoginModal() {
             document.getElementById('loginModal').classList.add('active');
-            document.getElementById('paymentAlertBox').style.display = 'none';
+            document.getElementById('statusNoticeBox').style.display = 'none';
         }
         function closeLoginModal() {
             document.getElementById('loginModal').classList.remove('active');
         }
 
         // ==========================================
-        // ROBUST STUDENT REGISTRATION & PAYMENT REDIRECTION
+        // SIGN UP & ADMIN APPROVAL REDIRECTION
         // ==========================================
         async function handleStudentLogin(e) {
             e.preventDefault();
@@ -1393,9 +1370,11 @@
             const trxId = document.getElementById('stuTrxId').value.trim();
             const paidAmount = parseFloat(document.getElementById('stuPaidAmount').value) || 0;
             const timestamp = new Date().toLocaleString();
-            const alertBox = document.getElementById('paymentAlertBox');
-            const alertText = document.getElementById('paymentAlertText');
-            const countdownText = document.getElementById('countdownText');
+
+            const noticeBox = document.getElementById('statusNoticeBox');
+            const noticeTitle = document.getElementById('statusNoticeTitle');
+            const noticeMsg = document.getElementById('statusNoticeMsg');
+            const noticeActions = document.getElementById('statusNoticeActions');
 
             let records = await fetchCloudRecords();
             let existingIndex = records.findIndex(r => r.email === email || r.phone === phone);
@@ -1425,38 +1404,44 @@
                 records.push(record);
             }
 
-            // Save both to Cloud & Local Storage
             await syncToCloud(records);
 
-            // Redirection logic
+            // ==========================================
+            // LOGIC: PENDING VS APPROVED
+            // ==========================================
             if (record.status === 'VERIFIED') {
-                alertBox.style.display = 'none';
-                window.location.href = "https://sites.google.com/view/marketing-traingin-/income-project";
+                // IF APPROVED BY ADMIN -> REDIRECT TO DASHBOARD
+                noticeBox.className = 'status-notice-box status-notice-approved';
+                noticeTitle.innerHTML = '✅ ACCOUNT APPROVED BY ADMIN';
+                noticeTitle.style.color = '#34d399';
+                noticeMsg.innerHTML = 'আপনার অ্যাকাউন্টটি অনুমোদিত হয়েছে! আপনাকে ড্যাশবোর্ডে প্রবেশ করানো হচ্ছে...';
+                noticeMsg.style.color = '#a7f3d0';
+                noticeActions.innerHTML = `<a href="${DASHBOARD_URL}" class="btn-action-pill" style="background:#10b981; color:#fff;">ড্যাশবোর্ডে যান ➔</a>`;
+                noticeBox.style.display = 'block';
+
+                setTimeout(() => {
+                    window.location.href = DASHBOARD_URL;
+                }, 1200);
             } else {
-                // Payment is not verified -> Show Notice & AUTO REDIRECT to Payment Page
-                alertText.innerHTML = `
-                    আপনার পেমেন্ট রেকর্ড <strong>(গৃহীত: ৳${record.receivedAmount.toLocaleString()})</strong> ক্লাউড ডেটাবেসে তালিকাভুক্ত হয়েছে, কিন্তু এখনও অ্যাডমিন কর্তৃক অনুমোদিত হয়নি।<br>
-                    <strong>অনুগ্রহ করে কোর্স ফি পরিশোধ সম্পন্ন করুন। আপনাকে স্বয়ংক্রিয়ভাবে পেমেন্ট পেজে রিডাইরেক্ট করা হচ্ছে...</strong>
+                // IF NOT APPROVED YET -> SHOW STRICTLY: PENDING FOR ADMIN APPROVAL
+                noticeBox.className = 'status-notice-box status-notice-pending';
+                noticeTitle.innerHTML = '⏳ PENDING FOR ADMIN APPROVAL';
+                noticeTitle.style.color = '#fde047';
+                noticeMsg.innerHTML = `
+                    আপনার আবেদনটি সফলভাবে সিস্টেমে জমা হয়েছে।<br>
+                    <strong>বর্তমান স্ট্যাটাস:</strong> অ্যাকাউন্টটি অ্যাডমিন পর্যালোচনায় রয়েছে (Pending Approval)।<br>
+                    অ্যাডমিন কর্তৃক অনুমোদনের পরপরই আপনি লগইন করে ড্যাশবোর্ডে প্রবেশ করতে পারবেন।
                 `;
-                alertBox.style.display = 'block';
-
-                let secondsLeft = 3;
-                countdownText.innerText = `পেমেন্ট পেজে রিডাইরেক্ট হচ্ছে (${secondsLeft}s)...`;
-
-                const interval = setInterval(() => {
-                    secondsLeft--;
-                    if (secondsLeft > 0) {
-                        countdownText.innerText = `পেমেন্ট পেজে রিডাইরেক্ট হচ্ছে (${secondsLeft}s)...`;
-                    } else {
-                        clearInterval(interval);
-                        window.location.href = PAYMENT_GATEWAY_URL;
-                    }
-                }, 1000);
+                noticeMsg.style.color = '#fef08a';
+                noticeActions.innerHTML = `
+                    <div style="font-size: 12.5px; color:#cbd5e1;">সহায়তার জন্য হেল্পডেস্কে যোগাযোগ করতে পারেন।</div>
+                `;
+                noticeBox.style.display = 'block';
             }
         }
 
         // ==========================================
-        // DIRECT ADMIN CONTROL PANEL & FINANCIAL AUDIT
+        // DIRECT ADMIN CONTROL PANEL
         // ==========================================
         function openAdminModal() {
             document.getElementById('adminModal').classList.add('active');
@@ -1521,14 +1506,9 @@
                 const due = Math.max(0, fee - recv);
                 const isVerified = rec.status === 'VERIFIED';
 
-                let statusBadge = '';
-                if (isVerified) {
-                    statusBadge = '<span class="badge-status badge-verified">✅ VERIFIED</span>';
-                } else if (recv > 0 && recv < fee) {
-                    statusBadge = '<span class="badge-status badge-partial">⏳ PARTIAL</span>';
-                } else {
-                    statusBadge = '<span class="badge-status badge-pending">❌ PENDING</span>';
-                }
+                let statusBadge = isVerified 
+                    ? '<span class="badge-status badge-verified">✅ APPROVED</span>' 
+                    : '<span class="badge-status badge-pending">⏳ PENDING</span>';
 
                 return `
                     <tr>
@@ -1547,8 +1527,8 @@
                         <td style="color:${due > 0 ? '#f59e0b' : '#10b981'}; font-weight:700;">৳${due.toLocaleString()}</td>
                         <td>${statusBadge}</td>
                         <td>
-                            <button type="button" onclick="togglePaymentStatus(${idx})" style="padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight:800; cursor: pointer; border: none; ${isVerified ? 'background: #dc2626; color: #fff;' : 'background: #10b981; color: #fff;'}">
-                                ${isVerified ? '❌ Revoke' : '✅ Verify'}
+                            <button type="button" onclick="togglePaymentStatus(${idx})" style="padding: 5px 12px; border-radius: 6px; font-size: 11px; font-weight:800; cursor: pointer; border: none; ${isVerified ? 'background: #dc2626; color: #fff;' : 'background: #10b981; color: #fff;'}">
+                                ${isVerified ? '❌ Revoke' : '✅ Approve'}
                             </button>
                         </td>
                     </tr>
@@ -1608,27 +1588,27 @@
             }
         }
 
-        // Export All Financial Data to CSV
-        async function exportStudentCSV() {
-            const records = await fetchCloudRecords();
-            if (records.length === 0) {
-                alert('এক্সপোর্ট করার মতো কোনো ডেটা নেই!');
-                return;
-            }
-            let csvContent = "data:text/csv;charset=utf-8,Index,Timestamp,Name,Email,Phone,TrxID,Course Fee,Received Amount,Due Amount,Status\n";
-            records.forEach((r, i) => {
-                const fee = r.courseFee || STANDARD_COURSE_FEE;
-                const recv = r.receivedAmount || 0;
-                const due = Math.max(0, fee - recv);
-                csvContent += `${i + 1},"${r.timestamp}","${r.name}","${r.email}","${r.phone}","${r.trxId || ''}",${fee},${recv},${due},"${r.status || 'PENDING'}"\n`;
+        function exportStudentCSV() {
+            fetchCloudRecords().then(records => {
+                if (records.length === 0) {
+                    alert('এক্সপোর্ট করার মতো কোনো ডেটা নেই!');
+                    return;
+                }
+                let csvContent = "data:text/csv;charset=utf-8,Index,Timestamp,Name,Email,Phone,TrxID,Course Fee,Received Amount,Due Amount,Status\n";
+                records.forEach((r, i) => {
+                    const fee = r.courseFee || STANDARD_COURSE_FEE;
+                    const recv = r.receivedAmount || 0;
+                    const due = Math.max(0, fee - recv);
+                    csvContent += `${i + 1},"${r.timestamp}","${r.name}","${r.email}","${r.phone}","${r.trxId || ''}",${fee},${recv},${due},"${r.status || 'PENDING'}"\n`;
+                });
+                const encodedUri = encodeURI(csvContent);
+                const link = document.createElement("a");
+                link.setAttribute("href", encodedUri);
+                link.setAttribute("download", `MASSBD_Approved_Students_${Date.now()}.csv`);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
             });
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
-            link.setAttribute("download", `MASSBD_Financial_Audit_${Date.now()}.csv`);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
         }
 
         // Anti-Copy & Anti-Inspect Security
