@@ -1593,6 +1593,178 @@
             filter: brightness(1.15);
         }
 
+        /* ---------------- COURSE INDEX TAB (TRAINING SCHEDULE) ---------------- */
+        .course-index-wrap {
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            border-radius: 18px;
+            padding: 26px 22px;
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.14), inset 0 0 18px rgba(251, 191, 36, 0.05);
+        }
+
+        .course-index-header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+        }
+
+        .course-index-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, rgba(251, 191, 36, 0.15), rgba(56, 189, 248, 0.15));
+            border: 1px solid #fbbf24;
+            color: #fbbf24;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            padding: 5px 15px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+
+        .course-index-header h2 {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #fde047, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .course-index-header p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        .course-schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .course-module-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(30, 41, 59, 0.58);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 12px;
+            padding: 14px 18px;
+            transition: all 0.28s ease;
+        }
+
+        .course-module-card:hover {
+            transform: translateX(6px);
+            border-color: #38bdf8;
+            background: rgba(30, 41, 59, 0.92);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+        }
+
+        .course-module-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .course-day-tag {
+            background: linear-gradient(135deg, #0284c7, #1d4ed8);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 13.5px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            min-width: 82px;
+            text-align: center;
+            border: 1px solid rgba(125, 211, 252, 0.4);
+            box-shadow: 0 2px 10px rgba(2, 132, 199, 0.35);
+            white-space: nowrap;
+        }
+
+        .course-module-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #f1f5f9;
+            line-height: 1.45;
+        }
+
+        .course-arrow-icon {
+            color: #38bdf8;
+            font-size: 18px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .course-module-card.special {
+            background: linear-gradient(90deg, rgba(88, 28, 135, 0.35), rgba(15, 23, 42, 0.85));
+            border: 1px solid rgba(251, 191, 36, 0.5);
+        }
+
+        .course-module-card.special:hover {
+            border-color: #fbbf24;
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+        }
+
+        .course-module-card.special .course-day-tag {
+            background: linear-gradient(135deg, #d97706, #b45309);
+            border-color: #fde047;
+            color: #fffbeb;
+        }
+
+        .course-module-card.special .course-module-title {
+            color: #fde047;
+        }
+
+        .course-module-card.special .course-arrow-icon {
+            color: #fbbf24;
+        }
+
+        .course-badge-new {
+            display: inline-block;
+            background: #ef4444;
+            color: #fff;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 8px;
+            vertical-align: middle;
+            letter-spacing: 0.5px;
+        }
+
+        .course-index-footer {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(251, 191, 36, 0.25);
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .course-index-footer strong {
+            color: #fbbf24;
+        }
+
+        @media print {
+            body { display: none !important; }
+        }
+
+        @media (max-width: 640px) {
+            .course-module-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .course-arrow-icon {
+                display: none;
+            }
+            .course-module-title {
+                font-size: 15.5px;
+            }
+            .course-index-header h2 {
+                font-size: 21px;
+            }
+        }
+
         /* ---------------- RESPONSIVE DYNAMICS ---------------- */
         @media (max-width: 860px) {
             .portal-workspace {
@@ -2035,6 +2207,7 @@
                 <button type="button" class="dash-nav-btn" id="dashNavPayment" onclick="switchUserDashboardTab('payment')">💳 COURSE PAYMENT</button>
                 <button type="button" class="dash-nav-btn" id="dashNavPayReq" onclick="switchUserDashboardTab('payreq')">📩 SEND PAYMENT REQUEST</button>
                 <button type="button" class="dash-nav-btn" id="dashNavMdMsg" onclick="switchUserDashboardTab('mdmsg')">✉️ MESSAGE TO MD &amp; CEO</button>
+                <button type="button" class="dash-nav-btn" id="dashNavCourseIndex" onclick="switchUserDashboardTab('courseindex')" style="border-color: rgba(251, 191, 36, 0.5); color: #fde047;">📖 COURSE INDEX</button>
                 <button type="button" class="dash-nav-btn" id="dashNavReading" onclick="switchUserDashboardTab('reading')">📚 MORE READING</button>
                 <a href="https://ais-pre-3343xe6d2b3bnhpgphmm44-81456094261.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" class="dash-nav-btn" style="border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc;">📝 BANGLA CONTENT WRITING ➔</a>
                 <a href="https://www.massbd.org" target="_blank" rel="noopener noreferrer" class="dash-nav-btn dash-website-btn">🌐 WWW.MASSBD.ORG ➔</a>
@@ -2434,6 +2607,194 @@
                         <div style="font-size: 15px; font-weight: 800; color: #fda4af;">🎬 VIDEO LECTURES</div>
                         <div style="font-size: 12.5px; color: #94a3b8;">অ্যাপ্রুভড ইউজারদের ভিডিও ক্লাসরুম</div>
                     </button>
+                </div>
+            </div>
+
+            <!-- TAB 5B: COURSE INDEX (COMPLETE TRAINING CURRICULUM) -->
+            <div id="dashTabCourseIndex" class="dash-section-card" style="display:none; padding: 14px;">
+                <div class="course-index-wrap">
+                    <div class="course-index-header">
+                        <div class="course-index-badge">WWW.MASSBD.ORG • COMPLETE TRAINING CURRICULUM</div>
+                        <h2>CONTENT WRITING AND USD /POUND INCOME</h2>
+                        <p>ক্লায়েন্ট হান্টিং থেকে শুরু করে AI ব্যবহার, পেমেন্ট গেটওয়ে, প্র্যাকটিক্যাল অ্যাসাইনমেন্ট ও সার্টিফিকেশন</p>
+                    </div>
+
+                    <div class="course-schedule-list">
+                        <!-- Module 1 -->
+                        <div class="course-module-card">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">ক্লাস ০১</span>
+                                <span class="course-module-title">এজেন্সি পরিচিতি - কাজের ধরন এবং বিশাল বাজার</span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+
+                        <!-- Module 2 -->
+                        <div class="course-module-card">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">ক্লাস ০২</span>
+                                <span class="course-module-title">নোটেশন (Notion) দিয়ে এজেন্সি পরিচালনা এবং টিম গঠন</span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+
+                        <!-- Module 3 -->
+                        <div class="course-module-card">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">ক্লাস ০৩</span>
+                                <span class="course-module-title">ক্লায়েন্ট কমিউনিকেশন, প্রাইসিং এবং পেমেন্ট গাইডলাইন</span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+
+                        <!-- Module 4 -->
+                        <div class="course-module-card">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">ক্লাস ০৪</span>
+                                <span class="course-module-title">ক্লায়েন্ট হান্টিং - গুগল ম্যাপ ব্যবহার করে ক্লায়েন্ট খোঁজার ব্রোকেন স্ট্র্যাটেজি</span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+
+                        <!-- Module 5 -->
+                        <div class="course-module-card">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">ক্লাস ০৫</span>
+                                <span class="course-module-title">LinkedIn ব্যবহার করে কোয়ালিটি ক্লায়েন্ট খোঁজা এবং ডিল ক্লোজ করা</span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+
+                        <!-- Module 6 -->
+                        <div class="course-module-card">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">ক্লাস ০৬</span>
+                                <span class="course-module-title">লোকাল কনসালটেন্সি পার্টনারশিপ এবং ক্লায়েন্ট নেগোসিয়েশন হ্যাকস</span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+
+                        <!-- Module 7 -->
+                        <div class="course-module-card">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">ক্লাস ০৭</span>
+                                <span class="course-module-title">Facebook-এর মাধ্যমে ক্লায়েন্ট খোঁজা (অর্গানিক ব্লু-প্রিন্ট)</span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+
+                        <!-- Module 8 -->
+                        <div class="course-module-card">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">ক্লাস ০৮</span>
+                                <span class="course-module-title">Instagram (ইনস্টাগ্রাম)-এর মাধ্যমে ক্লায়েন্ট খোঁজার কৌশল</span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+
+                        <!-- Module 9 -->
+                        <div class="course-module-card">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">ক্লাস ০৯</span>
+                                <span class="course-module-title">TikTok (টিকটক)-এর মাধ্যমে ক্লায়েন্ট খোঁজার কৌশল</span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+
+                        <!-- Module 10 -->
+                        <div class="course-module-card">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">ক্লাস ১০</span>
+                                <span class="course-module-title">অন্যান্য অনলাইন-অফলাইন সোর্স, অ্যাডভান্সড টুলস এবং সফলতার ব্লু-প্রিন্ট</span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+
+                        <!-- Module 11 -->
+                        <div class="course-module-card">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">ক্লাস ১১</span>
+                                <span class="course-module-title">অর্ডার গ্রহণ, কাজ ডেলিভারি এবং টিম ম্যানেজমেন্ট</span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+
+                        <!-- Module 12 -->
+                        <div class="course-module-card">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">ক্লাস ১২</span>
+                                <span class="course-module-title">AI-ভিত্তিক লেখালেখির গাইডলাইন, কোয়ালিটি কন্ট্রোল এবং চূড়ান্ত সফলতা</span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+
+                        <!-- Module 13: Added Usage of AI -->
+                        <div class="course-module-card special">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">ক্লাস ১৩</span>
+                                <span class="course-module-title">আধুনিক AI টুলসের ব্যবহার, প্রম্পট ইঞ্জিনিয়ারিং ও ওয়ার্ক অটোমেশন <span class="course-badge-new">NEW</span></span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+
+                        <!-- Module 14: Added Bank Account & Payment -->
+                        <div class="course-module-card special">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">ক্লাস ১৪</span>
+                                <span class="course-module-title">ব্যাংক অ্যাকাউন্ট সেটআপ, ইন্টারন্যাশনাল পেমেন্ট (USD) ও ডলার উইথড্র গাইডলাইন <span class="course-badge-new">NEW</span></span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+
+                        <!-- Module 15 -->
+                        <div class="course-module-card">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">ক্লাস ১৫</span>
+                                <span class="course-module-title">করণীয় ও বর্জনীয় (Do's &amp; Don'ts)</span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+
+                        <!-- Module 16 -->
+                        <div class="course-module-card">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">ক্লাস ১৬</span>
+                                <span class="course-module-title">যে ৩টি ভুলের কারণে ক্লায়েন্ট পান না</span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+
+                        <!-- Module 17: Added Training Assignment -->
+                        <div class="course-module-card special">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">পর্ব ১৭</span>
+                                <span class="course-module-title">প্র্যাকটিক্যাল ট্রেনিং অ্যাসাইনমেন্ট ও লাইভ প্রজেক্ট সাবমিশন <span class="course-badge-new">MANDATORY</span></span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+
+                        <!-- Module 18: Added Final Exam -->
+                        <div class="course-module-card special">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">পর্ব ১৮</span>
+                                <span class="course-module-title">চূড়ান্ত মূল্যায়ন পরীক্ষা (Final Online Exam &amp; Viva) <span class="course-badge-new">EXAM</span></span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+
+                        <!-- Module 19: Added Certificate -->
+                        <div class="course-module-card special">
+                            <div class="course-module-left">
+                                <span class="course-day-tag">পর্ব ১৯</span>
+                                <span class="course-module-title">ভেরিফায়েড কোর্স কমপ্লিশন সার্টিফিকেট প্রদান (Certificate) <span class="course-badge-new">CERTIFIED</span></span>
+                            </div>
+                            <span class="course-arrow-icon">➔</span>
+                        </div>
+                    </div>
+
+                    <div class="course-index-footer">
+                        পরিচালনায়: <strong>MASSBD Academic &amp; Skill Development System</strong> | ওয়েবসাইট: <strong>www.massbd.org</strong>
+                    </div>
                 </div>
             </div>
         </div>
@@ -3095,6 +3456,7 @@
                 payment: { panel: 'dashTabPayment', btn: 'dashNavPayment' },
                 payreq: { panel: 'dashTabPayReq', btn: 'dashNavPayReq' },
                 mdmsg: { panel: 'dashTabMdMsg', btn: 'dashNavMdMsg' },
+                courseindex: { panel: 'dashTabCourseIndex', btn: 'dashNavCourseIndex' },
                 reading: { panel: 'dashTabReading', btn: 'dashNavReading' }
             };
             Object.values(tabs).forEach(({ panel, btn }) => {
@@ -3639,7 +4001,11 @@
         // Anti-Copy & Anti-Inspect Security
         document.addEventListener('contextmenu', e => e.preventDefault());
         document.addEventListener('keydown', e => {
-            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || (e.ctrlKey && e.key === 'u')) {
+            if (
+                e.key === 'F12' ||
+                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+                (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S' || e.key === 'p' || e.key === 'P'))
+            ) {
                 e.preventDefault();
             }
         });
