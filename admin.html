@@ -521,6 +521,12 @@
                 <button type="button" class="admin-tab-btn" id="tabBtnPayments" onclick="switchAdminTab('payments')">
                     💳 Payment History (All Users)
                 </button>
+                <button type="button" class="admin-tab-btn" id="tabBtnJobs" onclick="switchAdminTab('jobs')">
+                    📋 Jobs (Assign &amp; Submitted)
+                </button>
+                <button type="button" class="admin-tab-btn" id="tabBtnWithdrawals" onclick="switchAdminTab('withdrawals')">
+                    🏦 Work Received &amp; Withdrawals
+                </button>
                 <button type="button" class="admin-tab-btn" id="tabBtnVideos" onclick="switchAdminTab('videos')">
                     🎬 Video Lecture Page (Admin Post)
                 </button>
@@ -572,8 +578,20 @@
                                 <input type="tel" id="editUserPhone" placeholder="01XXXXXXXXX" required>
                             </div>
                             <div class="admin-editor-field">
-                                <label>পদবী (Present Designation)</label>
+                                <label>পদবী (Designation - Set By Admin)</label>
                                 <input type="text" id="editUserDesignation" placeholder="e.g. Content Writer">
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>Payout Method (Bkash / Nagad / Bank A/C)</label>
+                                <select id="editUserPayoutMethod">
+                                    <option value="Bkash">Bkash</option>
+                                    <option value="Nagad">Nagad</option>
+                                    <option value="Bank A/C">Bank A/C</option>
+                                </select>
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>Payout Account No / Details</label>
+                                <input type="text" id="editUserPayoutAccount" placeholder="017XXXXXXXX / Bank A/C">
                             </div>
                             <div class="admin-editor-field">
                                 <label>TrxID</label>
@@ -877,6 +895,135 @@
                     </table>
                 </div>
             </div>
+
+            <!-- TAB 5: JOBS (ASSIGN JOBS + SUBMITTED JOBS + JOBS AMOUNT BDT) -->
+            <div id="adminTabJobs" style="display: none;">
+                <div class="admin-video-post-card" style="border-color: rgba(56, 189, 248, 0.38);">
+                    <div class="admin-editor-header">
+                        <div class="admin-editor-title" style="color: #7dd3fc;">
+                            📋 Assign Job to User (নির্দিষ্ট ইউজারকে কাজ ও Jobs Amount নির্ধারণ করুন)
+                        </div>
+                    </div>
+                    <form onsubmit="saveAdminAssignedJob(event)">
+                        <div class="admin-editor-grid">
+                            <div class="admin-editor-field">
+                                <label>ইউজার নির্বাচন করুন (User)</label>
+                                <select id="assignJobUserSelect" required>
+                                    <option value="">-- ইউজার নির্বাচন করুন --</option>
+                                </select>
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>Jobs Description (কাজের বিবরণ)</label>
+                                <input type="text" id="assignJobDesc" placeholder="e.g. Write 5 UK Blog Articles" required>
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>Jobs Amount (BDT)</label>
+                                <input type="number" id="assignJobAmount" min="0" value="1000" required>
+                            </div>
+                        </div>
+                        <div class="admin-editor-actions">
+                            <button type="submit" style="padding: 9px 20px; border-radius: 9px; border: none; background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; font-weight: 800; cursor: pointer;">
+                                ➕ Assign Job to User
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="admin-toolbar-row">
+                    <div style="font-size:14px; font-weight:800; color:#7dd3fc;">📋 All Users Assigned &amp; Submitted Jobs</div>
+                    <button type="button" onclick="loadAdminJobsTable()" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); padding: 9px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 12.5px;">
+                        🔄 রিফ্রেশ
+                    </button>
+                </div>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>তারিখ</th>
+                                <th>Type</th>
+                                <th>User</th>
+                                <th>Jobs Description &amp; Work Link</th>
+                                <th>Jobs Amount (BDT)</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminJobsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 6: WORK PAYMENT RECEIVED & WITHDRAWAL REQUESTS -->
+            <div id="adminTabWithdrawals" style="display: none;">
+                <div class="admin-video-post-card" style="border-color: rgba(16, 185, 129, 0.38);">
+                    <div class="admin-editor-header">
+                        <div class="admin-editor-title" style="color: #6ee7b7;">
+                            💰 Add Work Payment Received for User
+                        </div>
+                    </div>
+                    <form onsubmit="saveAdminWorkReceived(event)">
+                        <div class="admin-editor-grid">
+                            <div class="admin-editor-field">
+                                <label>ইউজার নির্বাচন করুন (User)</label>
+                                <select id="adminRecvUserSelect" required>
+                                    <option value="">-- ইউজার নির্বাচন করুন --</option>
+                                </select>
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>Jobs Description</label>
+                                <input type="text" id="adminRecvJobDesc" placeholder="e.g. UK Content Milestone #1" required>
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>Amount Received (BDT)</label>
+                                <input type="number" id="adminRecvAmount" min="1" value="1000" required>
+                            </div>
+                        </div>
+                        <div class="admin-editor-actions">
+                            <button type="submit" style="padding: 9px 20px; border-radius: 9px; border: none; background: linear-gradient(135deg, #10b981, #059669); color: #fff; font-weight: 800; cursor: pointer;">
+                                ➕ Add Payment Received
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div style="font-size:14.5px; font-weight:800; color:#fde047; margin-bottom:10px;">🏦 All Users Withdrawal Requests</div>
+                <div class="admin-table-container" style="margin-bottom:22px;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>তারিখ</th>
+                                <th>User</th>
+                                <th>Bkash / Nagad / Bank A/C</th>
+                                <th>Amount (BDT)</th>
+                                <th>Note</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminWithdrawalsTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div style="font-size:14.5px; font-weight:800; color:#6ee7b7; margin-bottom:10px;">💰 All Users Payment Received Entries</div>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>তারিখ</th>
+                                <th>User</th>
+                                <th>Jobs Description</th>
+                                <th>Amount Received (BDT)</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminWorkReceivedTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </main>
 
@@ -885,10 +1032,16 @@
         const VIDEO_LECTURES_CLOUD_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/video_lectures.json";
         const PAYMENT_HISTORY_CLOUD_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/payment_history.json";
         const MD_MESSAGES_CLOUD_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/md_messages.json";
+        const USER_JOBS_CLOUD_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/user_jobs.json";
+        const WORK_RECEIVED_CLOUD_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/work_received.json";
+        const WITHDRAWALS_CLOUD_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/withdrawals.json";
         const STUDENT_STORAGE_KEY = "MASSBD_LOGIN_SPREADSHEET";
         const VIDEO_LECTURES_STORAGE_KEY = "MASSBD_VIDEO_LECTURE_BUTTONS";
         const PAYMENT_HISTORY_STORAGE_KEY = "MASSBD_PAYMENT_HISTORY";
         const MD_MESSAGES_STORAGE_KEY = "MASSBD_MD_MESSAGES";
+        const USER_JOBS_STORAGE_KEY = "MASSBD_USER_JOBS";
+        const WORK_RECEIVED_STORAGE_KEY = "MASSBD_WORK_RECEIVED";
+        const WITHDRAWALS_STORAGE_KEY = "MASSBD_WITHDRAWALS";
         const PAYMENT_HISTORY_SEEDED_KEY = "MASSBD_PAYMENT_HISTORY_SEEDED";
         const ADMIN_FREE_ACCESS_KEY = "MASSBD_ADMIN_FREE_ACCESS";
         const STANDARD_COURSE_FEE = 18500;
@@ -946,22 +1099,20 @@
         async function switchAdminTab(tab) {
             const usersPanel = document.getElementById('adminTabUsers');
             const paymentsPanel = document.getElementById('adminTabPayments');
+            const jobsPanel = document.getElementById('adminTabJobs');
+            const withdrawalsPanel = document.getElementById('adminTabWithdrawals');
             const videosPanel = document.getElementById('adminTabVideos');
             const msgPanel = document.getElementById('adminTabMdMessages');
             const tabBtnUsers = document.getElementById('tabBtnUsers');
             const tabBtnPayments = document.getElementById('tabBtnPayments');
+            const tabBtnJobs = document.getElementById('tabBtnJobs');
+            const tabBtnWithdrawals = document.getElementById('tabBtnWithdrawals');
             const tabBtnVideos = document.getElementById('tabBtnVideos');
             const tabBtnMsg = document.getElementById('tabBtnMdMessages');
             const addUserBtn = document.getElementById('btnAdminAddUser');
 
-            usersPanel.style.display = 'none';
-            paymentsPanel.style.display = 'none';
-            videosPanel.style.display = 'none';
-            msgPanel.style.display = 'none';
-            tabBtnUsers.classList.remove('active');
-            tabBtnPayments.classList.remove('active');
-            tabBtnVideos.classList.remove('active');
-            tabBtnMsg.classList.remove('active');
+            [usersPanel, paymentsPanel, jobsPanel, withdrawalsPanel, videosPanel, msgPanel].forEach(p => { if (p) p.style.display = 'none'; });
+            [tabBtnUsers, tabBtnPayments, tabBtnJobs, tabBtnWithdrawals, tabBtnVideos, tabBtnMsg].forEach(b => { if (b) b.classList.remove('active'); });
 
             if (tab === 'videos') {
                 videosPanel.style.display = 'block';
@@ -973,6 +1124,16 @@
                 tabBtnPayments.classList.add('active');
                 if (addUserBtn) addUserBtn.style.display = 'none';
                 await loadAdminPaymentHistoryTable();
+            } else if (tab === 'jobs') {
+                jobsPanel.style.display = 'block';
+                tabBtnJobs.classList.add('active');
+                if (addUserBtn) addUserBtn.style.display = 'none';
+                await loadAdminJobsTable();
+            } else if (tab === 'withdrawals') {
+                withdrawalsPanel.style.display = 'block';
+                tabBtnWithdrawals.classList.add('active');
+                if (addUserBtn) addUserBtn.style.display = 'none';
+                await loadAdminWithdrawalsAndWorkTable();
             } else if (tab === 'messages') {
                 msgPanel.style.display = 'block';
                 tabBtnMsg.classList.add('active');
@@ -1053,6 +1214,244 @@
             return syncCloudCollection(MD_MESSAGES_CLOUD_ENDPOINT, MD_MESSAGES_STORAGE_KEY, items);
         }
 
+        function fetchCloudUserJobs() {
+            return fetchCloudCollection(USER_JOBS_CLOUD_ENDPOINT, USER_JOBS_STORAGE_KEY);
+        }
+        function syncUserJobsToCloud(items) {
+            return syncCloudCollection(USER_JOBS_CLOUD_ENDPOINT, USER_JOBS_STORAGE_KEY, items);
+        }
+        function fetchCloudWorkReceived() {
+            return fetchCloudCollection(WORK_RECEIVED_CLOUD_ENDPOINT, WORK_RECEIVED_STORAGE_KEY);
+        }
+        function syncWorkReceivedToCloud(items) {
+            return syncCloudCollection(WORK_RECEIVED_CLOUD_ENDPOINT, WORK_RECEIVED_STORAGE_KEY, items);
+        }
+        function fetchCloudWithdrawals() {
+            return fetchCloudCollection(WITHDRAWALS_CLOUD_ENDPOINT, WITHDRAWALS_STORAGE_KEY);
+        }
+        function syncWithdrawalsToCloud(items) {
+            return syncCloudCollection(WITHDRAWALS_CLOUD_ENDPOINT, WITHDRAWALS_STORAGE_KEY, items);
+        }
+
+        async function populateSelectWithUsers(selectEl) {
+            if (!selectEl) return;
+            const students = await fetchCloudRecords();
+            selectEl.innerHTML = '<option value="">-- ইউজার নির্বাচন করুন --</option>' +
+                students.map((s, idx) => `<option value="${idx}">${escapeHtml(getDisplayName(s))} (${escapeHtml(s.email || s.phone || 'N/A')})</option>`).join('');
+        }
+
+        async function loadAdminJobsTable() {
+            if (!isAdminLoggedIn) return;
+            await populateSelectWithUsers(document.getElementById('assignJobUserSelect'));
+            const tbody = document.getElementById('adminJobsTableBody');
+            const items = await fetchCloudUserJobs();
+            if (items.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#94a3b8; padding:22px;">এখনও কোনো Job Assign বা Submit করা হয়নি।</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = items.map((j, trueIdx) => ({ j, trueIdx })).reverse().map(({ j, trueIdx }, idx) => {
+                const amt = parseFloat(j.amount) || 0;
+                const ok = j.status === 'APPROVED' || j.status === 'PAID';
+                return `<tr>
+                    <td>${idx + 1}</td>
+                    <td style="font-size:11px; color:#94a3b8;">${escapeHtml(j.timestamp || 'N/A')}</td>
+                    <td><span class="badge-status" style="background:rgba(56,189,248,0.15);color:#7dd3fc;border:1px solid rgba(56,189,248,0.35);">${escapeHtml(j.jobType || 'ASSIGNED')}</span></td>
+                    <td>
+                        <div><strong>${escapeHtml(j.userName || 'N/A')}</strong></div>
+                        <div style="font-size:11px; color:#94a3b8;">${escapeHtml(j.userEmail || '')}</div>
+                        <div style="font-size:11px; color:#38bdf8;">${escapeHtml(j.userPhone || '')}</div>
+                    </td>
+                    <td>
+                        <div><strong>${escapeHtml(j.description || '')}</strong></div>
+                        ${j.workLink ? `<div style="font-size:11px; color:#7dd3fc; word-break:break-all;">🔗 ${escapeHtml(j.workLink)}</div>` : ''}
+                    </td>
+                    <td style="font-weight:800; color:#34d399;">৳${amt.toLocaleString()}</td>
+                    <td><span class="badge-status ${ok ? 'badge-verified' : 'badge-pending'}">${escapeHtml(j.status || 'ASSIGNED')}</span></td>
+                    <td>
+                        <div class="btn-admin-action-group">
+                            <button type="button" onclick="updateAdminJobStatus(${trueIdx}, 'APPROVED')" class="btn-tbl-sm" style="background:#10b981;">✅ Approve</button>
+                            <button type="button" onclick="updateAdminJobStatus(${trueIdx}, 'PAID')" class="btn-tbl-sm" style="background:#0284c7;">💸 Paid</button>
+                            <button type="button" onclick="deleteAdminJob(${trueIdx})" class="btn-tbl-sm" style="background:#ef4444;">🗑️ Delete</button>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        async function saveAdminAssignedJob(e) {
+            e.preventDefault();
+            if (!isAdminLoggedIn) return;
+            const userIdx = parseInt(document.getElementById('assignJobUserSelect').value, 10);
+            const students = await fetchCloudRecords();
+            const user = students[userIdx];
+            if (!user) { alert('দয়া করে একজন ইউজার নির্বাচন করুন।'); return; }
+            const description = document.getElementById('assignJobDesc').value.trim();
+            const amount = Math.max(0, parseFloat(document.getElementById('assignJobAmount').value) || 0);
+
+            const items = await fetchCloudUserJobs();
+            items.push({
+                jobType: 'ASSIGNED',
+                userName: getDisplayName(user),
+                userEmail: user.email || '',
+                userPhone: user.phone || '',
+                description,
+                workLink: '',
+                amount,
+                status: 'ASSIGNED',
+                timestamp: new Date().toLocaleString()
+            });
+            await syncUserJobsToCloud(items);
+            document.getElementById('assignJobDesc').value = '';
+            await loadAdminJobsTable();
+        }
+
+        async function updateAdminJobStatus(trueIndex, status) {
+            if (!isAdminLoggedIn) return;
+            const items = await fetchCloudUserJobs();
+            if (!items[trueIndex]) return;
+            items[trueIndex].status = status;
+            await syncUserJobsToCloud(items);
+            await loadAdminJobsTable();
+        }
+
+        async function deleteAdminJob(trueIndex) {
+            if (!isAdminLoggedIn) return;
+            const items = await fetchCloudUserJobs();
+            if (!items[trueIndex]) return;
+            if (!confirm('আপনি কি এই Job রেকর্ডটি মুছে ফেলতে চান?')) return;
+            items.splice(trueIndex, 1);
+            await syncUserJobsToCloud(items);
+            await loadAdminJobsTable();
+        }
+
+        async function loadAdminWithdrawalsAndWorkTable() {
+            if (!isAdminLoggedIn) return;
+            await populateSelectWithUsers(document.getElementById('adminRecvUserSelect'));
+
+            const withdrawBody = document.getElementById('adminWithdrawalsTableBody');
+            const withdrawals = await fetchCloudWithdrawals();
+            if (withdrawals.length === 0) {
+                withdrawBody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#94a3b8; padding:20px;">কোনো Withdrawal Request নেই।</td></tr>`;
+            } else {
+                withdrawBody.innerHTML = withdrawals.map((w, trueIdx) => ({ w, trueIdx })).reverse().map(({ w, trueIdx }, idx) => {
+                    const ok = w.status === 'APPROVED' || w.status === 'PAID';
+                    return `<tr>
+                        <td>${idx + 1}</td>
+                        <td style="font-size:11px; color:#94a3b8;">${escapeHtml(w.timestamp || 'N/A')}</td>
+                        <td>
+                            <div><strong>${escapeHtml(w.userName || 'N/A')}</strong></div>
+                            <div style="font-size:11px; color:#94a3b8;">${escapeHtml(w.userEmail || '')}</div>
+                            <div style="font-size:11px; color:#38bdf8;">${escapeHtml(w.userPhone || '')}</div>
+                        </td>
+                        <td>
+                            <div style="font-weight:700; color:#c4b5fd;">${escapeHtml(w.method || '')}</div>
+                            <div style="font-size:12px;">${escapeHtml(w.account || '')}</div>
+                        </td>
+                        <td style="font-weight:800; color:#fbbf24;">৳${(parseFloat(w.amount) || 0).toLocaleString()}</td>
+                        <td style="font-size:12px;">${escapeHtml(w.note || '-')}</td>
+                        <td><span class="badge-status ${ok ? 'badge-verified' : 'badge-pending'}">${escapeHtml(w.status || 'PENDING')}</span></td>
+                        <td>
+                            <div class="btn-admin-action-group">
+                                <button type="button" onclick="updateAdminWithdrawStatus(${trueIdx}, 'APPROVED')" class="btn-tbl-sm" style="background:#10b981;">✅ Approve</button>
+                                <button type="button" onclick="updateAdminWithdrawStatus(${trueIdx}, 'PAID')" class="btn-tbl-sm" style="background:#0284c7;">💸 Paid</button>
+                                <button type="button" onclick="deleteAdminWithdraw(${trueIdx})" class="btn-tbl-sm" style="background:#ef4444;">🗑️ Delete</button>
+                            </div>
+                        </td>
+                    </tr>`;
+                }).join('');
+            }
+
+            const workBody = document.getElementById('adminWorkReceivedTableBody');
+            const workItems = await fetchCloudWorkReceived();
+            if (workItems.length === 0) {
+                workBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#94a3b8; padding:20px;">কোনো Payment Received রেকর্ড নেই।</td></tr>`;
+            } else {
+                workBody.innerHTML = workItems.map((r, trueIdx) => ({ r, trueIdx })).reverse().map(({ r, trueIdx }, idx) => {
+                    const ok = r.status === 'VERIFIED' || r.status === 'PAID';
+                    return `<tr>
+                        <td>${idx + 1}</td>
+                        <td style="font-size:11px; color:#94a3b8;">${escapeHtml(r.timestamp || 'N/A')}</td>
+                        <td>
+                            <div><strong>${escapeHtml(r.userName || 'N/A')}</strong></div>
+                            <div style="font-size:11px; color:#94a3b8;">${escapeHtml(r.userEmail || '')}</div>
+                        </td>
+                        <td><strong>${escapeHtml(r.description || '')}</strong></td>
+                        <td style="font-weight:800; color:#34d399;">৳${(parseFloat(r.amount) || 0).toLocaleString()}</td>
+                        <td><span class="badge-status ${ok ? 'badge-verified' : 'badge-pending'}">${escapeHtml(r.status || 'RECORDED')}</span></td>
+                        <td>
+                            <div class="btn-admin-action-group">
+                                <button type="button" onclick="verifyAdminWorkReceived(${trueIdx})" class="btn-tbl-sm" style="background:#10b981;">✅ Verify</button>
+                                <button type="button" onclick="deleteAdminWorkReceived(${trueIdx})" class="btn-tbl-sm" style="background:#ef4444;">🗑️ Delete</button>
+                            </div>
+                        </td>
+                    </tr>`;
+                }).join('');
+            }
+        }
+
+        async function saveAdminWorkReceived(e) {
+            e.preventDefault();
+            if (!isAdminLoggedIn) return;
+            const userIdx = parseInt(document.getElementById('adminRecvUserSelect').value, 10);
+            const students = await fetchCloudRecords();
+            const user = students[userIdx];
+            if (!user) { alert('দয়া করে একজন ইউজার নির্বাচন করুন।'); return; }
+            const description = document.getElementById('adminRecvJobDesc').value.trim();
+            const amount = Math.max(1, parseFloat(document.getElementById('adminRecvAmount').value) || 0);
+
+            const items = await fetchCloudWorkReceived();
+            items.push({
+                userName: getDisplayName(user),
+                userEmail: user.email || '',
+                userPhone: user.phone || '',
+                description,
+                amount,
+                status: 'VERIFIED',
+                timestamp: new Date().toLocaleString()
+            });
+            await syncWorkReceivedToCloud(items);
+            document.getElementById('adminRecvJobDesc').value = '';
+            await loadAdminWithdrawalsAndWorkTable();
+        }
+
+        async function updateAdminWithdrawStatus(trueIndex, status) {
+            if (!isAdminLoggedIn) return;
+            const items = await fetchCloudWithdrawals();
+            if (!items[trueIndex]) return;
+            items[trueIndex].status = status;
+            await syncWithdrawalsToCloud(items);
+            await loadAdminWithdrawalsAndWorkTable();
+        }
+
+        async function deleteAdminWithdraw(trueIndex) {
+            if (!isAdminLoggedIn) return;
+            const items = await fetchCloudWithdrawals();
+            if (!items[trueIndex]) return;
+            if (!confirm('আপনি কি এই Withdrawal Request মুছে ফেলতে চান?')) return;
+            items.splice(trueIndex, 1);
+            await syncWithdrawalsToCloud(items);
+            await loadAdminWithdrawalsAndWorkTable();
+        }
+
+        async function verifyAdminWorkReceived(trueIndex) {
+            if (!isAdminLoggedIn) return;
+            const items = await fetchCloudWorkReceived();
+            if (!items[trueIndex]) return;
+            items[trueIndex].status = items[trueIndex].status === 'VERIFIED' ? 'RECORDED' : 'VERIFIED';
+            await syncWorkReceivedToCloud(items);
+            await loadAdminWithdrawalsAndWorkTable();
+        }
+
+        async function deleteAdminWorkReceived(trueIndex) {
+            if (!isAdminLoggedIn) return;
+            const items = await fetchCloudWorkReceived();
+            if (!items[trueIndex]) return;
+            if (!confirm('আপনি কি এই Payment Received রেকর্ডটি মুছে ফেলতে চান?')) return;
+            items.splice(trueIndex, 1);
+            await syncWorkReceivedToCloud(items);
+            await loadAdminWithdrawalsAndWorkTable();
+        }
+
         // ==========================================
         // USERS TABLE & EDIT / APPROVE / DELETE
         // ==========================================
@@ -1115,6 +1514,7 @@
                                 <div>
                                     <strong>${escapeHtml(getDisplayName(rec))}</strong>
                                     ${rec.designation ? `<div style="font-size:11px; color:#a5b4fc;">💼 ${escapeHtml(rec.designation)}</div>` : ''}
+                                    ${rec.payoutAccount ? `<div style="font-size:11px; color:#6ee7b7;">🏦 ${escapeHtml(rec.payoutMethod || 'Payout')}: ${escapeHtml(rec.payoutAccount)}</div>` : ''}
                                 </div>
                             </div>
                         </td>
@@ -1154,6 +1554,8 @@
             document.getElementById('editUserEmail').value = '';
             document.getElementById('editUserPhone').value = '';
             document.getElementById('editUserDesignation').value = '';
+            document.getElementById('editUserPayoutMethod').value = 'Bkash';
+            document.getElementById('editUserPayoutAccount').value = '';
             document.getElementById('editUserTrxId').value = '';
             document.getElementById('editUserFee').value = STANDARD_COURSE_FEE;
             document.getElementById('editUserReceived').value = '0';
@@ -1172,6 +1574,8 @@
             document.getElementById('editUserEmail').value = rec.email || '';
             document.getElementById('editUserPhone').value = rec.phone || '';
             document.getElementById('editUserDesignation').value = rec.designation || '';
+            document.getElementById('editUserPayoutMethod').value = rec.payoutMethod || 'Bkash';
+            document.getElementById('editUserPayoutAccount').value = rec.payoutAccount || '';
             document.getElementById('editUserTrxId').value = rec.trxId || '';
             document.getElementById('editUserFee').value = (rec.courseFee !== undefined && rec.courseFee !== null && rec.courseFee !== '') ? rec.courseFee : STANDARD_COURSE_FEE;
             document.getElementById('editUserReceived').value = rec.receivedAmount || 0;
@@ -1190,6 +1594,8 @@
             const email = document.getElementById('editUserEmail').value.trim().toLowerCase();
             const phone = document.getElementById('editUserPhone').value.trim();
             const designation = document.getElementById('editUserDesignation').value.trim();
+            const payoutMethod = document.getElementById('editUserPayoutMethod').value;
+            const payoutAccount = document.getElementById('editUserPayoutAccount').value.trim();
             const trxId = document.getElementById('editUserTrxId').value.trim();
             const courseFee = Math.max(0, parseFloat(document.getElementById('editUserFee').value) || 0);
             const receivedAmount = Math.max(0, parseFloat(document.getElementById('editUserReceived').value) || 0);
@@ -1205,6 +1611,8 @@
                     email,
                     phone,
                     designation,
+                    payoutMethod,
+                    payoutAccount,
                     trxId,
                     courseFee,
                     receivedAmount,
@@ -1218,6 +1626,8 @@
                     email,
                     phone,
                     designation,
+                    payoutMethod,
+                    payoutAccount,
                     trxId,
                     claimedPaid: receivedAmount,
                     receivedAmount,

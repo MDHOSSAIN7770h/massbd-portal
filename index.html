@@ -2029,7 +2029,10 @@
             <!-- Dashboard Action Buttons -->
             <div class="dash-action-bar">
                 <button type="button" class="dash-nav-btn active" id="dashNavProfile" onclick="switchUserDashboardTab('profile')">👤 PROFILE</button>
-                <button type="button" class="dash-nav-btn" id="dashNavPayment" onclick="switchUserDashboardTab('payment')">💳 PAYMENT</button>
+                <button type="button" class="dash-nav-btn" id="dashNavJobs" onclick="switchUserDashboardTab('jobs')">📋 JOBS DESCRIPTION</button>
+                <button type="button" class="dash-nav-btn" id="dashNavReceived" onclick="switchUserDashboardTab('received')">💰 PAYMENT RECEIVED &amp; WITHDRAWAL</button>
+                <button type="button" class="dash-nav-btn" id="dashNavHistory" onclick="switchUserDashboardTab('history')">📜 HISTORY (PAYMENT &amp; RECEIVED)</button>
+                <button type="button" class="dash-nav-btn" id="dashNavPayment" onclick="switchUserDashboardTab('payment')">💳 COURSE PAYMENT</button>
                 <button type="button" class="dash-nav-btn" id="dashNavPayReq" onclick="switchUserDashboardTab('payreq')">📩 SEND PAYMENT REQUEST</button>
                 <button type="button" class="dash-nav-btn" id="dashNavMdMsg" onclick="switchUserDashboardTab('mdmsg')">✉️ MESSAGE TO MD &amp; CEO</button>
                 <button type="button" class="dash-nav-btn" id="dashNavReading" onclick="switchUserDashboardTab('reading')">📚 MORE READING</button>
@@ -2037,14 +2040,14 @@
                 <a href="https://www.massbd.org" target="_blank" rel="noopener noreferrer" class="dash-nav-btn dash-website-btn">🌐 WWW.MASSBD.ORG ➔</a>
             </div>
 
-            <!-- TAB 1: PROFILE (STAMP PHOTO UPLOAD + PRESENT DESIGNATION) -->
+            <!-- TAB 1: PROFILE (NAME + EMAIL + BKASH/NAGAD/BANK A/C + PICTURE + DESIGNATION SET BY ADMIN + SUBMIT) -->
             <div id="dashTabProfile" class="dash-section-card">
-                <div style="font-size: 17px; font-weight: 800; color: #ffffff; margin-bottom: 14px;">👤 আমার প্রোফাইল (Profile &amp; Stamp Size Photo)</div>
+                <div style="font-size: 17px; font-weight: 800; color: #ffffff; margin-bottom: 14px;">👤 আমার প্রোফাইল (Profile, Payout Account &amp; Picture)</div>
                 <form onsubmit="saveUserProfile(event)">
                     <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom: 18px; padding: 14px; background: rgba(15,23,42,0.55); border-radius: 14px; border: 1px solid rgba(255,255,255,0.08);">
                         <div class="stamp-photo-box" id="dashProfileStampPreview">📷</div>
                         <div style="flex:1; min-width: 220px;">
-                            <label class="portal-label">ইউজার স্ট্যাম্প সাইজ ছবি আপলোড (STAMP SIZE PICTURE)</label>
+                            <label class="portal-label">ইউজার ছবি আপলোড (UPLOAD PICTURE)</label>
                             <input type="file" id="dashProfilePhotoInput" accept="image/*" onchange="handleStampPhotoSelected(event)" style="color:#cbd5e1; font-size:13px; margin-bottom:8px; display:block;">
                             <div style="font-size: 11.5px; color: #94a3b8; margin-bottom: 8px;">স্ট্যাম্প সাইজ প্রিভিউ (78×96px) • JPG/PNG অটোমেটিক রিসাইজ হয়ে সেভ হবে</div>
                             <button type="button" onclick="clearDashStampPhoto()" style="background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); padding: 4px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer;">🗑️ ছবি মুছুন</button>
@@ -2053,12 +2056,8 @@
 
                     <div class="form-grid-two">
                         <div class="portal-form-group">
-                            <label class="portal-label">পূর্ণ নাম (FULL NAME)</label>
+                            <label class="portal-label">নাম (NAME)</label>
                             <input type="text" id="dashProfileName" class="portal-input" required>
-                        </div>
-                        <div class="portal-form-group">
-                            <label class="portal-label">বর্তমান পদবী (PRESENT DESIGNATION)</label>
-                            <input type="text" id="dashProfileDesignation" class="portal-input" placeholder="e.g. Content Writer / Freelancer / Student">
                         </div>
                         <div class="portal-form-group">
                             <label class="portal-label">ইমেইল এড্রেস (EMAIL)</label>
@@ -2068,11 +2067,252 @@
                             <label class="portal-label">মোবাইল নম্বর (MOBILE NO)</label>
                             <input type="tel" id="dashProfilePhone" class="portal-input" required>
                         </div>
+                        <div class="portal-form-group">
+                            <label class="portal-label">পদবী — অ্যাডমিন প্রদত্ত (DESIGNATION - SET BY ADMIN)</label>
+                            <input type="text" id="dashProfileDesignation" class="portal-input" placeholder="অ্যাডমিন প্যানেল থেকে সেট করা হবে" readonly style="opacity:0.85; cursor:not-allowed; border-color: rgba(129, 140, 248, 0.45);">
+                        </div>
+                        <div class="portal-form-group">
+                            <label class="portal-label">পেমেন্ট / উইথড্র মাধ্যম (BKASH / NAGAD / BANK A/C)</label>
+                            <select id="dashProfilePayoutMethod" class="portal-input" style="background:#0f172a;">
+                                <option value="Bkash">Bkash</option>
+                                <option value="Nagad">Nagad</option>
+                                <option value="Bank A/C">Bank A/C</option>
+                            </select>
+                        </div>
+                        <div class="portal-form-group">
+                            <label class="portal-label">বিকাশ / নগদ / ব্যাংক একাউন্ট নম্বর (ACCOUNT NO / DETAILS)</label>
+                            <input type="text" id="dashProfilePayoutAccount" class="portal-input" placeholder="e.g. 017XXXXXXXX অথবা Bank Name & A/C No">
+                        </div>
                     </div>
-                    <button type="submit" class="portal-btn-primary">💾 প্রোফাইল সেভ করুন (Save Profile)</button>
+                    <button type="submit" class="portal-btn-primary">💾 Submit Profile (প্রোফাইল সাবমিট করুন)</button>
                 </form>
                 <div class="status-notice-box status-notice-approved" id="dashProfileSavedNotice" style="display:none; margin-top:12px;">
-                    <div class="status-notice-title" style="color:#34d399;">✅ প্রোফাইল সফলভাবে আপডেট হয়েছে!</div>
+                    <div class="status-notice-title" style="color:#34d399;">✅ প্রোফাইল সফলভাবে সেভ ও সাবমিট হয়েছে!</div>
+                </div>
+            </div>
+
+            <!-- TAB 1B: JOBS DESCRIPTION (ASSIGN JOBS + SUBMITTED JOBS + JOBS AMOUNT BDT - PER USER) -->
+            <div id="dashTabJobs" class="dash-section-card" style="display:none;">
+                <div style="font-size: 17px; font-weight: 800; color: #ffffff; margin-bottom: 6px;">📋 JOBS DESCRIPTION (আমার কাজ ও আয়ের বিবরণ)</div>
+                <div style="font-size: 12.5px; color: #94a3b8; margin-bottom: 14px;">এখানে শুধুমাত্র আপনার নিজের Assign Jobs, Submitted Jobs এবং Jobs Amount (BDT) দেখতে ও সাবমিট করতে পারবেন।</div>
+
+                <div class="admin-stat-row" style="margin-bottom: 16px;">
+                    <div class="stat-card">
+                        <div class="stat-card-title">ASSIGNED JOBS</div>
+                        <div class="stat-card-val" id="dashJobsAssignedCount">0</div>
+                    </div>
+                    <div class="stat-card" style="border-color: rgba(56, 189, 248, 0.4);">
+                        <div class="stat-card-title" style="color: #7dd3fc;">SUBMITTED JOBS</div>
+                        <div class="stat-card-val" style="color: #38bdf8;" id="dashJobsSubmittedCount">0</div>
+                    </div>
+                    <div class="stat-card" style="border-color: rgba(16, 185, 129, 0.4);">
+                        <div class="stat-card-title" style="color: #6ee7b7;">TOTAL JOBS AMOUNT (BDT)</div>
+                        <div class="stat-card-val" style="color: #10b981;" id="dashJobsTotalAmount">৳0</div>
+                    </div>
+                </div>
+
+                <!-- Assigned Jobs List -->
+                <div style="font-size: 14px; font-weight: 800; color: #7dd3fc; margin-bottom: 8px;">📌 Assign Jobs (অ্যাডমিন প্রদত্ত কাজসমূহ)</div>
+                <div class="admin-table-container" style="margin-bottom: 18px;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>তারিখ</th>
+                                <th>Jobs Description</th>
+                                <th>Jobs Amount (BDT)</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashAssignedJobsBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Submit Completed Job Form -->
+                <div style="background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 14px; padding: 16px; margin-bottom: 18px;">
+                    <div style="font-size: 14.5px; font-weight: 800; color: #ffffff; margin-bottom: 10px;">📤 Submit Job (সম্পন্ন কাজ সাবমিট করুন)</div>
+                    <form onsubmit="submitUserCompletedJob(event)">
+                        <input type="hidden" id="dashSubmitJobRefIdx" value="-1">
+                        <div class="form-grid-two">
+                            <div class="portal-form-group">
+                                <label class="portal-label">JOBS DESCRIPTION (কাজের বিবরণ)</label>
+                                <input type="text" id="dashSubmitJobTitle" class="portal-input" placeholder="e.g. UK Content Writing Article #01" required>
+                            </div>
+                            <div class="portal-form-group">
+                                <label class="portal-label">JOBS AMOUNT (BDT)</label>
+                                <input type="number" id="dashSubmitJobAmount" class="portal-input" placeholder="e.g. 1500" min="0" required>
+                            </div>
+                            <div class="portal-form-group form-grid-full">
+                                <label class="portal-label">কাজের লিংক / ডেলিভারি বিবরণ (WORK LINK / NOTES)</label>
+                                <input type="text" id="dashSubmitJobLink" class="portal-input" placeholder="Google Doc / Drive লিংক অথবা কাজের নোট লিখুন..." required>
+                            </div>
+                        </div>
+                        <button type="submit" class="portal-btn-primary" style="background: linear-gradient(135deg, #0284c7, #4f46e5);">📤 Submit Job (কাজ সাবমিট করুন)</button>
+                    </form>
+                    <div class="status-notice-box status-notice-approved" id="dashJobSubmitNotice" style="display:none; margin-top:12px;">
+                        <div class="status-notice-title" style="color:#34d399;">✅ আপনার কাজ সফলভাবে সাবমিট হয়েছে!</div>
+                    </div>
+                </div>
+
+                <!-- Submitted Jobs List -->
+                <div style="font-size: 14px; font-weight: 800; color: #34d399; margin-bottom: 8px;">✅ Submitted Jobs (আপনার সাবমিট করা কাজ)</div>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>তারিখ</th>
+                                <th>Jobs Description &amp; Work Link</th>
+                                <th>Jobs Amount (BDT)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashSubmittedJobsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 1C: PAYMENT RECEIVED (JOBS DESCRIPTION + AMOUNT RECEIVED + ADD) + WITHDRAWAL REQUEST FORM -->
+            <div id="dashTabReceived" class="dash-section-card" style="display:none;">
+                <div style="font-size: 17px; font-weight: 800; color: #ffffff; margin-bottom: 6px;">💰 PAYMENT RECEIVED &amp; WITHDRAWAL REQUEST</div>
+                <div style="font-size: 12.5px; color: #94a3b8; margin-bottom: 14px;">আপনার প্রাপ্ত কাজের পেমেন্ট যুক্ত করুন এবং Bkash / Nagad / Bank A/C-তে টাকা উত্তোলনের (Withdrawal) আবেদন করুন।</div>
+
+                <div class="admin-stat-row" style="margin-bottom: 16px;">
+                    <div class="stat-card" style="border-color: rgba(16, 185, 129, 0.4);">
+                        <div class="stat-card-title" style="color: #6ee7b7;">TOTAL AMOUNT RECEIVED</div>
+                        <div class="stat-card-val" style="color: #10b981;" id="dashRecvTotalAmt">৳0</div>
+                    </div>
+                    <div class="stat-card" style="border-color: rgba(245, 158, 11, 0.4);">
+                        <div class="stat-card-title" style="color: #fde047;">WITHDRAWAL REQUESTED</div>
+                        <div class="stat-card-val" style="color: #f59e0b;" id="dashWithdrawTotalAmt">৳0</div>
+                    </div>
+                    <div class="stat-card" style="border-color: rgba(56, 189, 248, 0.4);">
+                        <div class="stat-card-title" style="color: #7dd3fc;">NET BALANCE (BDT)</div>
+                        <div class="stat-card-val" style="color: #38bdf8;" id="dashRecvNetBalance">৳0</div>
+                    </div>
+                </div>
+
+                <!-- Form 1: Payment Received Add -->
+                <div style="background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 14px; padding: 16px; margin-bottom: 18px;">
+                    <div style="font-size: 14.5px; font-weight: 800; color: #6ee7b7; margin-bottom: 10px;">➕ Payment Received (কাজের বিবরণ ও প্রাপ্ত টাকা যুক্ত করুন)</div>
+                    <form onsubmit="addUserPaymentReceived(event)">
+                        <div class="form-grid-two">
+                            <div class="portal-form-group">
+                                <label class="portal-label">JOBS DESCRIPTION (কাজের বিবরণ)</label>
+                                <input type="text" id="dashRecvJobDesc" class="portal-input" placeholder="e.g. Bangla Content Writing Batch 2" required>
+                            </div>
+                            <div class="portal-form-group">
+                                <label class="portal-label">AMOUNT RECEIVED (BDT)</label>
+                                <input type="number" id="dashRecvAmount" class="portal-input" placeholder="e.g. 2000" min="1" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="portal-btn-primary" style="background: linear-gradient(135deg, #10b981, #059669);">➕ Add Payment Received</button>
+                    </form>
+                    <div class="status-notice-box status-notice-approved" id="dashRecvNotice" style="display:none; margin-top:12px;">
+                        <div class="status-notice-title" style="color:#34d399;">✅ Payment Received সফলভাবে যোগ হয়েছে!</div>
+                    </div>
+
+                    <div class="admin-table-container" style="margin-top: 14px;">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>তারিখ</th>
+                                    <th>Jobs Description</th>
+                                    <th>Amount Received (BDT)</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashRecvListBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Form 2: Withdrawal Request Form -->
+                <div style="background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 14px; padding: 16px;">
+                    <div style="font-size: 14.5px; font-weight: 800; color: #fde047; margin-bottom: 10px;">🏦 Withdrawal Request Form (টাকা উত্তোলনের ফর্ম)</div>
+                    <form onsubmit="submitUserWithdrawalRequest(event)">
+                        <div class="form-grid-two">
+                            <div class="portal-form-group">
+                                <label class="portal-label">WITHDRAWAL METHOD (BKASH / NAGAD / BANK A/C)</label>
+                                <select id="dashWithdrawMethod" class="portal-input" style="background:#0f172a;">
+                                    <option value="Bkash">Bkash</option>
+                                    <option value="Nagad">Nagad</option>
+                                    <option value="Bank A/C">Bank A/C</option>
+                                </select>
+                            </div>
+                            <div class="portal-form-group">
+                                <label class="portal-label">ACCOUNT NUMBER / DETAILS (একাউন্ট নম্বর)</label>
+                                <input type="text" id="dashWithdrawAccount" class="portal-input" placeholder="017XXXXXXXX বা Bank A/C বিবরণ" required>
+                            </div>
+                            <div class="portal-form-group">
+                                <label class="portal-label">WITHDRAW AMOUNT (BDT)</label>
+                                <input type="number" id="dashWithdrawAmount" class="portal-input" placeholder="e.g. 1500" min="1" required>
+                            </div>
+                            <div class="portal-form-group">
+                                <label class="portal-label">নোট / রেফারেন্স (NOTE - ঐচ্ছিক)</label>
+                                <input type="text" id="dashWithdrawNote" class="portal-input" placeholder="e.g. Weekly Payout">
+                            </div>
+                        </div>
+                        <button type="submit" class="portal-btn-primary" style="background: linear-gradient(135deg, #d97706, #ea580c);">🏦 Submit Withdrawal Request</button>
+                    </form>
+                    <div class="status-notice-box status-notice-approved" id="dashWithdrawNotice" style="display:none; margin-top:12px;">
+                        <div class="status-notice-title" style="color:#34d399;">✅ আপনার Withdrawal Request অ্যাডমিনের কাছে পাঠানো হয়েছে!</div>
+                    </div>
+
+                    <div class="admin-table-container" style="margin-top: 14px;">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>তারিখ</th>
+                                    <th>Method &amp; A/C</th>
+                                    <th>Amount (BDT)</th>
+                                    <th>Note</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashWithdrawListBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 1D: HISTORY (PAYMENT AND RECEIVED - PER USER ONLY) -->
+            <div id="dashTabHistory" class="dash-section-card" style="display:none;">
+                <div style="font-size: 17px; font-weight: 800; color: #ffffff; margin-bottom: 6px;">📜 MY HISTORY (PAYMENT &amp; RECEIVED)</div>
+                <div style="font-size: 12.5px; color: #94a3b8; margin-bottom: 14px;">এখানে শুধুমাত্র আপনার নিজের পাঠানো পেমেন্ট, প্রাপ্ত কাজের পেমেন্ট (Received) এবং উত্তোলন (Withdrawal) হিস্ট্রি দেখানো হচ্ছে।</div>
+
+                <div class="admin-stat-row" style="margin-bottom: 16px;">
+                    <div class="stat-card">
+                        <div class="stat-card-title">COURSE PAYMENT SENT</div>
+                        <div class="stat-card-val" id="dashHistSentTotal">৳0</div>
+                    </div>
+                    <div class="stat-card" style="border-color: rgba(16, 185, 129, 0.4);">
+                        <div class="stat-card-title" style="color: #6ee7b7;">PAYMENT RECEIVED (WORK)</div>
+                        <div class="stat-card-val" style="color: #10b981;" id="dashHistRecvTotal">৳0</div>
+                    </div>
+                    <div class="stat-card" style="border-color: rgba(245, 158, 11, 0.4);">
+                        <div class="stat-card-title" style="color: #fde047;">WITHDRAWALS</div>
+                        <div class="stat-card-val" style="color: #f59e0b;" id="dashHistWithdrawTotal">৳0</div>
+                    </div>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>তারিখ ও সময়</th>
+                                <th>ধরন (TYPE)</th>
+                                <th>বিবরণ (JOBS DESCRIPTION / METHOD)</th>
+                                <th>পরিমাণ (BDT)</th>
+                                <th>স্ট্যাটাস</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashPersonalHistoryBody"></tbody>
+                    </table>
                 </div>
             </div>
 
@@ -2205,10 +2445,16 @@
         const VIDEO_LECTURES_CLOUD_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/video_lectures.json";
         const PAYMENT_HISTORY_CLOUD_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/payment_history.json";
         const MD_MESSAGES_CLOUD_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/md_messages.json";
+        const USER_JOBS_CLOUD_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/user_jobs.json";
+        const WORK_RECEIVED_CLOUD_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/work_received.json";
+        const WITHDRAWALS_CLOUD_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/withdrawals.json";
         const STUDENT_STORAGE_KEY = "MASSBD_LOGIN_SPREADSHEET";
         const VIDEO_LECTURES_STORAGE_KEY = "MASSBD_VIDEO_LECTURE_BUTTONS";
         const PAYMENT_HISTORY_STORAGE_KEY = "MASSBD_PAYMENT_HISTORY";
         const MD_MESSAGES_STORAGE_KEY = "MASSBD_MD_MESSAGES";
+        const USER_JOBS_STORAGE_KEY = "MASSBD_USER_JOBS";
+        const WORK_RECEIVED_STORAGE_KEY = "MASSBD_WORK_RECEIVED";
+        const WITHDRAWALS_STORAGE_KEY = "MASSBD_WITHDRAWALS";
         const PAYMENT_HISTORY_SEEDED_KEY = "MASSBD_PAYMENT_HISTORY_SEEDED";
         const DASHBOARD_URL = "https://sites.google.com/view/usdpoound-income/video-lecture";
         const VIDEO_LECTURES_URL = "https://sites.google.com/view/usdpoound-income/video-lecture";
@@ -2797,9 +3043,9 @@
 
             document.getElementById('dashHeaderName').innerText = displayName;
             document.getElementById('dashHeaderDesignation').innerText = user.designation
-                ? `💼 Present Designation: ${user.designation}`
-                : '💼 Present Designation: Not Set (প্রোফাইলে যোগ করুন)';
-            document.getElementById('dashHeaderMeta').innerText = [user.email, user.phone].filter(Boolean).join(' • ');
+                ? `💼 Designation (Set By Admin): ${user.designation}`
+                : '💼 Designation: অ্যাডমিন কর্তৃক এখনও নির্ধারিত হয়নি';
+            document.getElementById('dashHeaderMeta').innerText = [user.email, user.phone, user.payoutAccount ? `${user.payoutMethod || 'Payout'}: ${user.payoutAccount}` : ''].filter(Boolean).join(' • ');
 
             const statusBadge = document.getElementById('dashHeaderStatus');
             statusBadge.innerText = isApproved ? '✅ APPROVED' : '⏳ PENDING';
@@ -2810,10 +3056,17 @@
             renderStampPreview(document.getElementById('dashProfileStampPreview'), pendingStampPhotoDataUrl, '📷');
 
             document.getElementById('dashProfileName').value = user.name || user.fullName || '';
-            document.getElementById('dashProfileDesignation').value = user.designation || '';
+            const desigEl = document.getElementById('dashProfileDesignation');
+            desigEl.value = user.designation || '';
+            desigEl.readOnly = !user.isAdminSession;
             document.getElementById('dashProfileEmail').value = user.email || '';
             document.getElementById('dashProfilePhone').value = user.phone || '';
+            document.getElementById('dashProfilePayoutMethod').value = user.payoutMethod || 'Bkash';
+            document.getElementById('dashProfilePayoutAccount').value = user.payoutAccount || '';
             document.getElementById('dashProfileSavedNotice').style.display = 'none';
+
+            document.getElementById('dashWithdrawMethod').value = user.payoutMethod || 'Bkash';
+            document.getElementById('dashWithdrawAccount').value = user.payoutAccount || '';
 
             document.getElementById('dashPayCourseFee').innerText = `৳${fee.toLocaleString()}`;
             document.getElementById('dashPayReceivedAmt').innerText = `৳${recv.toLocaleString()}`;
@@ -2824,12 +3077,21 @@
 
             document.getElementById('dashPayReqNotice').style.display = 'none';
             document.getElementById('dashMdNotice').style.display = 'none';
+            document.getElementById('dashJobSubmitNotice').style.display = 'none';
+            document.getElementById('dashRecvNotice').style.display = 'none';
+            document.getElementById('dashWithdrawNotice').style.display = 'none';
             renderUserSentMdMessages();
+            renderUserJobsTab();
+            renderUserReceivedAndWithdrawalsTab();
+            renderUserHistoryTab();
         }
 
         function switchUserDashboardTab(tab) {
             const tabs = {
                 profile: { panel: 'dashTabProfile', btn: 'dashNavProfile' },
+                jobs: { panel: 'dashTabJobs', btn: 'dashNavJobs' },
+                received: { panel: 'dashTabReceived', btn: 'dashNavReceived' },
+                history: { panel: 'dashTabHistory', btn: 'dashNavHistory' },
                 payment: { panel: 'dashTabPayment', btn: 'dashNavPayment' },
                 payreq: { panel: 'dashTabPayReq', btn: 'dashNavPayReq' },
                 mdmsg: { panel: 'dashTabMdMsg', btn: 'dashNavMdMsg' },
@@ -2843,6 +3105,9 @@
             document.getElementById(selected.panel).style.display = 'block';
             document.getElementById(selected.btn).classList.add('active');
             if (tab === 'mdmsg') renderUserSentMdMessages();
+            if (tab === 'jobs') renderUserJobsTab();
+            if (tab === 'received') renderUserReceivedAndWithdrawalsTab();
+            if (tab === 'history') renderUserHistoryTab();
         }
 
         function resizeImageToStampDataUrl(file) {
@@ -2893,15 +3158,333 @@
             renderStampPreview(document.getElementById('dashProfileStampPreview'), '', '📷');
         }
 
+        function doesRecordBelongToUser(item, user) {
+            if (!item || !user) return false;
+            const uEmail = String(user.email || '').trim().toLowerCase();
+            const uPhone = normalizePhoneValue(user.phone);
+            const iEmail = String(item.userEmail || '').trim().toLowerCase();
+            const iPhone = normalizePhoneValue(item.userPhone);
+            return Boolean((uEmail && iEmail === uEmail) || (uPhone && iPhone && iPhone === uPhone));
+        }
+
+        function fetchCloudUserJobs() {
+            return fetchCloudCollection(USER_JOBS_CLOUD_ENDPOINT, USER_JOBS_STORAGE_KEY);
+        }
+        function syncUserJobsToCloud(items) {
+            return syncCloudCollection(USER_JOBS_CLOUD_ENDPOINT, USER_JOBS_STORAGE_KEY, items);
+        }
+        function fetchCloudWorkReceived() {
+            return fetchCloudCollection(WORK_RECEIVED_CLOUD_ENDPOINT, WORK_RECEIVED_STORAGE_KEY);
+        }
+        function syncWorkReceivedToCloud(items) {
+            return syncCloudCollection(WORK_RECEIVED_CLOUD_ENDPOINT, WORK_RECEIVED_STORAGE_KEY, items);
+        }
+        function fetchCloudWithdrawals() {
+            return fetchCloudCollection(WITHDRAWALS_CLOUD_ENDPOINT, WITHDRAWALS_STORAGE_KEY);
+        }
+        function syncWithdrawalsToCloud(items) {
+            return syncCloudCollection(WITHDRAWALS_CLOUD_ENDPOINT, WITHDRAWALS_STORAGE_KEY, items);
+        }
+
+        async function renderUserJobsTab() {
+            const active = getActiveUser();
+            if (!active) return;
+            const allJobs = await fetchCloudUserJobs();
+            const myJobs = allJobs
+                .map((job, trueIdx) => ({ job, trueIdx }))
+                .filter(({ job }) => doesRecordBelongToUser(job, active))
+                .reverse();
+
+            const assigned = myJobs.filter(({ job }) => String(job.jobType || 'ASSIGNED').toUpperCase() === 'ASSIGNED');
+            const submitted = myJobs.filter(({ job }) => String(job.jobType || '').toUpperCase() === 'SUBMITTED');
+            const totalJobAmt = myJobs.reduce((sum, { job }) => sum + (parseFloat(job.amount) || 0), 0);
+
+            document.getElementById('dashJobsAssignedCount').innerText = assigned.length;
+            document.getElementById('dashJobsSubmittedCount').innerText = submitted.length;
+            document.getElementById('dashJobsTotalAmount').innerText = `৳${totalJobAmt.toLocaleString()}`;
+
+            const assignedBody = document.getElementById('dashAssignedJobsBody');
+            if (assigned.length === 0) {
+                assignedBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8; padding:18px;">আপনার জন্য এখনও কোনো Assign Job দেওয়া হয়নি।</td></tr>`;
+            } else {
+                assignedBody.innerHTML = assigned.map(({ job, trueIdx }, idx) => {
+                    const amt = parseFloat(job.amount) || 0;
+                    const isDone = job.status === 'SUBMITTED' || job.status === 'APPROVED' || job.status === 'PAID';
+                    return `<tr>
+                        <td>${idx + 1}</td>
+                        <td style="font-size:11px; color:#94a3b8;">${escapeHtml(job.timestamp || 'N/A')}</td>
+                        <td><strong>${escapeHtml(job.description || '')}</strong></td>
+                        <td style="font-weight:800; color:#34d399;">৳${amt.toLocaleString()}</td>
+                        <td><span class="badge-status ${isDone ? 'badge-verified' : 'badge-pending'}">${escapeHtml(job.status || 'ASSIGNED')}</span></td>
+                        <td>
+                            <button type="button" onclick="prefillJobSubmission(${trueIdx})" class="btn-tbl-sm" style="background:#0284c7;">📤 Submit Job</button>
+                        </td>
+                    </tr>`;
+                }).join('');
+            }
+
+            const submittedBody = document.getElementById('dashSubmittedJobsBody');
+            if (submitted.length === 0) {
+                submittedBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#94a3b8; padding:18px;">আপনি এখনও কোনো কাজ সাবমিট করেননি।</td></tr>`;
+            } else {
+                submittedBody.innerHTML = submitted.map(({ job }, idx) => {
+                    const amt = parseFloat(job.amount) || 0;
+                    const isVerified = job.status === 'APPROVED' || job.status === 'PAID';
+                    return `<tr>
+                        <td>${idx + 1}</td>
+                        <td style="font-size:11px; color:#94a3b8;">${escapeHtml(job.timestamp || 'N/A')}</td>
+                        <td>
+                            <div><strong>${escapeHtml(job.description || '')}</strong></div>
+                            ${job.workLink ? `<div style="font-size:11.5px; color:#7dd3fc; word-break:break-all;">🔗 ${escapeHtml(job.workLink)}</div>` : ''}
+                        </td>
+                        <td style="font-weight:800; color:#34d399;">৳${amt.toLocaleString()}</td>
+                        <td><span class="badge-status ${isVerified ? 'badge-verified' : 'badge-pending'}">${escapeHtml(job.status || 'SUBMITTED')}</span></td>
+                    </tr>`;
+                }).join('');
+            }
+        }
+
+        async function prefillJobSubmission(trueIndex) {
+            const allJobs = await fetchCloudUserJobs();
+            const job = allJobs[trueIndex];
+            if (!job) return;
+            document.getElementById('dashSubmitJobRefIdx').value = String(trueIndex);
+            document.getElementById('dashSubmitJobTitle').value = job.description || '';
+            document.getElementById('dashSubmitJobAmount').value = job.amount || 0;
+            document.getElementById('dashSubmitJobLink').focus();
+        }
+
+        async function submitUserCompletedJob(e) {
+            e.preventDefault();
+            const active = getActiveUser();
+            if (!active) return;
+            const refIdx = parseInt(document.getElementById('dashSubmitJobRefIdx').value, 10);
+            const description = document.getElementById('dashSubmitJobTitle').value.trim();
+            const amount = Math.max(0, parseFloat(document.getElementById('dashSubmitJobAmount').value) || 0);
+            const workLink = document.getElementById('dashSubmitJobLink').value.trim();
+
+            const allJobs = await fetchCloudUserJobs();
+            if (refIdx >= 0 && allJobs[refIdx] && doesRecordBelongToUser(allJobs[refIdx], active)) {
+                allJobs[refIdx].status = 'SUBMITTED';
+            }
+            allJobs.push({
+                jobType: 'SUBMITTED',
+                userName: getDisplayName(active),
+                userEmail: active.email || '',
+                userPhone: active.phone || '',
+                description,
+                workLink,
+                amount,
+                status: 'SUBMITTED',
+                timestamp: new Date().toLocaleString()
+            });
+            await syncUserJobsToCloud(allJobs);
+            document.getElementById('dashSubmitJobRefIdx').value = '-1';
+            document.getElementById('dashSubmitJobTitle').value = '';
+            document.getElementById('dashSubmitJobAmount').value = '';
+            document.getElementById('dashSubmitJobLink').value = '';
+            document.getElementById('dashJobSubmitNotice').style.display = 'block';
+            await renderUserJobsTab();
+        }
+
+        async function renderUserReceivedAndWithdrawalsTab() {
+            const active = getActiveUser();
+            if (!active) return;
+
+            const allRecv = await fetchCloudWorkReceived();
+            const myRecv = allRecv.filter(item => doesRecordBelongToUser(item, active)).reverse();
+            const totalRecv = myRecv.reduce((sum, item) => sum + (parseFloat(item.amount) || 0), 0);
+
+            const allWithdraw = await fetchCloudWithdrawals();
+            const myWithdraw = allWithdraw.filter(item => doesRecordBelongToUser(item, active)).reverse();
+            const totalWithdraw = myWithdraw.reduce((sum, item) => sum + (parseFloat(item.amount) || 0), 0);
+
+            document.getElementById('dashRecvTotalAmt').innerText = `৳${totalRecv.toLocaleString()}`;
+            document.getElementById('dashWithdrawTotalAmt').innerText = `৳${totalWithdraw.toLocaleString()}`;
+            document.getElementById('dashRecvNetBalance').innerText = `৳${Math.max(0, totalRecv - totalWithdraw).toLocaleString()}`;
+
+            const recvBody = document.getElementById('dashRecvListBody');
+            if (myRecv.length === 0) {
+                recvBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#94a3b8; padding:18px;">কোনো Payment Received এন্ট্রি নেই।</td></tr>`;
+            } else {
+                recvBody.innerHTML = myRecv.map((item, idx) => `<tr>
+                    <td>${idx + 1}</td>
+                    <td style="font-size:11px; color:#94a3b8;">${escapeHtml(item.timestamp || 'N/A')}</td>
+                    <td><strong>${escapeHtml(item.description || '')}</strong></td>
+                    <td style="font-weight:800; color:#34d399;">৳${(parseFloat(item.amount) || 0).toLocaleString()}</td>
+                    <td><span class="badge-status ${item.status === 'VERIFIED' ? 'badge-verified' : 'badge-pending'}">${escapeHtml(item.status || 'RECORDED')}</span></td>
+                </tr>`).join('');
+            }
+
+            const withdrawBody = document.getElementById('dashWithdrawListBody');
+            if (myWithdraw.length === 0) {
+                withdrawBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8; padding:18px;">কোনো Withdrawal Request নেই।</td></tr>`;
+            } else {
+                withdrawBody.innerHTML = myWithdraw.map((item, idx) => {
+                    const ok = item.status === 'APPROVED' || item.status === 'PAID';
+                    return `<tr>
+                        <td>${idx + 1}</td>
+                        <td style="font-size:11px; color:#94a3b8;">${escapeHtml(item.timestamp || 'N/A')}</td>
+                        <td>
+                            <div style="font-weight:700; color:#c4b5fd;">${escapeHtml(item.method || '')}</div>
+                            <div style="font-size:12px;">${escapeHtml(item.account || '')}</div>
+                        </td>
+                        <td style="font-weight:800; color:#fbbf24;">৳${(parseFloat(item.amount) || 0).toLocaleString()}</td>
+                        <td style="font-size:12px;">${escapeHtml(item.note || '-')}</td>
+                        <td><span class="badge-status ${ok ? 'badge-verified' : 'badge-pending'}">${escapeHtml(item.status || 'PENDING')}</span></td>
+                    </tr>`;
+                }).join('');
+            }
+        }
+
+        async function addUserPaymentReceived(e) {
+            e.preventDefault();
+            const active = getActiveUser();
+            if (!active) return;
+            const description = document.getElementById('dashRecvJobDesc').value.trim();
+            const amount = Math.max(1, parseFloat(document.getElementById('dashRecvAmount').value) || 0);
+
+            const items = await fetchCloudWorkReceived();
+            items.push({
+                userName: getDisplayName(active),
+                userEmail: active.email || '',
+                userPhone: active.phone || '',
+                description,
+                amount,
+                status: 'RECORDED',
+                timestamp: new Date().toLocaleString()
+            });
+            await syncWorkReceivedToCloud(items);
+            document.getElementById('dashRecvJobDesc').value = '';
+            document.getElementById('dashRecvAmount').value = '';
+            document.getElementById('dashRecvNotice').style.display = 'block';
+            await renderUserReceivedAndWithdrawalsTab();
+            await renderUserHistoryTab();
+        }
+
+        async function submitUserWithdrawalRequest(e) {
+            e.preventDefault();
+            const active = getActiveUser();
+            if (!active) return;
+            const method = document.getElementById('dashWithdrawMethod').value;
+            const account = document.getElementById('dashWithdrawAccount').value.trim();
+            const amount = Math.max(1, parseFloat(document.getElementById('dashWithdrawAmount').value) || 0);
+            const note = document.getElementById('dashWithdrawNote').value.trim();
+
+            const items = await fetchCloudWithdrawals();
+            items.push({
+                userName: getDisplayName(active),
+                userEmail: active.email || '',
+                userPhone: active.phone || '',
+                method,
+                account,
+                amount,
+                note,
+                status: 'PENDING',
+                timestamp: new Date().toLocaleString()
+            });
+            await syncWithdrawalsToCloud(items);
+            document.getElementById('dashWithdrawAmount').value = '';
+            document.getElementById('dashWithdrawNote').value = '';
+            document.getElementById('dashWithdrawNotice').style.display = 'block';
+            await renderUserReceivedAndWithdrawalsTab();
+            await renderUserHistoryTab();
+        }
+
+        async function renderUserHistoryTab() {
+            const active = getActiveUser();
+            if (!active) return;
+            const [sentList, recvList, withdrawList] = await Promise.all([
+                fetchCloudPaymentHistory(),
+                fetchCloudWorkReceived(),
+                fetchCloudWithdrawals()
+            ]);
+
+            const mySent = sentList.filter(i => doesRecordBelongToUser(i, active));
+            const myRecv = recvList.filter(i => doesRecordBelongToUser(i, active));
+            const myWithdraw = withdrawList.filter(i => doesRecordBelongToUser(i, active));
+
+            const sentTotal = mySent.reduce((s, i) => s + (parseFloat(i.amount) || 0), 0);
+            const recvTotal = myRecv.reduce((s, i) => s + (parseFloat(i.amount) || 0), 0);
+            const withdrawTotal = myWithdraw.reduce((s, i) => s + (parseFloat(i.amount) || 0), 0);
+
+            document.getElementById('dashHistSentTotal').innerText = `৳${sentTotal.toLocaleString()}`;
+            document.getElementById('dashHistRecvTotal').innerText = `৳${recvTotal.toLocaleString()}`;
+            document.getElementById('dashHistWithdrawTotal').innerText = `৳${withdrawTotal.toLocaleString()}`;
+
+            const combined = [
+                ...mySent.map(i => ({
+                    timestamp: i.timestamp || 'N/A',
+                    kind: '💳 PAYMENT SENT',
+                    kindColor: '#7dd3fc',
+                    desc: `${i.method || 'Payment'} (${i.trxId || 'N/A'}) ${i.note ? '• ' + i.note : ''}`,
+                    amount: parseFloat(i.amount) || 0,
+                    status: i.status || 'PENDING'
+                })),
+                ...myRecv.map(i => ({
+                    timestamp: i.timestamp || 'N/A',
+                    kind: '💰 RECEIVED',
+                    kindColor: '#34d399',
+                    desc: i.description || 'Job Payment',
+                    amount: parseFloat(i.amount) || 0,
+                    status: i.status || 'RECORDED'
+                })),
+                ...myWithdraw.map(i => ({
+                    timestamp: i.timestamp || 'N/A',
+                    kind: '🏦 WITHDRAWAL',
+                    kindColor: '#fbbf24',
+                    desc: `${i.method || ''} • ${i.account || ''} ${i.note ? '(' + i.note + ')' : ''}`,
+                    amount: parseFloat(i.amount) || 0,
+                    status: i.status || 'PENDING'
+                }))
+            ].reverse();
+
+            const tbody = document.getElementById('dashPersonalHistoryBody');
+            if (combined.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8; padding:20px;">এখনও আপনার কোনো লেনদেন হিস্ট্রি নেই।</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = combined.map((row, idx) => {
+                const good = row.status === 'VERIFIED' || row.status === 'APPROVED' || row.status === 'PAID' || row.status === 'RECORDED';
+                return `<tr>
+                    <td>${idx + 1}</td>
+                    <td style="font-size:11px; color:#94a3b8;">${escapeHtml(row.timestamp)}</td>
+                    <td style="font-weight:800; color:${row.kindColor};">${row.kind}</td>
+                    <td>${escapeHtml(row.desc)}</td>
+                    <td style="font-weight:800; color:#ffffff;">৳${row.amount.toLocaleString()}</td>
+                    <td><span class="badge-status ${good ? 'badge-verified' : 'badge-pending'}">${escapeHtml(row.status)}</span></td>
+                </tr>`;
+            }).join('');
+        }
+
         async function saveUserProfile(e) {
             e.preventDefault();
             const active = getActiveUser();
             if (!active) return;
 
             const name = document.getElementById('dashProfileName').value.trim();
-            const designation = document.getElementById('dashProfileDesignation').value.trim();
+            const adminSetDesignation = active.isAdminSession
+                ? document.getElementById('dashProfileDesignation').value.trim()
+                : (active.designation || '');
             const phone = document.getElementById('dashProfilePhone').value.trim();
             const email = (active.email || document.getElementById('dashProfileEmail').value || '').trim().toLowerCase();
+            const payoutMethod = document.getElementById('dashProfilePayoutMethod').value;
+            const payoutAccount = document.getElementById('dashProfilePayoutAccount').value.trim();
+
+            if (active.isAdminSession) {
+                const updatedAdmin = {
+                    ...active,
+                    name,
+                    phone,
+                    designation: adminSetDesignation,
+                    payoutMethod,
+                    payoutAccount,
+                    stampPhoto: pendingStampPhotoDataUrl || ''
+                };
+                populateUserDashboardUI(updatedAdmin);
+                document.getElementById('dashProfileSavedNotice').style.display = 'block';
+                return;
+            }
 
             const records = await fetchCloudRecords();
             let idx = records.findIndex(r =>
@@ -2917,8 +3500,10 @@
                 records[idx] = {
                     ...records[idx],
                     name,
-                    designation,
+                    designation: records[idx].designation || adminSetDesignation || '',
                     phone,
+                    payoutMethod,
+                    payoutAccount,
                     stampPhoto: pendingStampPhotoDataUrl || '',
                     updatedAt: new Date().toLocaleString()
                 };
@@ -2929,7 +3514,9 @@
                     name,
                     email,
                     phone,
-                    designation,
+                    designation: adminSetDesignation || '',
+                    payoutMethod,
+                    payoutAccount,
                     stampPhoto: pendingStampPhotoDataUrl || '',
                     updatedAt: new Date().toLocaleString()
                 };
