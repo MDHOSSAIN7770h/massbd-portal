@@ -1759,14 +1759,30 @@
         </div>
     </div>
 
-    <!-- 2B. VIDEO LECTURES APPROVAL GATE MODAL -->
+    <!-- 2B. VIDEO LECTURES APPROVAL GATE MODAL (EMAIL + MOBILE MATCH) -->
     <div class="portal-modal-overlay" id="videoAccessModal">
-        <div class="portal-modal-box" style="max-width: 640px;">
+        <div class="portal-modal-box" style="max-width: 720px;">
             <button class="modal-close-cross" onclick="closeVideoAccessModal()">✕</button>
             <div class="modal-heading" id="videoModalHeading">🎬 VIDEO LECTURES ACCESS</div>
-            <div class="modal-subline" id="videoModalSubline">অ্যাডমিন অনুমোদিত শিক্ষার্থীরা ভিডিও লেকচারে প্রবেশ করতে পারবেন</div>
+            <div class="modal-subline" id="videoModalSubline">ভিডিও ডাটাবেসে প্রবেশ করতে আপনার অনুমোদিত ইমেইল এবং মোবাইল নম্বর দিন</div>
 
-            <div class="status-notice-box status-notice-pending" id="videoNoticeBox" style="display: block; margin-top: 8px;">
+            <form id="videoVerifyForm" onsubmit="verifyVideoAccessByEmailPhone(event)">
+                <div class="form-grid-two">
+                    <div class="portal-form-group">
+                        <label class="portal-label">ইমেইল এড্রেস (EMAIL)</label>
+                        <input type="email" id="videoVerifyEmail" class="portal-input" placeholder="name@example.com" required>
+                    </div>
+                    <div class="portal-form-group">
+                        <label class="portal-label">মোবাইল নম্বর (MOBILE NO)</label>
+                        <input type="tel" id="videoVerifyPhone" class="portal-input" placeholder="017XXXXXXXX" required>
+                    </div>
+                </div>
+                <button type="submit" class="portal-btn-primary" style="background: linear-gradient(135deg, #e11d48, #f97316);">
+                    🔓 ইমেইল ও মোবাইল যাচাই করে প্রবেশ করুন
+                </button>
+            </form>
+
+            <div class="status-notice-box status-notice-pending" id="videoNoticeBox" style="display: none; margin-top: 16px;">
                 <div class="status-notice-title" id="videoNoticeTitle" style="color: #fde047;">⏳ WAIT FOR APPROVAL OR CALL 01758871568</div>
                 <div class="status-notice-msg" id="videoNoticeMsg" style="color: #fef08a;"></div>
                 <div id="videoNoticeActions" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;"></div>
@@ -2263,85 +2279,131 @@
             document.getElementById('loginModal').classList.remove('active');
         }
 
-        // Video Lectures Modal & Approval Check
+        // Video Lectures Modal & Strict Email + Mobile Approval Check
+        function normalizePhoneValue(phone) {
+            return String(phone || '').replace(/[\s\-()]/g, '').trim();
+        }
+
+        function findMatchingApprovedStudent(records, email, phone) {
+            const normEmail = String(email || '').trim().toLowerCase();
+            const normPhone = normalizePhoneValue(phone);
+            if (!normEmail || !normPhone) return null;
+            return records.find(r =>
+                String(r.email || '').trim().toLowerCase() === normEmail &&
+                normalizePhoneValue(r.phone) === normPhone
+            ) || null;
+        }
+
         function closeVideoAccessModal() {
             document.getElementById('videoAccessModal').classList.remove('active');
         }
 
-        async function handleVideoLecturesClick() {
-            const modal = document.getElementById('videoAccessModal');
+        async function renderUnlockedVideoLectures() {
+            const noticeBox = document.getElementById('videoNoticeBox');
+            const titleEl = document.getElementById('videoNoticeTitle');
+            const msgEl = document.getElementById('videoNoticeMsg');
+            const actionsEl = document.getElementById('videoNoticeActions');
+            const verifyForm = document.getElementById('videoVerifyForm');
+
+            if (verifyForm) verifyForm.style.display = 'none';
+            const videoButtons = await fetchCloudVideoLectures();
+            noticeBox.className = 'status-notice-box status-notice-approved';
+            titleEl.innerText = '✅ ADMIN APPROVED — VIDEO LECTURES';
+            titleEl.style.color = '#34d399';
+
+            if (videoButtons.length > 0) {
+                msgEl.innerHTML = 'আপনার ইমেইল ও মোবাইল নম্বর অ্যাডমিন অনুমোদিত! নিচের ভিডিও লেকচার বাটনগুলোতে ক্লিক করে ক্লাস দেখুন:';
+                msgEl.style.color = '#a7f3d0';
+                const buttonsHtml = videoButtons.map(btn => {
+                    const safeUrl = escapeHtml(normalizeExternalUrl(btn.url));
+                    return `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="video-lecture-btn-link">
+                        <span>🎬 ${escapeHtml(btn.name)}</span>
+                        <span>➔</span>
+                    </a>`;
+                }).join('');
+                actionsEl.innerHTML = `<div class="video-lecture-grid">${buttonsHtml}</div>`;
+            } else {
+                msgEl.innerHTML = 'আপনার ইমেইল ও মোবাইল নম্বর অ্যাডমিন অনুমোদিত! মূল ভিডিও লেকচার ক্লাসরুমে প্রবেশ করতে নিচের বাটনে ক্লিক করুন:';
+                msgEl.style.color = '#a7f3d0';
+                actionsEl.innerHTML = `<a href="${VIDEO_LECTURES_URL}" target="_blank" rel="noopener noreferrer" class="btn-action-pill" style="background:#10b981; color:#fff;">🎬 এখনই Video Lectures খুলুন ➔</a>`;
+            }
+            noticeBox.style.display = 'block';
+        }
+
+        function showVideoPendingNotice(messageText) {
+            const noticeBox = document.getElementById('videoNoticeBox');
+            const titleEl = document.getElementById('videoNoticeTitle');
+            const msgEl = document.getElementById('videoNoticeMsg');
+            const actionsEl = document.getElementById('videoNoticeActions');
+            const verifyForm = document.getElementById('videoVerifyForm');
+
+            if (verifyForm) verifyForm.style.display = 'block';
+            noticeBox.className = 'status-notice-box status-notice-pending';
+            titleEl.innerText = 'WAIT FOR APPROVAL OR CALL 01758871568';
+            titleEl.style.color = '#fde047';
+            msgEl.innerHTML = messageText;
+            msgEl.style.color = '#fef08a';
+            actionsEl.innerHTML = `
+                <a href="tel:01758871568" class="btn-action-pill" style="background:#10b981; color:#fff;">📞 Call 01758871568</a>
+                <button type="button" onclick="closeVideoAccessModal(); openLoginModal('নতুন একাউন্ট তৈরি করতে সাইন আপ করুন।');" class="btn-action-pill" style="background:#3b82f6; color:#fff; border:none; cursor:pointer;">🔑 সাইন আপ করুন</button>
+            `;
+            noticeBox.style.display = 'block';
+        }
+
+        async function verifyVideoAccessByEmailPhone(e) {
+            e.preventDefault();
+            const email = document.getElementById('videoVerifyEmail').value.trim().toLowerCase();
+            const phone = document.getElementById('videoVerifyPhone').value.trim();
             const noticeBox = document.getElementById('videoNoticeBox');
             const titleEl = document.getElementById('videoNoticeTitle');
             const msgEl = document.getElementById('videoNoticeMsg');
             const actionsEl = document.getElementById('videoNoticeActions');
 
-            const activeUser = getActiveUser();
-            if (!activeUser) {
-                noticeBox.className = 'status-notice-box status-notice-pending';
-                titleEl.innerText = 'WAIT FOR APPROVAL OR CALL 01758871568';
-                titleEl.style.color = '#fde047';
-                msgEl.innerHTML = 'ভিডিও লেকচারে প্রবেশ করতে অ্যাডমিনের অনুমোদন প্রয়োজন। অনুগ্রহ করে প্রথমে সাইন আপ / লগইন করুন অথবা কল করুন: <strong>01758871568</strong>';
-                msgEl.style.color = '#fef08a';
-                actionsEl.innerHTML = `
-                    <button type="button" onclick="closeVideoAccessModal(); openLoginModal('Video Lectures-এ প্রবেশের জন্য আগে সাইন আপ / লগইন করুন।');" class="btn-action-pill" style="background:#3b82f6; color:#fff; border:none; cursor:pointer;">🔑 সাইন আপ / লগইন করুন</button>
-                    <a href="tel:01758871568" class="btn-action-pill" style="background:#10b981; color:#fff;">📞 Call 01758871568</a>
-                `;
-                modal.classList.add('active');
-                return;
-            }
-
-            // Show checking state while syncing latest approval from cloud
             noticeBox.className = 'status-notice-box status-notice-pending';
-            titleEl.innerText = '⏳ অনুমোদন যাচাই করা হচ্ছে...';
+            titleEl.innerText = '⏳ যাচাই করা হচ্ছে...';
             titleEl.style.color = '#38bdf8';
-            msgEl.innerText = 'অ্যাডমিন অ্যাপ্রুভাল স্ট্যাটাস চেক করা হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...';
+            msgEl.innerText = 'আপনার ইমেইল ও মোবাইল নম্বর অ্যাডমিন ডেটাবেসে মিলিয়ে দেখা হচ্ছে...';
             actionsEl.innerHTML = '';
-            modal.classList.add('active');
+            noticeBox.style.display = 'block';
 
             const records = await fetchCloudRecords();
-            const latest = records.find(r =>
-                (activeUser.email && r.email === activeUser.email) ||
-                (activeUser.phone && r.phone === activeUser.phone)
-            );
+            const matched = findMatchingApprovedStudent(records, email, phone);
 
-            const effectiveUser = latest || activeUser;
-            setActiveUser(effectiveUser);
-
-            if (effectiveUser.status === 'VERIFIED') {
-                const videoButtons = await fetchCloudVideoLectures();
-                noticeBox.className = 'status-notice-box status-notice-approved';
-                titleEl.innerText = '✅ ADMIN APPROVED — VIDEO LECTURES';
-                titleEl.style.color = '#34d399';
-
-                if (videoButtons.length > 0) {
-                    msgEl.innerHTML = 'আপনার অ্যাকাউন্ট অনুমোদিত! নিচের অ্যাডমিন-পোস্টকৃত ভিডিও লেকচার বাটনগুলোতে ক্লিক করে ক্লাস দেখুন:';
-                    msgEl.style.color = '#a7f3d0';
-                    const buttonsHtml = videoButtons.map(btn => {
-                        const safeUrl = escapeHtml(normalizeExternalUrl(btn.url));
-                        return `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="video-lecture-btn-link">
-                            <span>🎬 ${escapeHtml(btn.name)}</span>
-                            <span>➔</span>
-                        </a>`;
-                    }).join('');
-                    actionsEl.innerHTML = `<div class="video-lecture-grid">${buttonsHtml}</div>`;
-                } else {
-                    msgEl.innerHTML = 'আপনার অ্যাকাউন্ট অনুমোদিত! মূল ভিডিও লেকচার ক্লাসরুমে প্রবেশ করতে নিচের বাটনে ক্লিক করুন:';
-                    msgEl.style.color = '#a7f3d0';
-                    actionsEl.innerHTML = `<a href="${VIDEO_LECTURES_URL}" target="_blank" rel="noopener noreferrer" class="btn-action-pill" style="background:#10b981; color:#fff;">🎬 এখনই Video Lectures খুলুন ➔</a>`;
-                }
+            if (matched && matched.status === 'VERIFIED') {
+                setActiveUser(matched);
+                await renderUnlockedVideoLectures();
+            } else if (matched) {
+                showVideoPendingNotice(`হ্যালো <strong>${escapeHtml(getDisplayName(matched))}</strong>, আপনার ইমেইল ও মোবাইল নম্বর খুঁজে পাওয়া গেছে কিন্তু এখনও অ্যাডমিন অনুমোদন (Approval) দেননি। অনুগ্রহ করে অপেক্ষা করুন অথবা কল করুন: <strong>01758871568</strong>।`);
             } else {
-                noticeBox.className = 'status-notice-box status-notice-pending';
-                titleEl.innerText = 'WAIT FOR APPROVAL OR CALL 01758871568';
-                titleEl.style.color = '#fde047';
-                msgEl.innerHTML = `
-                    হ্যালো <strong>${escapeHtml(getDisplayName(effectiveUser))}</strong>, আপনার অ্যাকাউন্টটি এখনও অ্যাডমিন অনুমোদনের অপেক্ষায় আছে।<br>
-                    অ্যাপ্রুভাল ছাড়া <strong>VIDEO LECTURES</strong>-এ প্রবেশ করা যাবে না। অনুগ্রহ করে অপেক্ষা করুন অথবা কল করুন: <strong>01758871568</strong>।
-                `;
-                msgEl.style.color = '#fef08a';
-                actionsEl.innerHTML = `
-                    <a href="tel:01758871568" class="btn-action-pill" style="background:#10b981; color:#fff;">📞 Call 01758871568</a>
-                    <button type="button" onclick="handleVideoLecturesClick()" class="btn-action-pill" style="background:#f59e0b; color:#0f172a; border:none; cursor:pointer;">🔄 আবার চেক করুন</button>
-                `;
+                showVideoPendingNotice(`এই ইমেইল (<strong>${escapeHtml(email)}</strong>) এবং মোবাইল নম্বর (<strong>${escapeHtml(phone)}</strong>) অ্যাডমিন অনুমোদিত তালিকায় পাওয়া যায়নি। অনুগ্রহ করে সঠিক তথ্য দিন অথবা কল করুন: <strong>01758871568</strong>।`);
+            }
+        }
+
+        async function handleVideoLecturesClick() {
+            const modal = document.getElementById('videoAccessModal');
+            const verifyForm = document.getElementById('videoVerifyForm');
+            const noticeBox = document.getElementById('videoNoticeBox');
+            const emailInput = document.getElementById('videoVerifyEmail');
+            const phoneInput = document.getElementById('videoVerifyPhone');
+
+            const activeUser = getActiveUser();
+            if (emailInput) emailInput.value = activeUser?.email || '';
+            if (phoneInput) phoneInput.value = activeUser?.phone || '';
+            if (verifyForm) verifyForm.style.display = 'block';
+            noticeBox.style.display = 'none';
+            modal.classList.add('active');
+
+            if (activeUser && activeUser.email && activeUser.phone) {
+                const records = await fetchCloudRecords();
+                const matched = findMatchingApprovedStudent(records, activeUser.email, activeUser.phone);
+                if (matched) {
+                    setActiveUser(matched);
+                    if (matched.status === 'VERIFIED') {
+                        await renderUnlockedVideoLectures();
+                        return;
+                    }
+                    showVideoPendingNotice(`হ্যালো <strong>${escapeHtml(getDisplayName(matched))}</strong>, আপনার অ্যাকাউন্টটি এখনও অ্যাডমিন অনুমোদনের অপেক্ষায় আছে। অনুগ্রহ করে অপেক্ষা করুন অথবা কল করুন: <strong>01758871568</strong>।`);
+                }
             }
         }
 
@@ -2444,10 +2506,7 @@
             const active = getActiveUser();
             if (active) {
                 const records = await fetchCloudRecords();
-                const updated = records.find(r =>
-                    (active.email && r.email === active.email) ||
-                    (active.phone && r.phone === active.phone)
-                );
+                const updated = findMatchingApprovedStudent(records, active.email, active.phone);
                 if (updated) {
                     setActiveUser(updated);
                 }
