@@ -11,11 +11,11 @@
     
     <style>
         :root {
-            --bg-base: #060913;
-            --surface-panel: rgba(13, 20, 38, 0.75);
-            --border-panel: rgba(255, 255, 255, 0.12);
-            --text-main: #f8fafc;
-            --text-sub: #94a3b8;
+            --bg-base: #f5f4ef;
+            --surface-panel: rgba(15, 23, 42, 0.94);
+            --border-panel: rgba(15, 23, 42, 0.12);
+            --text-main: #0f172a;
+            --text-sub: #475569;
             --brand-cyan: #06b6d4;
             --brand-blue: #3b82f6;
             --brand-amber: #f59e0b;
@@ -36,12 +36,17 @@
             user-select: none;
         }
 
+        input, select, textarea {
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
         body {
             background-color: var(--bg-base);
             background-image: 
-                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.16) 0px, transparent 50%),
-                radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.14) 0px, transparent 50%),
-                radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.12) 0px, transparent 50%);
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.06) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.05) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
             background-attachment: fixed;
             color: var(--text-main);
             min-height: 100vh;
@@ -55,11 +60,11 @@
             position: sticky;
             top: 0;
             z-index: 99;
-            background: rgba(8, 12, 24, 0.88);
+            background: rgba(11, 17, 32, 0.95);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border-panel);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
             padding: 12px 24px;
         }
 
@@ -171,7 +176,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 2px solid var(--bg-base);
+            border: 2px solid #0b1120;
             animation: pulse-ring 2s infinite;
         }
 
@@ -186,7 +191,8 @@
             top: 54px;
             right: 0;
             width: 320px;
-            background: rgba(15, 23, 42, 0.95);
+            background: rgba(15, 23, 42, 0.96);
+            color: #e2e8f0;
             backdrop-filter: blur(24px);
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 16px;
@@ -276,6 +282,57 @@
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(99, 102, 241, 0.55);
             filter: brightness(1.15);
+        }
+
+        .user-session-pill {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #ecfdf5;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .user-session-pill.active {
+            display: flex;
+        }
+
+        .user-session-status {
+            font-size: 10.5px;
+            padding: 2px 7px;
+            border-radius: 20px;
+            font-weight: 800;
+        }
+
+        .user-session-status.approved {
+            background: #10b981;
+            color: #fff;
+        }
+
+        .user-session-status.pending {
+            background: #f59e0b;
+            color: #0f172a;
+        }
+
+        .btn-logout-mini {
+            background: rgba(239, 68, 68, 0.22);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            border-radius: 7px;
+            padding: 3px 8px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-logout-mini:hover {
+            background: #ef4444;
+            color: #fff;
         }
 
         /* ---------------- MAIN WORKSPACE ---------------- */
@@ -400,11 +457,21 @@
             transform: translateX(5px);
         }
 
+        /* NEW DASHBOARD BUTTON */
         .btn-dashboard-stack:hover {
             background: linear-gradient(135deg, #0284c7, #3b82f6);
             border-color: #38bdf8;
             color: #ffffff;
             box-shadow: 0 8px 25px rgba(56, 189, 248, 0.5);
+            transform: translateX(5px);
+        }
+
+        /* NEW VIDEO LECTURES BUTTON (Admin Approval Protected) */
+        .btn-video-lectures-stack:hover {
+            background: linear-gradient(135deg, #e11d48, #f97316);
+            border-color: #fda4af;
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(225, 29, 72, 0.5);
             transform: translateX(5px);
         }
 
@@ -471,11 +538,12 @@
         }
 
         .stage-main-card {
-            background: #f8fafc;
+            background: #ffffff;
             color: #0f172a;
+            border: 1px solid #e2e8f0;
             border-radius: 22px;
             padding: 36px 38px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
         }
 
         .official-tag-pill {
@@ -484,28 +552,29 @@
             gap: 6px;
             background: #f97316;
             color: #ffffff;
-            padding: 5px 14px;
-            border-radius: 8px;
-            font-size: 12px;
+            padding: 7px 18px;
+            border-radius: 10px;
+            font-size: 15px;
             font-weight: 800;
             letter-spacing: 0.5px;
             text-transform: uppercase;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
         .stage-title {
-            font-size: 32px;
+            font-size: 38px;
             font-weight: 900;
             color: #0f172a;
             line-height: 1.3;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
         .stage-desc {
-            font-size: 15.5px;
-            color: #475569;
-            line-height: 1.7;
-            margin-bottom: 28px;
+            font-size: 19.5px;
+            font-weight: 500;
+            color: #334155;
+            line-height: 1.75;
+            margin-bottom: 30px;
             font-family: 'Hind Siliguri', sans-serif;
         }
 
@@ -520,10 +589,10 @@
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 14px;
-            padding: 16px;
+            padding: 18px;
             display: flex;
             align-items: flex-start;
-            gap: 12px;
+            gap: 14px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.03);
             transition: transform 0.2s ease, border-color 0.2s ease;
         }
@@ -534,32 +603,32 @@
         }
 
         .benefit-check {
-            width: 26px;
-            height: 26px;
+            width: 30px;
+            height: 30px;
             background: #dcfce7;
             color: #15803d;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 14px;
+            font-size: 16px;
             font-weight: 900;
             flex-shrink: 0;
             margin-top: 2px;
         }
 
         .benefit-title {
-            font-size: 14.5px;
+            font-size: 18px;
             font-weight: 700;
             color: #1e293b;
             font-family: 'Hind Siliguri', sans-serif;
-            line-height: 1.4;
+            line-height: 1.5;
         }
 
         .support-alert-box {
             background: #f1f5f9;
             border-left: 4px solid #3b82f6;
-            padding: 18px 20px;
+            padding: 20px 22px;
             border-radius: 12px;
             display: flex;
             align-items: center;
@@ -575,18 +644,18 @@
         }
 
         .support-icon {
-            font-size: 24px;
+            font-size: 28px;
         }
 
         .support-h {
-            font-size: 14px;
+            font-size: 18px;
             font-weight: 800;
             color: #0f172a;
         }
 
         .support-sub {
-            font-size: 13px;
-            color: #64748b;
+            font-size: 16px;
+            color: #475569;
         }
 
         /* Bottom Training Fee Banner */
@@ -635,9 +704,9 @@
             align-items: center;
             gap: 8px;
             background: rgba(0, 0, 0, 0.22);
-            padding: 4px 12px;
+            padding: 5px 14px;
             border-radius: 30px;
-            font-size: 13px;
+            font-size: 16px;
             font-weight: 600;
             color: #e0f2fe;
             margin-top: 6px;
@@ -647,9 +716,9 @@
             background: #f59e0b;
             color: #0f172a;
             font-weight: 800;
-            font-size: 15px;
+            font-size: 17px;
             text-decoration: none;
-            padding: 12px 26px;
+            padding: 13px 28px;
             border-radius: 14px;
             display: inline-flex;
             align-items: center;
@@ -662,6 +731,135 @@
             transform: translateY(-2px);
             background: #fbbf24;
             box-shadow: 0 8px 25px rgba(245, 158, 11, 0.6);
+        }
+
+        /* ---------------- 3D BOTTOM SHOWCASE FOOTER ---------------- */
+        .bottom-3d-stage {
+            max-width: 1440px;
+            width: 100%;
+            margin: 0 auto 38px;
+            padding: 0 20px;
+            perspective: 1200px;
+        }
+
+        .bottom-3d-card {
+            position: relative;
+            background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 52%, #0c4a6e 100%);
+            border: 1.5px solid rgba(148, 163, 184, 0.28);
+            border-bottom: 6px solid #020617;
+            border-radius: 26px;
+            padding: 34px 36px;
+            color: #ffffff;
+            text-align: center;
+            transform-style: preserve-3d;
+            transform: rotateX(2deg);
+            box-shadow:
+                0 14px 0 #1e293b,
+                0 28px 55px rgba(15, 23, 42, 0.38),
+                inset 0 2px 2px rgba(255, 255, 255, 0.22);
+            transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+            overflow: hidden;
+        }
+
+        .bottom-3d-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 42%, rgba(56, 189, 248, 0.12) 100%);
+            pointer-events: none;
+        }
+
+        .bottom-3d-card:hover {
+            transform: translateY(-5px) rotateX(0deg);
+            box-shadow:
+                0 18px 0 #1e293b,
+                0 36px 65px rgba(15, 23, 42, 0.45),
+                inset 0 2px 3px rgba(255, 255, 255, 0.3);
+        }
+
+        .bottom-3d-headline {
+            font-family: 'Hind Siliguri', 'Outfit', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            line-height: 1.45;
+            margin-bottom: 14px;
+            background: linear-gradient(90deg, #fde047, #ffffff, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+        }
+
+        .bottom-3d-subline {
+            font-family: 'Hind Siliguri', 'Outfit', sans-serif;
+            font-size: 19px;
+            font-weight: 600;
+            color: #e2e8f0;
+            line-height: 1.75;
+            max-width: 1020px;
+            margin: 0 auto 24px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+        }
+
+        .bottom-3d-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-3d-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 14px;
+            font-family: 'Hind Siliguri', 'Outfit', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-3d-whatsapp {
+            background: linear-gradient(180deg, #22c55e, #16a34a);
+            box-shadow: 0 5px 0 #14532d, 0 10px 20px rgba(34, 197, 94, 0.35);
+        }
+
+        .btn-3d-video {
+            background: linear-gradient(180deg, #3b82f6, #2563eb);
+            box-shadow: 0 5px 0 #1e3a8a, 0 10px 20px rgba(59, 130, 246, 0.35);
+        }
+
+        .btn-3d-training {
+            background: linear-gradient(180deg, #f59e0b, #d97706);
+            color: #0f172a;
+            box-shadow: 0 5px 0 #78350f, 0 10px 20px rgba(245, 158, 11, 0.35);
+        }
+
+        .btn-3d-pill:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-3d-pill:active {
+            transform: translateY(3px);
+        }
+
+        @media (max-width: 600px) {
+            .bottom-3d-card {
+                padding: 24px 18px;
+                transform: none;
+            }
+            .bottom-3d-headline {
+                font-size: 22px;
+            }
+            .bottom-3d-subline {
+                font-size: 16px;
+            }
         }
 
         /* ---------------- MODALS (ULTRA WIDE FROM LEFT TO RIGHT) ---------------- */
@@ -685,7 +883,8 @@
 
         .portal-modal-box {
             background: #0f172a;
-            border: 1px solid var(--border-panel);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 26px;
             width: 100%;
             max-width: 900px;
@@ -697,6 +896,110 @@
 
         .portal-modal-box.wide-box {
             max-width: 1100px;
+        }
+
+        /* Off-White Theme for Student Sign Up / Login Form */
+        .portal-modal-box.modal-offwhite {
+            background: #f5f4ef;
+            color: #0f172a;
+            border: 1.5px solid #cbd5e1;
+            box-shadow: 0 28px 65px rgba(15, 23, 42, 0.45);
+        }
+
+        .modal-offwhite .modal-heading {
+            color: #0f172a;
+        }
+
+        .modal-offwhite .modal-subline {
+            color: #475569;
+        }
+
+        .modal-offwhite .portal-label {
+            color: #334155;
+        }
+
+        .modal-offwhite .portal-input {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            color: #0f172a;
+        }
+
+        .modal-offwhite .portal-input::placeholder {
+            color: #94a3b8;
+        }
+
+        .modal-offwhite .portal-input:focus {
+            border-color: #0284c7;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+        }
+
+        .modal-offwhite .modal-close-cross {
+            background: rgba(15, 23, 42, 0.08);
+            color: #334155;
+        }
+
+        .modal-offwhite .modal-close-cross:hover {
+            background: #ef4444;
+            color: #ffffff;
+        }
+
+        .modal-offwhite .status-notice-approved {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1.5px solid #10b981;
+        }
+
+        /* Active User Welcome Banner on Main Screen */
+        .user-screen-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            border-radius: 18px;
+            padding: 18px 24px;
+            color: #ffffff;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+            animation: fadeInDown 0.3s ease;
+        }
+
+        .user-screen-banner.active {
+            display: flex;
+        }
+
+        .user-screen-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .user-avatar-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #10b981, #0284c7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 900;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .user-screen-name {
+            font-size: 21px;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.25;
+        }
+
+        .user-screen-meta {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 2px;
         }
 
         .modal-close-cross {
@@ -734,7 +1037,7 @@
 
         .modal-subline {
             font-size: 14px;
-            color: var(--text-sub);
+            color: #94a3b8;
             margin-bottom: 26px;
         }
 
@@ -930,6 +1233,196 @@
             text-align: right;
         }
 
+        /* Admin Edit / Add User Panel */
+        .admin-user-editor {
+            display: none;
+            background: rgba(30, 41, 59, 0.92);
+            border: 1.5px solid rgba(99, 102, 241, 0.5);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            animation: fadeInDown 0.25s ease;
+        }
+
+        .admin-user-editor.active {
+            display: block;
+        }
+
+        .admin-editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-editor-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #a5b4fc;
+        }
+
+        .admin-editor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+        }
+
+        .admin-editor-field label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .admin-editor-field input,
+        .admin-editor-field select {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 9px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .admin-editor-field input:focus,
+        .admin-editor-field select:focus {
+            border-color: #38bdf8;
+        }
+
+        .admin-editor-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 14px;
+        }
+
+        .admin-toolbar-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .admin-search-input {
+            flex: 1;
+            min-width: 220px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .admin-search-input:focus {
+            border-color: #38bdf8;
+        }
+
+        /* Admin Tabs & Video Lecture Page Builder */
+        .admin-subnav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-tab-btn {
+            padding: 9px 18px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.04);
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .admin-tab-btn:hover {
+            border-color: #818cf8;
+            color: #ffffff;
+        }
+
+        .admin-tab-btn.active {
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            border-color: #a5b4fc;
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .admin-video-post-card {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1.5px solid rgba(244, 63, 94, 0.45);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+        }
+
+        .video-lecture-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .video-lecture-btn-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2));
+            border: 1.5px solid rgba(52, 211, 153, 0.55);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 800;
+            transition: all 0.25s ease;
+        }
+
+        .video-lecture-btn-link:hover {
+            background: linear-gradient(135deg, #10b981, #0284c7);
+            transform: translateX(4px);
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-admin-action-group {
+            display: flex;
+            gap: 5px;
+            flex-wrap: nowrap;
+            align-items: center;
+        }
+
+        .btn-tbl-sm {
+            padding: 5px 9px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            border: none;
+            color: #fff;
+            white-space: nowrap;
+            transition: filter 0.15s ease;
+        }
+
+        .btn-tbl-sm:hover {
+            filter: brightness(1.15);
+        }
+
         /* ---------------- RESPONSIVE DYNAMICS ---------------- */
         @media (max-width: 860px) {
             .portal-workspace {
@@ -989,7 +1482,13 @@
                     💳 পেমেন্ট করুন
                 </a>
 
-                <button class="btn-header-login" onclick="openLoginModal()">
+                <div class="user-session-pill" id="userSessionPill">
+                    <span>👤 <span id="activeUserName">User</span></span>
+                    <span class="user-session-status pending" id="activeUserStatusBadge">PENDING</span>
+                    <button type="button" class="btn-logout-mini" onclick="logoutStudent()">Logout</button>
+                </div>
+
+                <button class="btn-header-login" id="headerLoginBtn" onclick="openLoginModal()">
                     🔑 সাইন আপ / লগইন
                 </button>
 
@@ -1017,49 +1516,55 @@
             </a>
 
             <!-- 2. Read Magazine -->
-            <a href="https://sites.google.com/view/news-protal/home" target="_blank" class="btn-stack-action btn-magazine-stack">
+            <a href="https://sites.google.com/view/news-protal/home" target="_blank" class="btn-stack-action btn-magazine-stack" onclick="return requireStudentLogin(event)">
                 <span class="icon-label">📖 READ MAGAZINE</span>
                 <span class="arrow-symbol">➔</span>
             </a>
 
             <!-- 3. Certificate Verification -->
-            <button type="button" onclick="openCertModal()" class="btn-stack-action btn-cert-stack">
+            <button type="button" onclick="if(requireStudentLogin(event)) openCertModal()" class="btn-stack-action btn-cert-stack">
                 <span class="icon-label">📜 CERTIFICATE VERIFICATION</span>
                 <span class="arrow-symbol">➔</span>
             </button>
 
-            <!-- 4. DASHBOARD -->
-            <a href="https://sites.google.com/view/usdpoound-income/video-lecture" target="_blank" class="btn-stack-action btn-dashboard-stack">
+            <!-- 4. VIDEO LECTURES (Admin Approval Required) -->
+            <button type="button" onclick="handleVideoLecturesClick()" class="btn-stack-action btn-video-lectures-stack">
+                <span class="icon-label">🎬 VIDEO LECTURES 🔒</span>
+                <span class="arrow-symbol">➔</span>
+            </button>
+
+            <!-- 5. DASHBOARD -->
+            <a href="https://sites.google.com/view/usdpoound-income/video-lecture" target="_blank" class="btn-stack-action btn-dashboard-stack" onclick="return requireStudentLogin(event)">
                 <span class="icon-label">💻 DASHBOARD</span>
                 <span class="arrow-symbol">➔</span>
             </a>
 
-            <!-- 5. WRITING AND USD INCOME -->
-            <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" class="btn-stack-action btn-writing-income-stack">
+            <!-- 6. WRITING AND USD INCOME -->
+            <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" class="btn-stack-action btn-writing-income-stack" onclick="return requireStudentLogin(event)">
                 <span class="icon-label">✍️ WRITING AND USD INCOME</span>
                 <span class="arrow-symbol">➔</span>
             </a>
 
-            <!-- 6. Market Place -->
-            <a href="https://jobs.massbd.org/job-login/?redirect_to=https%3A%2F%2Fjobs.massbd.org%2F" target="_blank" class="btn-stack-action btn-marketplace-stack">
+            <!-- 7. Market Place -->
+            <a href="https://sites.google.com/view/dgdgdfgdgdfg/home" target="_blank" rel="noopener noreferrer" class="btn-stack-action btn-marketplace-stack">
                 <span class="icon-label">💼 MARKET PLACE</span>
                 <span class="arrow-symbol">➔</span>
             </a>
 
-            <!-- 7. Make Payment -->
+            <!-- 8. Make Payment -->
             <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" class="btn-stack-action btn-pay-stack">
                 <span class="icon-label">💳 MAKE PAYMENT (পেমেন্ট পেজ)</span>
                 <span class="arrow-symbol">➔</span>
             </a>
 
-            <!-- 8. Other Training -->
-            <a href="https://sites.google.com/view/ai-based-marketing-/training-list?authuser=2" target="_blank" class="btn-stack-action btn-other-stack">
+            <!-- 9. Other Training -->
+            <a href="https://sites.google.com/view/ai-based-marketing-/training-list?authuser=2" target="_blank" class="btn-stack-action btn-other-stack" onclick="return requireStudentLogin(event)">
                 <span class="icon-label">🎓 OTHER TRAINING</span>
                 <span class="arrow-symbol">➔</span>
             </a>
 
-            <!-- 9. AI Training -->
-            <a href="https://sites.google.com/view/aibased-trainign-program/ai-automation" target="_blank" class="btn-stack-action btn-ai-stack">
+            <!-- 10. AI Training -->
+            <a href="https://sites.google.com/view/aibased-trainign-program/ai-automation" target="_blank" class="btn-stack-action btn-ai-stack" onclick="return requireStudentLogin(event)">
                 <span class="icon-label">🤖 AI TRAINING</span>
                 <span class="arrow-symbol">➔</span>
             </a>
@@ -1073,6 +1578,21 @@
 
         <!-- ---------------- RIGHT STAGE CONTENT ---------------- -->
         <section class="content-stage-area">
+
+            <!-- Logged-in User Name Display Banner (On Screen) -->
+            <div class="user-screen-banner" id="activeUserScreenBanner">
+                <div class="user-screen-left">
+                    <div class="user-avatar-circle" id="screenUserAvatar">👤</div>
+                    <div>
+                        <div class="user-screen-name">👋 স্বাগতম, <span id="screenActiveUserName">User</span>!</div>
+                        <div class="user-screen-meta" id="screenActiveUserMeta"></div>
+                    </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <span class="user-session-status pending" id="screenActiveUserStatus" style="font-size:12px; padding:5px 12px;">PENDING</span>
+                    <button type="button" onclick="logoutStudent()" class="btn-logout-mini" style="padding:6px 12px; font-size:12px;">🚪 লগআউট</button>
+                </div>
+            </div>
 
             <!-- Main Content Card -->
             <article class="stage-main-card">
@@ -1119,7 +1639,7 @@
                             <div class="support-sub">যেকোনো তথ্য বা টেকনিক্যাল সহায়তার জন্য আমাদের ২৪/৭ সাপোর্ট টিম প্রস্তুত।</div>
                         </div>
                     </div>
-                    <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" style="color: #2563eb; font-weight: 700; text-decoration: none; font-size: 13.5px;">
+                    <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" style="color: #2563eb; font-weight: 800; text-decoration: none; font-size: 16.5px;">
                         যোগাযোগ করুন ➔
                     </a>
                 </div>
@@ -1146,6 +1666,27 @@
         </section>
     </main>
 
+    <!-- ---------------- 3D BOTTOM SHOWCASE FOOTER ---------------- -->
+    <footer class="bottom-3d-stage">
+        <div class="bottom-3d-card">
+            <div class="bottom-3d-headline">লিখে আয় করুন ||| অন্যদের সাহায্য করে আয় করুন।</div>
+            <div class="bottom-3d-subline">
+                বিস্তারিত জানতে হোয়াটসঅ্যাপ করুন: +8801758871568 অথবা আমার চ্যানেলে ভিডিও দেখুন, কিংবা পেইড ট্রেনিং সম্পন্ন করে কাজ শুরু করুন।
+            </div>
+            <div class="bottom-3d-actions">
+                <a href="https://wa.me/8801758871568" target="_blank" rel="noopener noreferrer" class="btn-3d-pill btn-3d-whatsapp">
+                    💬 হোয়াটসঅ্যাপ: +8801758871568
+                </a>
+                <button type="button" onclick="handleVideoLecturesClick()" class="btn-3d-pill btn-3d-video">
+                    🎬 চ্যানেলে ভিডিও দেখুন
+                </button>
+                <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" rel="noopener noreferrer" class="btn-3d-pill btn-3d-training">
+                    🚀 পেইড ট্রেনিং শুরু করুন
+                </a>
+            </div>
+        </div>
+    </footer>
+
     <!-- ---------------- MODALS (WIDE & SPACIOUS) ---------------- -->
 
     <!-- 1. Certificate Verification Modal -->
@@ -1166,12 +1707,12 @@
         </div>
     </div>
 
-    <!-- 2. WIDENED STUDENT SIGN UP / LOGIN MODAL -->
+    <!-- 2. WIDENED STUDENT SIGN UP / LOGIN MODAL (OFF-WHITE) -->
     <div class="portal-modal-overlay" id="loginModal">
-        <div class="portal-modal-box">
+        <div class="portal-modal-box modal-offwhite">
             <button class="modal-close-cross" onclick="closeLoginModal()">✕</button>
             <div class="modal-heading">🔑 স্টুডেন্ট সাইন আপ / লগইন</div>
-            <div class="modal-subline">আপনার সঠিক তথ্য ও পেমেন্ট বিবরণ দিন (অ্যাডমিন অনুমোদনের পর ক্লাসরুম ড্যাশবোর্ড সক্রিয় হবে)</div>
+            <div class="modal-subline" id="loginModalSubline">সাইন আপ ও লগইন করলেই সব পেজ ভিজিট করতে পারবেন (Video Lectures-এর জন্য অ্যাডমিন অনুমোদন প্রয়োজন হবে)</div>
 
             <form onsubmit="handleStudentLogin(event)">
                 <div class="form-grid-two">
@@ -1195,18 +1736,18 @@
 
                     <!-- Column 2: TrxID -->
                     <div class="portal-form-group">
-                        <label class="portal-label">পেমেন্ট মেথড ও ট্রানজেকশন আইডি (TRXID)</label>
-                        <input type="text" id="stuTrxId" class="portal-input" placeholder="e.g. Bkash TrxID: 9X7F2..." required>
+                        <label class="portal-label">ট্রানজেকশন আইডি (TRXID - ঐচ্ছিক)</label>
+                        <input type="text" id="stuTrxId" class="portal-input" placeholder="e.g. Bkash TrxID (পেমেন্ট করে থাকলে)">
                     </div>
 
                     <!-- Full Width: Paid Amount -->
                     <div class="portal-form-group form-grid-full">
-                        <label class="portal-label">পরিশোধিত টাকার পরিমাণ (PAID AMOUNT - BDT)</label>
-                        <input type="number" id="stuPaidAmount" class="portal-input" placeholder="e.g. 18500 অথবা কিস্তির পরিমাণ" min="500" required>
+                        <label class="portal-label">পরিশোধিত টাকার পরিমাণ (PAID AMOUNT - BDT, ঐচ্ছিক)</label>
+                        <input type="number" id="stuPaidAmount" class="portal-input" placeholder="e.g. 18500 অথবা 0 (এখনও পেমেন্ট না করলে)" min="0">
                     </div>
                 </div>
 
-                <button type="submit" class="portal-btn-primary">সাইন আপ / ড্যাশবোর্ডে প্রবেশ করুন</button>
+                <button type="submit" class="portal-btn-primary">সাইন আপ / লগইন করুন</button>
             </form>
 
             <!-- User Approval Status Notice Box -->
@@ -1214,6 +1755,21 @@
                 <div class="status-notice-title" id="statusNoticeTitle"></div>
                 <div class="status-notice-msg" id="statusNoticeMsg"></div>
                 <div id="statusNoticeActions"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2B. VIDEO LECTURES APPROVAL GATE MODAL -->
+    <div class="portal-modal-overlay" id="videoAccessModal">
+        <div class="portal-modal-box" style="max-width: 640px;">
+            <button class="modal-close-cross" onclick="closeVideoAccessModal()">✕</button>
+            <div class="modal-heading" id="videoModalHeading">🎬 VIDEO LECTURES ACCESS</div>
+            <div class="modal-subline" id="videoModalSubline">অ্যাডমিন অনুমোদিত শিক্ষার্থীরা ভিডিও লেকচারে প্রবেশ করতে পারবেন</div>
+
+            <div class="status-notice-box status-notice-pending" id="videoNoticeBox" style="display: block; margin-top: 8px;">
+                <div class="status-notice-title" id="videoNoticeTitle" style="color: #fde047;">⏳ WAIT FOR APPROVAL OR CALL 01758871568</div>
+                <div class="status-notice-msg" id="videoNoticeMsg" style="color: #fef08a;"></div>
+                <div id="videoNoticeActions" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;"></div>
             </div>
         </div>
     </div>
@@ -1249,10 +1805,13 @@
                             🛡️ ADMIN APPROVAL & FINANCIAL SUITE
                         </div>
                         <div class="modal-subline" style="margin-bottom:0;">
-                            যাদের অনুমোদন (Approve) করবেন তারা সাথে সাথে ড্যাশবোর্ডে প্রবেশ করতে পারবে
+                            যেকোনো ইউজার ডেটা এডিট, ডিলিট এবং পেমেন্ট অনুমোদন (Approve) এখান থেকে করুন
                         </div>
                     </div>
-                    <div style="display: flex; gap: 8px;">
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button type="button" id="btnAdminAddUser" onclick="openAddUserPanel()" style="background: #10b981; color: #fff; border:none; padding: 9px 15px; border-radius: 10px; font-weight:700; cursor:pointer;">
+                            ➕ Add User
+                        </button>
                         <button type="button" onclick="exportStudentCSV()" style="background: #0284c7; color: #fff; border:none; padding: 9px 15px; border-radius: 10px; font-weight:700; cursor:pointer;">
                             📥 Export CSV
                         </button>
@@ -1261,6 +1820,22 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- Admin Navigation Tabs -->
+                <div class="admin-subnav">
+                    <button type="button" class="admin-tab-btn active" id="tabBtnUsers" onclick="switchAdminTab('users')">
+                        👥 Users &amp; Payment Panel
+                    </button>
+                    <button type="button" class="admin-tab-btn" id="tabBtnPayments" onclick="switchAdminTab('payments')">
+                        💳 Payment History (All Users)
+                    </button>
+                    <button type="button" class="admin-tab-btn" id="tabBtnVideos" onclick="switchAdminTab('videos')">
+                        🎬 Video Lecture Page (Admin Post)
+                    </button>
+                </div>
+
+                <!-- TAB 1: USERS & FINANCIAL AUDIT -->
+                <div id="adminTabUsers">
 
                 <!-- Financial Metrics Summary -->
                 <div class="admin-stat-row">
@@ -1282,6 +1857,66 @@
                     </div>
                 </div>
 
+                <!-- Edit / Add User Panel (Inside Admin Panel) -->
+                <div class="admin-user-editor" id="adminUserEditor">
+                    <div class="admin-editor-header">
+                        <div class="admin-editor-title" id="adminEditorTitle">✏️ ইউজার ডেটা এডিট করুন</div>
+                        <button type="button" onclick="closeUserEditor()" style="background:none; border:none; color:#94a3b8; font-size:16px; cursor:pointer; font-weight:700;">✕</button>
+                    </div>
+                    <form onsubmit="saveUserEditor(event)">
+                        <input type="hidden" id="editUserIndex" value="-1">
+                        <div class="admin-editor-grid">
+                            <div class="admin-editor-field">
+                                <label>নাম (Name)</label>
+                                <input type="text" id="editUserName" placeholder="Student Name" required>
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>ইমেইল (Email)</label>
+                                <input type="email" id="editUserEmail" placeholder="email@example.com" required>
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>মোবাইল (Phone)</label>
+                                <input type="tel" id="editUserPhone" placeholder="01XXXXXXXXX" required>
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>TrxID</label>
+                                <input type="text" id="editUserTrxId" placeholder="Transaction ID">
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>কোর্স ফি (Course Fee)</label>
+                                <input type="number" id="editUserFee" min="0" value="18500" required>
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>গৃহীত টাকা (Received)</label>
+                                <input type="number" id="editUserReceived" min="0" value="0" required>
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>স্ট্যাটাস (Status)</label>
+                                <select id="editUserStatus">
+                                    <option value="PENDING">⏳ PENDING</option>
+                                    <option value="VERIFIED">✅ APPROVED</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="admin-editor-actions">
+                            <button type="button" onclick="closeUserEditor()" style="padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #cbd5e1; font-weight: 700; cursor: pointer;">
+                                বাতিল
+                            </button>
+                            <button type="submit" style="padding: 8px 18px; border-radius: 8px; border: none; background: linear-gradient(135deg, #10b981, #059669); color: #fff; font-weight: 800; cursor: pointer;">
+                                💾 সেভ করুন (Save Changes)
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Search & Bulk Toolbar -->
+                <div class="admin-toolbar-row">
+                    <input type="text" id="adminSearchInput" class="admin-search-input" placeholder="🔍 নাম, ইমেইল, মোবাইল বা TrxID দিয়ে খুঁজুন..." oninput="loadAdminTable()">
+                    <button type="button" onclick="loadAdminTable()" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); padding: 9px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 12.5px;">
+                        🔄 রিফ্রেশ
+                    </button>
+                </div>
+
                 <!-- Admin Action Table -->
                 <div class="admin-table-container">
                     <table class="admin-table">
@@ -1296,13 +1931,192 @@
                                 <th>গৃহীত টাকা</th>
                                 <th>বকেয়া</th>
                                 <th>স্ট্যাটাস</th>
-                                <th>অ্যাকশন</th>
+                                <th>অ্যাকশন (APPROVE / EDIT / DELETE)</th>
                             </tr>
                         </thead>
                         <tbody id="studentTableBody">
                             <!-- Populated dynamically via JS -->
                         </tbody>
                     </table>
+                </div>
+                </div>
+
+                <!-- TAB 2: VIDEO LECTURE PAGE (ADMIN ONLY POSTING) -->
+                <div id="adminTabVideos" style="display: none;">
+                    <div class="admin-video-post-card">
+                        <div class="admin-editor-header">
+                            <div class="admin-editor-title" id="videoPostFormTitle" style="color: #fda4af;">
+                                🎬 Video Lecture Page — নতুন বাটন ও URL লিংক পোস্ট করুন (Admin Only)
+                            </div>
+                        </div>
+                        <form onsubmit="saveAdminVideoPost(event)">
+                            <input type="hidden" id="videoPostIndex" value="-1">
+                            <div class="admin-editor-grid">
+                                <div class="admin-editor-field">
+                                    <label>Button Name (বাটনের নাম)</label>
+                                    <input type="text" id="videoPostName" placeholder="e.g. Class 01 - Writing Intro" required>
+                                </div>
+                                <div class="admin-editor-field" style="grid-column: span 2;">
+                                    <label>URL Link (ভিডিও / ক্লাস লিংক)</label>
+                                    <input type="url" id="videoPostUrl" placeholder="https://..." required>
+                                </div>
+                            </div>
+                            <div class="admin-editor-actions">
+                                <button type="button" id="videoPostCancelBtn" onclick="cancelAdminVideoEdit()" style="display:none; padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #cbd5e1; font-weight: 700; cursor: pointer;">
+                                    বাতিল
+                                </button>
+                                <button type="submit" id="videoPostBtnSubmit" style="padding: 9px 20px; border-radius: 9px; border: none; background: linear-gradient(135deg, #e11d48, #f97316); color: #fff; font-weight: 800; cursor: pointer;">
+                                    ➕ Post Video Lecture Button
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Posted Date</th>
+                                    <th>Button Name</th>
+                                    <th>URL Link</th>
+                                    <th>অ্যাকশন (OPEN / EDIT / DELETE)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminVideoTableBody">
+                                <!-- Populated dynamically via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB 3: ALL USERS PAYMENT HISTORY (VIEW, ADD, EDIT & DELETE) -->
+                <div id="adminTabPayments" style="display: none;">
+                    <div class="admin-stat-row">
+                        <div class="stat-card">
+                            <div class="stat-card-title">মোট লেনদেন (TRANSACTIONS)</div>
+                            <div class="stat-card-val" id="payStatTotalCount">0</div>
+                        </div>
+                        <div class="stat-card" style="border-color: rgba(16, 185, 129, 0.4);">
+                            <div class="stat-card-title" style="color: #6ee7b7;">ভেরিফাইড পেমেন্ট (VERIFIED)</div>
+                            <div class="stat-card-val" style="color: #10b981;" id="payStatVerifiedTotal">৳0</div>
+                        </div>
+                        <div class="stat-card" style="border-color: rgba(245, 158, 11, 0.4);">
+                            <div class="stat-card-title" style="color: #fde047;">পেন্ডিং পেমেন্ট (PENDING)</div>
+                            <div class="stat-card-val" style="color: #f59e0b;" id="payStatPendingTotal">৳0</div>
+                        </div>
+                    </div>
+
+                    <!-- Add / Edit Payment History Panel -->
+                    <div class="admin-user-editor" id="adminPaymentEditor">
+                        <div class="admin-editor-header">
+                            <div class="admin-editor-title" id="adminPayEditorTitle">💳 পেমেন্ট হিস্ট্রি এডিট / যোগ করুন</div>
+                            <button type="button" onclick="closePaymentEditor()" style="background:none; border:none; color:#94a3b8; font-size:16px; cursor:pointer; font-weight:700;">✕</button>
+                        </div>
+                        <form onsubmit="saveAdminPaymentHistory(event)">
+                            <input type="hidden" id="editPayIndex" value="-1">
+                            <div class="admin-editor-grid">
+                                <div class="admin-editor-field">
+                                    <label>ইউজারের তালিকা থেকে বাছাই (ঐচ্ছিক)</label>
+                                    <select id="editPayUserSelect" onchange="onSelectPayUser(this.value)">
+                                        <option value="">-- ইউজার নির্বাচন করুন --</option>
+                                    </select>
+                                </div>
+                                <div class="admin-editor-field">
+                                    <label>ইউজারের নাম (Name)</label>
+                                    <input type="text" id="editPayName" placeholder="Student Name" required>
+                                </div>
+                                <div class="admin-editor-field">
+                                    <label>ইমেইল (Email)</label>
+                                    <input type="email" id="editPayEmail" placeholder="email@example.com" required>
+                                </div>
+                                <div class="admin-editor-field">
+                                    <label>মোবাইল (Phone)</label>
+                                    <input type="tel" id="editPayPhone" placeholder="01XXXXXXXXX" required>
+                                </div>
+                                <div class="admin-editor-field">
+                                    <label>পেমেন্ট মেথড (Method)</label>
+                                    <select id="editPayMethod">
+                                        <option value="Bkash">Bkash</option>
+                                        <option value="Nagad">Nagad</option>
+                                        <option value="Rocket">Rocket</option>
+                                        <option value="Bank">Bank Transfer</option>
+                                        <option value="Cash">Cash</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="admin-editor-field">
+                                    <label>TrxID</label>
+                                    <input type="text" id="editPayTrxId" placeholder="Transaction ID">
+                                </div>
+                                <div class="admin-editor-field">
+                                    <label>পরিমাণ (Amount - BDT)</label>
+                                    <input type="number" id="editPayAmount" min="0" value="0" required>
+                                </div>
+                                <div class="admin-editor-field">
+                                    <label>স্ট্যাটাস (Status)</label>
+                                    <select id="editPayStatus">
+                                        <option value="PENDING">⏳ PENDING</option>
+                                        <option value="VERIFIED">✅ VERIFIED</option>
+                                        <option value="REFUNDED">↩️ REFUNDED</option>
+                                    </select>
+                                </div>
+                                <div class="admin-editor-field">
+                                    <label>নোট (Note / Installment)</label>
+                                    <input type="text" id="editPayNote" placeholder="e.g. 1st Installment">
+                                </div>
+                            </div>
+                            <div class="admin-editor-actions">
+                                <button type="button" onclick="closePaymentEditor()" style="padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #cbd5e1; font-weight: 700; cursor: pointer;">
+                                    বাতিল
+                                </button>
+                                <button type="submit" style="padding: 8px 18px; border-radius: 8px; border: none; background: linear-gradient(135deg, #10b981, #059669); color: #fff; font-weight: 800; cursor: pointer;">
+                                    💾 সেভ পেমেন্ট (Save)
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Payment Search & Action Toolbar -->
+                    <div class="admin-toolbar-row">
+                        <input type="text" id="adminPaymentSearchInput" class="admin-search-input" placeholder="🔍 নাম, ইমেইল, মোবাইল, মেথড বা TrxID দিয়ে খুঁজুন..." oninput="loadAdminPaymentHistoryTable()">
+                        <select id="adminPaymentStatusFilter" onchange="loadAdminPaymentHistoryTable()" style="padding: 9px 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255, 255, 255, 0.16); color: #fff; font-size: 12.5px; font-weight: 700;">
+                            <option value="ALL">সব স্ট্যাটাস (All)</option>
+                            <option value="VERIFIED">✅ Verified</option>
+                            <option value="PENDING">⏳ Pending</option>
+                            <option value="REFUNDED">↩️ Refunded</option>
+                        </select>
+                        <button type="button" onclick="openAddPaymentPanel()" style="background: #10b981; color: #fff; border:none; padding: 9px 14px; border-radius: 10px; font-weight:700; cursor:pointer; font-size: 12.5px;">
+                            ➕ Add Payment
+                        </button>
+                        <button type="button" onclick="exportPaymentHistoryCSV()" style="background: #0284c7; color: #fff; border:none; padding: 9px 14px; border-radius: 10px; font-weight:700; cursor:pointer; font-size: 12.5px;">
+                            📥 Export CSV
+                        </button>
+                        <button type="button" onclick="loadAdminPaymentHistoryTable()" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); padding: 9px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 12.5px;">
+                            🔄 রিফ্রেশ
+                        </button>
+                    </div>
+
+                    <!-- Payment History Table -->
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>তারিখ ও সময়</th>
+                                    <th>ইউজার (নাম / ইমেইল / মোবাইল)</th>
+                                    <th>মেথড ও TrxID</th>
+                                    <th>পরিমাণ (BDT)</th>
+                                    <th>নোট</th>
+                                    <th>স্ট্যাটাস</th>
+                                    <th>অ্যাকশন (VERIFY / EDIT / DELETE)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminPaymentTableBody">
+                                <!-- Populated dynamically via JS -->
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1311,8 +2125,94 @@
     <!-- ---------------- JAVASCRIPT LOGIC CONTROLLERS ---------------- -->
     <script>
         const CLOUD_SYNC_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/students.json";
+        const VIDEO_LECTURES_CLOUD_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/video_lectures.json";
+        const PAYMENT_HISTORY_CLOUD_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/payment_history.json";
+        const STUDENT_STORAGE_KEY = "MASSBD_LOGIN_SPREADSHEET";
+        const VIDEO_LECTURES_STORAGE_KEY = "MASSBD_VIDEO_LECTURE_BUTTONS";
+        const PAYMENT_HISTORY_STORAGE_KEY = "MASSBD_PAYMENT_HISTORY";
+        const PAYMENT_HISTORY_SEEDED_KEY = "MASSBD_PAYMENT_HISTORY_SEEDED";
         const DASHBOARD_URL = "https://sites.google.com/view/usdpoound-income/video-lecture";
+        const VIDEO_LECTURES_URL = "https://sites.google.com/view/usdpoound-income/video-lecture";
+        const ACTIVE_USER_KEY = "MASSBD_ACTIVE_USER";
         const STANDARD_COURSE_FEE = 18500;
+        let isAdminLoggedIn = false;
+
+        function normalizeExternalUrl(rawUrl) {
+            const trimmed = String(rawUrl || '').trim();
+            if (!trimmed) return '#';
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(trimmed)) return 'https://' + trimmed;
+            return '#';
+        }
+
+        function getActiveUser() {
+            try {
+                const raw = localStorage.getItem(ACTIVE_USER_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function setActiveUser(user) {
+            if (user) {
+                localStorage.setItem(ACTIVE_USER_KEY, JSON.stringify(user));
+            } else {
+                localStorage.removeItem(ACTIVE_USER_KEY);
+            }
+            updateUserSessionUI();
+        }
+
+        function updateUserSessionUI() {
+            const user = getActiveUser();
+            const pill = document.getElementById('userSessionPill');
+            const loginBtn = document.getElementById('headerLoginBtn');
+            const nameEl = document.getElementById('activeUserName');
+            const badgeEl = document.getElementById('activeUserStatusBadge');
+
+            const banner = document.getElementById('activeUserScreenBanner');
+            const screenName = document.getElementById('screenActiveUserName');
+            const screenMeta = document.getElementById('screenActiveUserMeta');
+            const screenStatus = document.getElementById('screenActiveUserStatus');
+            const screenAvatar = document.getElementById('screenUserAvatar');
+
+            if (user) {
+                const displayName = getDisplayName(user);
+                const isApproved = user.status === 'VERIFIED';
+
+                pill.classList.add('active');
+                loginBtn.style.display = 'none';
+                nameEl.innerText = displayName;
+                badgeEl.innerText = isApproved ? 'APPROVED' : 'PENDING';
+                badgeEl.className = 'user-session-status ' + (isApproved ? 'approved' : 'pending');
+
+                if (banner) {
+                    banner.classList.add('active');
+                    screenName.innerText = displayName;
+                    screenMeta.innerText = [user.email, user.phone].filter(Boolean).join(' • ');
+                    screenStatus.innerText = isApproved ? '✅ APPROVED (ALL ACCESS)' : '⏳ PENDING APPROVAL';
+                    screenStatus.className = 'user-session-status ' + (isApproved ? 'approved' : 'pending');
+                    screenAvatar.innerText = displayName !== 'N/A' ? displayName.charAt(0).toUpperCase() : '👤';
+                }
+            } else {
+                pill.classList.remove('active');
+                loginBtn.style.display = 'flex';
+                if (banner) banner.classList.remove('active');
+            }
+        }
+
+        function logoutStudent() {
+            setActiveUser(null);
+        }
+
+        function requireStudentLogin(e) {
+            if (!getActiveUser()) {
+                if (e) e.preventDefault();
+                openLoginModal('সব পেজ ভিজিট করতে প্রথমে আপনার নাম, ইমেইল ও মোবাইল দিয়ে সাইন আপ / লগইন করুন।');
+                return false;
+            }
+            return true;
+        }
 
         // Notification Drawer Toggle
         const notifBtn = document.getElementById('notifToggle');
@@ -1344,14 +2244,18 @@
                 res.innerHTML = `
                     <div style="background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; padding: 12px; border-radius: 10px; color: #34d399; margin-top: 10px;">
                         ✓ ভেরিফাইড স্টুডেন্ট রেকর্ড প্রাপ্ত হয়েছে!<br>
-                        <strong>আইডি: ${id}</strong> | কোর্স: Writing & USD Income (Verified)
+                        <strong>আইডি: ${escapeHtml(id)}</strong> | কোর্স: Writing & USD Income (Verified)
                     </div>
                 `;
             }, 600);
         }
 
         // Student Login Modal
-        function openLoginModal() {
+        function openLoginModal(customSubline) {
+            const subline = document.getElementById('loginModalSubline');
+            if (subline) {
+                subline.innerText = customSubline || 'সাইন আপ ও লগইন করলেই সব পেজ ভিজিট করতে পারবেন (Video Lectures-এর জন্য অ্যাডমিন অনুমোদন প্রয়োজন হবে)';
+            }
             document.getElementById('loginModal').classList.add('active');
             document.getElementById('statusNoticeBox').style.display = 'none';
         }
@@ -1359,16 +2263,99 @@
             document.getElementById('loginModal').classList.remove('active');
         }
 
+        // Video Lectures Modal & Approval Check
+        function closeVideoAccessModal() {
+            document.getElementById('videoAccessModal').classList.remove('active');
+        }
+
+        async function handleVideoLecturesClick() {
+            const modal = document.getElementById('videoAccessModal');
+            const noticeBox = document.getElementById('videoNoticeBox');
+            const titleEl = document.getElementById('videoNoticeTitle');
+            const msgEl = document.getElementById('videoNoticeMsg');
+            const actionsEl = document.getElementById('videoNoticeActions');
+
+            const activeUser = getActiveUser();
+            if (!activeUser) {
+                noticeBox.className = 'status-notice-box status-notice-pending';
+                titleEl.innerText = 'WAIT FOR APPROVAL OR CALL 01758871568';
+                titleEl.style.color = '#fde047';
+                msgEl.innerHTML = 'ভিডিও লেকচারে প্রবেশ করতে অ্যাডমিনের অনুমোদন প্রয়োজন। অনুগ্রহ করে প্রথমে সাইন আপ / লগইন করুন অথবা কল করুন: <strong>01758871568</strong>';
+                msgEl.style.color = '#fef08a';
+                actionsEl.innerHTML = `
+                    <button type="button" onclick="closeVideoAccessModal(); openLoginModal('Video Lectures-এ প্রবেশের জন্য আগে সাইন আপ / লগইন করুন।');" class="btn-action-pill" style="background:#3b82f6; color:#fff; border:none; cursor:pointer;">🔑 সাইন আপ / লগইন করুন</button>
+                    <a href="tel:01758871568" class="btn-action-pill" style="background:#10b981; color:#fff;">📞 Call 01758871568</a>
+                `;
+                modal.classList.add('active');
+                return;
+            }
+
+            // Show checking state while syncing latest approval from cloud
+            noticeBox.className = 'status-notice-box status-notice-pending';
+            titleEl.innerText = '⏳ অনুমোদন যাচাই করা হচ্ছে...';
+            titleEl.style.color = '#38bdf8';
+            msgEl.innerText = 'অ্যাডমিন অ্যাপ্রুভাল স্ট্যাটাস চেক করা হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...';
+            actionsEl.innerHTML = '';
+            modal.classList.add('active');
+
+            const records = await fetchCloudRecords();
+            const latest = records.find(r =>
+                (activeUser.email && r.email === activeUser.email) ||
+                (activeUser.phone && r.phone === activeUser.phone)
+            );
+
+            const effectiveUser = latest || activeUser;
+            setActiveUser(effectiveUser);
+
+            if (effectiveUser.status === 'VERIFIED') {
+                const videoButtons = await fetchCloudVideoLectures();
+                noticeBox.className = 'status-notice-box status-notice-approved';
+                titleEl.innerText = '✅ ADMIN APPROVED — VIDEO LECTURES';
+                titleEl.style.color = '#34d399';
+
+                if (videoButtons.length > 0) {
+                    msgEl.innerHTML = 'আপনার অ্যাকাউন্ট অনুমোদিত! নিচের অ্যাডমিন-পোস্টকৃত ভিডিও লেকচার বাটনগুলোতে ক্লিক করে ক্লাস দেখুন:';
+                    msgEl.style.color = '#a7f3d0';
+                    const buttonsHtml = videoButtons.map(btn => {
+                        const safeUrl = escapeHtml(normalizeExternalUrl(btn.url));
+                        return `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="video-lecture-btn-link">
+                            <span>🎬 ${escapeHtml(btn.name)}</span>
+                            <span>➔</span>
+                        </a>`;
+                    }).join('');
+                    actionsEl.innerHTML = `<div class="video-lecture-grid">${buttonsHtml}</div>`;
+                } else {
+                    msgEl.innerHTML = 'আপনার অ্যাকাউন্ট অনুমোদিত! মূল ভিডিও লেকচার ক্লাসরুমে প্রবেশ করতে নিচের বাটনে ক্লিক করুন:';
+                    msgEl.style.color = '#a7f3d0';
+                    actionsEl.innerHTML = `<a href="${VIDEO_LECTURES_URL}" target="_blank" rel="noopener noreferrer" class="btn-action-pill" style="background:#10b981; color:#fff;">🎬 এখনই Video Lectures খুলুন ➔</a>`;
+                }
+            } else {
+                noticeBox.className = 'status-notice-box status-notice-pending';
+                titleEl.innerText = 'WAIT FOR APPROVAL OR CALL 01758871568';
+                titleEl.style.color = '#fde047';
+                msgEl.innerHTML = `
+                    হ্যালো <strong>${escapeHtml(getDisplayName(effectiveUser))}</strong>, আপনার অ্যাকাউন্টটি এখনও অ্যাডমিন অনুমোদনের অপেক্ষায় আছে।<br>
+                    অ্যাপ্রুভাল ছাড়া <strong>VIDEO LECTURES</strong>-এ প্রবেশ করা যাবে না। অনুগ্রহ করে অপেক্ষা করুন অথবা কল করুন: <strong>01758871568</strong>।
+                `;
+                msgEl.style.color = '#fef08a';
+                actionsEl.innerHTML = `
+                    <a href="tel:01758871568" class="btn-action-pill" style="background:#10b981; color:#fff;">📞 Call 01758871568</a>
+                    <button type="button" onclick="handleVideoLecturesClick()" class="btn-action-pill" style="background:#f59e0b; color:#0f172a; border:none; cursor:pointer;">🔄 আবার চেক করুন</button>
+                `;
+            }
+        }
+
         // ==========================================
-        // SIGN UP & ADMIN APPROVAL REDIRECTION
+        // SIGN UP & LOGIN (ACCESS ALL GENERAL PAGES)
         // ==========================================
         async function handleStudentLogin(e) {
             e.preventDefault();
             const name = document.getElementById('stuName').value.trim();
             const email = document.getElementById('stuEmail').value.trim().toLowerCase();
             const phone = document.getElementById('stuPhone').value.trim();
-            const trxId = document.getElementById('stuTrxId').value.trim();
-            const paidAmount = parseFloat(document.getElementById('stuPaidAmount').value) || 0;
+            const trxId = document.getElementById('stuTrxId').value.trim() || 'N/A';
+            const paidRaw = document.getElementById('stuPaidAmount').value;
+            const paidAmount = paidRaw !== '' ? Math.max(0, parseFloat(paidRaw) || 0) : 0;
             const timestamp = new Date().toLocaleString();
 
             const noticeBox = document.getElementById('statusNoticeBox');
@@ -1382,11 +2369,13 @@
             let record;
             if (existingIndex >= 0) {
                 record = records[existingIndex];
-                record.name = name;
-                record.trxId = trxId;
-                if (!record.receivedAmount) record.receivedAmount = paidAmount;
-                record.courseFee = STANDARD_COURSE_FEE;
-                record.dueAmount = Math.max(0, STANDARD_COURSE_FEE - record.receivedAmount);
+                record.name = name || getDisplayName(record);
+                if (trxId !== 'N/A') record.trxId = trxId;
+                if (paidAmount > 0 && !record.receivedAmount) record.receivedAmount = paidAmount;
+                const fee = (record.courseFee !== undefined && record.courseFee !== null && record.courseFee !== '') ? parseFloat(record.courseFee) : STANDARD_COURSE_FEE;
+                const recv = parseFloat(record.receivedAmount) || 0;
+                record.courseFee = fee;
+                record.dueAmount = Math.max(0, fee - recv);
                 records[existingIndex] = record;
             } else {
                 record = {
@@ -1405,45 +2394,71 @@
             }
 
             await syncToCloud(records);
-
-            // ==========================================
-            // LOGIC: PENDING VS APPROVED
-            // ==========================================
-            if (record.status === 'VERIFIED') {
-                // IF APPROVED BY ADMIN -> REDIRECT TO DASHBOARD
-                noticeBox.className = 'status-notice-box status-notice-approved';
-                noticeTitle.innerHTML = '✅ ACCOUNT APPROVED BY ADMIN';
-                noticeTitle.style.color = '#34d399';
-                noticeMsg.innerHTML = 'আপনার অ্যাকাউন্টটি অনুমোদিত হয়েছে! আপনাকে ড্যাশবোর্ডে প্রবেশ করানো হচ্ছে...';
-                noticeMsg.style.color = '#a7f3d0';
-                noticeActions.innerHTML = `<a href="${DASHBOARD_URL}" class="btn-action-pill" style="background:#10b981; color:#fff;">ড্যাশবোর্ডে যান ➔</a>`;
-                noticeBox.style.display = 'block';
-
-                setTimeout(() => {
-                    window.location.href = DASHBOARD_URL;
-                }, 1200);
-            } else {
-                // IF NOT APPROVED YET -> SHOW STRICTLY: PENDING FOR ADMIN APPROVAL
-                noticeBox.className = 'status-notice-box status-notice-pending';
-                noticeTitle.innerHTML = '⏳ PENDING FOR ADMIN APPROVAL';
-                noticeTitle.style.color = '#fde047';
-                noticeMsg.innerHTML = `
-                    আপনার আবেদনটি সফলভাবে সিস্টেমে জমা হয়েছে।<br>
-                    <strong>বর্তমান স্ট্যাটাস:</strong> অ্যাকাউন্টটি অ্যাডমিন পর্যালোচনায় রয়েছে (Pending Approval)।<br>
-                    অ্যাডমিন কর্তৃক অনুমোদনের পরপরই আপনি লগইন করে ড্যাশবোর্ডে প্রবেশ করতে পারবেন।
-                `;
-                noticeMsg.style.color = '#fef08a';
-                noticeActions.innerHTML = `
-                    <div style="font-size: 12.5px; color:#cbd5e1;">সহায়তার জন্য হেল্পডেস্কে যোগাযোগ করতে পারেন।</div>
-                `;
-                noticeBox.style.display = 'block';
+            if (paidAmount > 0 || (trxId && trxId !== 'N/A')) {
+                await appendPaymentHistoryIfNew({
+                    userName: getDisplayName(record),
+                    userEmail: email,
+                    userPhone: phone,
+                    method: 'Student Portal',
+                    trxId,
+                    amount: paidAmount,
+                    status: record.status === 'VERIFIED' ? 'VERIFIED' : 'PENDING',
+                    note: 'Submitted via Sign Up / Login',
+                    timestamp
+                });
             }
+            setActiveUser(record);
+
+            noticeBox.className = 'status-notice-box status-notice-approved';
+            noticeTitle.innerHTML = '✅ সাইন আপ ও লগইন সফল হয়েছে!';
+            noticeTitle.style.color = '#047857';
+            noticeMsg.style.color = '#065f46';
+
+            if (record.status === 'VERIFIED') {
+                noticeMsg.innerHTML = `স্বাগতম <strong>${escapeHtml(getDisplayName(record))}</strong>! আপনার অ্যাকাউন্ট অ্যাডমিন অনুমোদিত। আপনি এখন সব পেজ এবং <strong>VIDEO LECTURES</strong> ভিজিট করতে পারবেন।`;
+                noticeActions.innerHTML = `
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button type="button" onclick="closeLoginModal()" class="btn-action-pill" style="background:#3b82f6; color:#fff; border:none; cursor:pointer;">সব পেজ দেখুন</button>
+                        <button type="button" onclick="closeLoginModal(); handleVideoLecturesClick();" class="btn-action-pill" style="background:#10b981; color:#fff; border:none; cursor:pointer;">🎬 VIDEO LECTURES ➔</button>
+                    </div>
+                `;
+            } else {
+                noticeMsg.innerHTML = `
+                    স্বাগতম <strong>${escapeHtml(getDisplayName(record))}</strong>! আপনি এখন পোর্টালের <strong>সব পেজ ভিজিট করতে পারবেন</strong>।<br>
+                    <strong>দ্রষ্টব্য:</strong> শুধুমাত্র <strong>VIDEO LECTURES</strong>-এ প্রবেশের জন্য অ্যাডমিন অনুমোদন প্রয়োজন (অ্যাপ্রুভালের জন্য অপেক্ষা করুন বা কল করুন: 01758871568)।
+                `;
+                noticeActions.innerHTML = `
+                    <button type="button" onclick="closeLoginModal()" class="btn-action-pill" style="background:#10b981; color:#fff; border:none; cursor:pointer;">✓ সব পেজ ভিজিট করুন</button>
+                `;
+            }
+            noticeBox.style.display = 'block';
+
+            setTimeout(() => {
+                closeLoginModal();
+            }, 1500);
         }
+
+        // Sync active student status on load
+        document.addEventListener('DOMContentLoaded', async () => {
+            updateUserSessionUI();
+            const active = getActiveUser();
+            if (active) {
+                const records = await fetchCloudRecords();
+                const updated = records.find(r =>
+                    (active.email && r.email === active.email) ||
+                    (active.phone && r.phone === active.phone)
+                );
+                if (updated) {
+                    setActiveUser(updated);
+                }
+            }
+        });
 
         // ==========================================
         // DIRECT ADMIN CONTROL PANEL
         // ==========================================
         function openAdminModal() {
+            isAdminLoggedIn = false;
             document.getElementById('adminModal').classList.add('active');
             document.getElementById('adminAuthSection').style.display = 'block';
             document.getElementById('adminDataSection').style.display = 'none';
@@ -1454,6 +2469,7 @@
             document.getElementById('adminModal').classList.remove('active');
         }
         function logoutAdmin() {
+            isAdminLoggedIn = false;
             document.getElementById('adminAuthSection').style.display = 'block';
             document.getElementById('adminDataSection').style.display = 'none';
             document.getElementById('adminPassInput').value = '';
@@ -1462,12 +2478,60 @@
         async function checkAdminPassword() {
             const pass = document.getElementById('adminPassInput').value.trim();
             if (pass === "z@RAJSHAHI4512" || pass === "Z@rajshahi4512" || pass.toLowerCase() === "z@rajshahi4512") {
+                isAdminLoggedIn = true;
                 document.getElementById('adminAuthSection').style.display = 'none';
                 document.getElementById('adminDataSection').style.display = 'block';
-                await loadAdminTable();
+                await switchAdminTab('users');
             } else {
                 document.getElementById('adminAuthErr').style.display = 'block';
             }
+        }
+
+        async function switchAdminTab(tab) {
+            const usersPanel = document.getElementById('adminTabUsers');
+            const paymentsPanel = document.getElementById('adminTabPayments');
+            const videosPanel = document.getElementById('adminTabVideos');
+            const tabBtnUsers = document.getElementById('tabBtnUsers');
+            const tabBtnPayments = document.getElementById('tabBtnPayments');
+            const tabBtnVideos = document.getElementById('tabBtnVideos');
+            const addUserBtn = document.getElementById('btnAdminAddUser');
+
+            usersPanel.style.display = 'none';
+            paymentsPanel.style.display = 'none';
+            videosPanel.style.display = 'none';
+            tabBtnUsers.classList.remove('active');
+            tabBtnPayments.classList.remove('active');
+            tabBtnVideos.classList.remove('active');
+
+            if (tab === 'videos') {
+                videosPanel.style.display = 'block';
+                tabBtnVideos.classList.add('active');
+                if (addUserBtn) addUserBtn.style.display = 'none';
+                await loadAdminVideoTable();
+            } else if (tab === 'payments') {
+                paymentsPanel.style.display = 'block';
+                tabBtnPayments.classList.add('active');
+                if (addUserBtn) addUserBtn.style.display = 'none';
+                await loadAdminPaymentHistoryTable();
+            } else {
+                usersPanel.style.display = 'block';
+                tabBtnUsers.classList.add('active');
+                if (addUserBtn) addUserBtn.style.display = 'inline-block';
+                await loadAdminTable();
+            }
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getDisplayName(rec) {
+            return (rec && (rec.name || rec.fullName || rec.userName)) ? String(rec.name || rec.fullName || rec.userName) : 'N/A';
         }
 
         async function loadAdminTable() {
@@ -1475,6 +2539,7 @@
             tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:#38bdf8; padding: 25px;">ক্লাউড থেকে ডেটা লোড হচ্ছে...</td></tr>`;
 
             const records = await fetchCloudRecords();
+            const searchQuery = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
 
             let totalReceived = 0;
             let totalDue = 0;
@@ -1482,7 +2547,7 @@
 
             records.forEach(r => {
                 const recv = parseFloat(r.receivedAmount) || 0;
-                const fee = parseFloat(r.courseFee) || STANDARD_COURSE_FEE;
+                const fee = (r.courseFee !== undefined && r.courseFee !== null && r.courseFee !== '') ? parseFloat(r.courseFee) : STANDARD_COURSE_FEE;
                 const due = Math.max(0, fee - recv);
                 
                 totalReceived += recv;
@@ -1495,14 +2560,23 @@
             document.getElementById('statTotalDue').innerText = `৳${totalDue.toLocaleString()}`;
             document.getElementById('statVerifiedUsers').innerText = verifiedCount;
 
-            if (records.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:#94a3b8; padding: 25px;">কোনো রেকর্ড এখনও পাওয়া যায়নি।</td></tr>`;
+            const indexedRecords = records
+                .map((rec, trueIdx) => ({ rec, trueIdx }))
+                .filter(({ rec }) => {
+                    if (!searchQuery) return true;
+                    const haystack = `${getDisplayName(rec)} ${rec.email || ''} ${rec.phone || ''} ${rec.trxId || ''}`.toLowerCase();
+                    return haystack.includes(searchQuery);
+                })
+                .reverse();
+
+            if (indexedRecords.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:#94a3b8; padding: 25px;">কোনো রেকর্ড পাওয়া যায়নি।</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = records.map((rec, idx) => {
+            tbody.innerHTML = indexedRecords.map(({ rec, trueIdx }, displayIdx) => {
                 const recv = parseFloat(rec.receivedAmount) || 0;
-                const fee = parseFloat(rec.courseFee) || STANDARD_COURSE_FEE;
+                const fee = (rec.courseFee !== undefined && rec.courseFee !== null && rec.courseFee !== '') ? parseFloat(rec.courseFee) : STANDARD_COURSE_FEE;
                 const due = Math.max(0, fee - recv);
                 const isVerified = rec.status === 'VERIFIED';
 
@@ -1512,45 +2586,151 @@
 
                 return `
                     <tr>
-                        <td>${idx + 1}</td>
-                        <td style="font-size:11px; color:#94a3b8;">${rec.timestamp || 'N/A'}</td>
-                        <td><strong>${rec.name}</strong></td>
+                        <td>${displayIdx + 1}</td>
+                        <td style="font-size:11px; color:#94a3b8;">${escapeHtml(rec.timestamp || 'N/A')}</td>
+                        <td><strong>${escapeHtml(getDisplayName(rec))}</strong></td>
                         <td>
-                            <div style="font-size:12px;">${rec.email}</div>
-                            <div style="font-size:11px; color:#38bdf8;">${rec.phone}</div>
+                            <div style="font-size:12px;">${escapeHtml(rec.email || 'N/A')}</div>
+                            <div style="font-size:11px; color:#38bdf8;">${escapeHtml(rec.phone || 'N/A')}</div>
                         </td>
-                        <td><code style="background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px; font-size:11px;">${rec.trxId || 'N/A'}</code></td>
+                        <td><code style="background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px; font-size:11px;">${escapeHtml(rec.trxId || 'N/A')}</code></td>
                         <td>৳${fee.toLocaleString()}</td>
                         <td>
-                            <input type="number" class="admin-edit-input" value="${recv}" onchange="updateReceivedAmount(${idx}, this.value)">
+                            <input type="number" class="admin-edit-input" value="${recv}" onchange="updateReceivedAmount(${trueIdx}, this.value)">
                         </td>
                         <td style="color:${due > 0 ? '#f59e0b' : '#10b981'}; font-weight:700;">৳${due.toLocaleString()}</td>
                         <td>${statusBadge}</td>
                         <td>
-                            <button type="button" onclick="togglePaymentStatus(${idx})" style="padding: 5px 12px; border-radius: 6px; font-size: 11px; font-weight:800; cursor: pointer; border: none; ${isVerified ? 'background: #dc2626; color: #fff;' : 'background: #10b981; color: #fff;'}">
-                                ${isVerified ? '❌ Revoke' : '✅ Approve'}
-                            </button>
+                            <div class="btn-admin-action-group">
+                                <button type="button" onclick="togglePaymentStatus(${trueIdx})" class="btn-tbl-sm" style="background: ${isVerified ? '#d97706' : '#10b981'};">
+                                    ${isVerified ? '⏸ Revoke' : '✅ Approve'}
+                                </button>
+                                <button type="button" onclick="openEditUserPanel(${trueIdx})" class="btn-tbl-sm" style="background: #3b82f6;" title="Edit User Data">
+                                    ✏️ Edit
+                                </button>
+                                <button type="button" onclick="deleteUserRecord(${trueIdx})" class="btn-tbl-sm" style="background: #ef4444;" title="Delete User">
+                                    🗑️ Delete
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 `;
-            }).reverse().join('');
+            }).join('');
         }
 
-        async function updateReceivedAmount(reversedIndex, newAmount) {
+        function openAddUserPanel() {
+            document.getElementById('editUserIndex').value = '-1';
+            document.getElementById('adminEditorTitle').innerText = '➕ নতুন ইউজার যোগ করুন';
+            document.getElementById('editUserName').value = '';
+            document.getElementById('editUserEmail').value = '';
+            document.getElementById('editUserPhone').value = '';
+            document.getElementById('editUserTrxId').value = '';
+            document.getElementById('editUserFee').value = STANDARD_COURSE_FEE;
+            document.getElementById('editUserReceived').value = '0';
+            document.getElementById('editUserStatus').value = 'PENDING';
+            document.getElementById('adminUserEditor').classList.add('active');
+        }
+
+        async function openEditUserPanel(trueIndex) {
+            const records = await fetchCloudRecords();
+            const rec = records[trueIndex];
+            if (!rec) return;
+
+            document.getElementById('editUserIndex').value = String(trueIndex);
+            document.getElementById('adminEditorTitle').innerText = `✏️ ইউজার এডিট: ${getDisplayName(rec)}`;
+            document.getElementById('editUserName').value = rec.name || rec.fullName || '';
+            document.getElementById('editUserEmail').value = rec.email || '';
+            document.getElementById('editUserPhone').value = rec.phone || '';
+            document.getElementById('editUserTrxId').value = rec.trxId || '';
+            document.getElementById('editUserFee').value = (rec.courseFee !== undefined && rec.courseFee !== null && rec.courseFee !== '') ? rec.courseFee : STANDARD_COURSE_FEE;
+            document.getElementById('editUserReceived').value = rec.receivedAmount || 0;
+            document.getElementById('editUserStatus').value = rec.status === 'VERIFIED' ? 'VERIFIED' : 'PENDING';
+            document.getElementById('adminUserEditor').classList.add('active');
+        }
+
+        function closeUserEditor() {
+            document.getElementById('adminUserEditor').classList.remove('active');
+        }
+
+        async function saveUserEditor(e) {
+            e.preventDefault();
+            const idx = parseInt(document.getElementById('editUserIndex').value, 10);
+            const name = document.getElementById('editUserName').value.trim();
+            const email = document.getElementById('editUserEmail').value.trim().toLowerCase();
+            const phone = document.getElementById('editUserPhone').value.trim();
+            const trxId = document.getElementById('editUserTrxId').value.trim();
+            const courseFee = Math.max(0, parseFloat(document.getElementById('editUserFee').value) || 0);
+            const receivedAmount = Math.max(0, parseFloat(document.getElementById('editUserReceived').value) || 0);
+            const status = document.getElementById('editUserStatus').value;
+            const dueAmount = Math.max(0, courseFee - receivedAmount);
+
             let records = await fetchCloudRecords();
-            const trueIndex = records.length - 1 - reversedIndex;
+
+            if (idx >= 0 && records[idx]) {
+                records[idx] = {
+                    ...records[idx],
+                    name,
+                    email,
+                    phone,
+                    trxId,
+                    courseFee,
+                    receivedAmount,
+                    dueAmount,
+                    status,
+                    updatedAt: new Date().toLocaleString()
+                };
+            } else {
+                records.push({
+                    name,
+                    email,
+                    phone,
+                    trxId,
+                    claimedPaid: receivedAmount,
+                    receivedAmount,
+                    courseFee,
+                    dueAmount,
+                    timestamp: new Date().toLocaleString(),
+                    status
+                });
+            }
+
+            await syncToCloud(records);
+            closeUserEditor();
+            await loadAdminTable();
+        }
+
+        async function deleteUserRecord(trueIndex) {
+            let records = await fetchCloudRecords();
+            const target = records[trueIndex];
+            if (!target) return;
+
+            const label = `${getDisplayName(target)} (${target.email || target.phone || 'No Email'})`;
+            if (!confirm(`আপনি কি নিশ্চিতভাবে এই ইউজারের ডেটা মুছে ফেলতে চান?\n\n${label}`)) {
+                return;
+            }
+
+            records.splice(trueIndex, 1);
+            await syncToCloud(records);
+            closeUserEditor();
+            await loadAdminTable();
+        }
+
+        async function updateReceivedAmount(trueIndex, newAmount) {
+            let records = await fetchCloudRecords();
             if (records[trueIndex]) {
-                const val = parseFloat(newAmount) || 0;
+                const val = Math.max(0, parseFloat(newAmount) || 0);
+                const fee = (records[trueIndex].courseFee !== undefined && records[trueIndex].courseFee !== null && records[trueIndex].courseFee !== '')
+                    ? parseFloat(records[trueIndex].courseFee)
+                    : STANDARD_COURSE_FEE;
                 records[trueIndex].receivedAmount = val;
-                records[trueIndex].dueAmount = Math.max(0, (records[trueIndex].courseFee || STANDARD_COURSE_FEE) - val);
+                records[trueIndex].dueAmount = Math.max(0, fee - val);
                 await syncToCloud(records);
                 loadAdminTable();
             }
         }
 
-        async function togglePaymentStatus(reversedIndex) {
+        async function togglePaymentStatus(trueIndex) {
             let records = await fetchCloudRecords();
-            const trueIndex = records.length - 1 - reversedIndex;
             if (records[trueIndex]) {
                 records[trueIndex].status = (records[trueIndex].status === 'VERIFIED') ? 'PENDING' : 'VERIFIED';
                 await syncToCloud(records);
@@ -1558,34 +2738,497 @@
             }
         }
 
-        // Cloud & Local Sync Helpers
-        async function fetchCloudRecords() {
+        // Shared Cloud & Local Sync Helpers
+        async function fetchCloudCollection(endpoint, storageKey) {
             try {
-                const res = await fetch(CLOUD_SYNC_ENDPOINT);
+                const res = await fetch(endpoint);
                 if (res.ok) {
                     const data = await res.json();
-                    if (data && Array.isArray(data)) {
-                        localStorage.setItem('MASSBD_LOGIN_SPREADSHEET', JSON.stringify(data));
-                        return data;
+                    if (data === null) {
+                        localStorage.setItem(storageKey, '[]');
+                        return [];
                     }
+                    const normalized = Array.isArray(data)
+                        ? data.filter(Boolean)
+                        : (typeof data === 'object' ? Object.values(data).filter(Boolean) : []);
+                    localStorage.setItem(storageKey, JSON.stringify(normalized));
+                    return normalized;
                 }
             } catch (err) {
                 console.warn("Cloud sync offline fallback:", err);
             }
-            return JSON.parse(localStorage.getItem('MASSBD_LOGIN_SPREADSHEET') || '[]');
+            const local = JSON.parse(localStorage.getItem(storageKey) || '[]');
+            return Array.isArray(local) ? local.filter(Boolean) : [];
         }
 
-        async function syncToCloud(records) {
-            localStorage.setItem('MASSBD_LOGIN_SPREADSHEET', JSON.stringify(records));
+        async function syncCloudCollection(endpoint, storageKey, items) {
+            localStorage.setItem(storageKey, JSON.stringify(items));
             try {
-                await fetch(CLOUD_SYNC_ENDPOINT, {
+                await fetch(endpoint, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(records)
+                    body: JSON.stringify(items)
                 });
             } catch (err) {
                 console.warn("Saved locally, cloud sync pending:", err);
             }
+        }
+
+        function fetchCloudRecords() {
+            return fetchCloudCollection(CLOUD_SYNC_ENDPOINT, STUDENT_STORAGE_KEY);
+        }
+
+        function syncToCloud(records) {
+            return syncCloudCollection(CLOUD_SYNC_ENDPOINT, STUDENT_STORAGE_KEY, records);
+        }
+
+        function fetchCloudVideoLectures() {
+            return fetchCloudCollection(VIDEO_LECTURES_CLOUD_ENDPOINT, VIDEO_LECTURES_STORAGE_KEY);
+        }
+
+        function syncVideoLecturesToCloud(items) {
+            return syncCloudCollection(VIDEO_LECTURES_CLOUD_ENDPOINT, VIDEO_LECTURES_STORAGE_KEY, items);
+        }
+
+        // ==========================================
+        // ADMIN ONLY: VIDEO LECTURE PAGE MANAGEMENT
+        // ==========================================
+        async function loadAdminVideoTable() {
+            if (!isAdminLoggedIn) return;
+            const tbody = document.getElementById('adminVideoTableBody');
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#38bdf8; padding: 20px;">ভিডিও লেকচার বাটন লোড হচ্ছে...</td></tr>`;
+
+            const items = await fetchCloudVideoLectures();
+            if (items.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#94a3b8; padding: 24px;">এখনও কোনো ভিডিও লেকচার বাটন পোস্ট করা হয়নি। উপরের ফর্ম থেকে Button Name ও URL Link পোস্ট করুন।</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = items.map((item, trueIdx) => ({ item, trueIdx })).reverse().map(({ item, trueIdx }, displayIdx) => {
+                const safeUrl = escapeHtml(normalizeExternalUrl(item.url));
+                return `
+                    <tr>
+                        <td>${displayIdx + 1}</td>
+                        <td style="font-size:11px; color:#94a3b8;">${escapeHtml(item.timestamp || 'N/A')}</td>
+                        <td><strong>🎬 ${escapeHtml(item.name || 'Untitled')}</strong></td>
+                        <td>
+                            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline; word-break:break-all; font-size:12px;">
+                                ${safeUrl}
+                            </a>
+                        </td>
+                        <td>
+                            <div class="btn-admin-action-group">
+                                <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn-tbl-sm" style="background:#0284c7; text-decoration:none;">
+                                    🔗 Open
+                                </a>
+                                <button type="button" onclick="editAdminVideoPost(${trueIdx})" class="btn-tbl-sm" style="background:#3b82f6;">
+                                    ✏️ Edit
+                                </button>
+                                <button type="button" onclick="deleteAdminVideoPost(${trueIdx})" class="btn-tbl-sm" style="background:#ef4444;">
+                                    🗑️ Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function saveAdminVideoPost(e) {
+            e.preventDefault();
+            if (!isAdminLoggedIn) {
+                alert('শুধুমাত্র অ্যাডমিন এই অংশে পোস্ট করতে পারবেন!');
+                return;
+            }
+            const idx = parseInt(document.getElementById('videoPostIndex').value, 10);
+            const name = document.getElementById('videoPostName').value.trim();
+            const rawUrl = document.getElementById('videoPostUrl').value.trim();
+            const url = normalizeExternalUrl(rawUrl);
+
+            if (!name || url === '#') {
+                alert('সঠিক Button Name এবং বৈধ URL Link (https://...) লিখুন।');
+                return;
+            }
+
+            const items = await fetchCloudVideoLectures();
+            if (idx >= 0 && items[idx]) {
+                items[idx] = {
+                    ...items[idx],
+                    name,
+                    url,
+                    updatedAt: new Date().toLocaleString()
+                };
+            } else {
+                items.push({
+                    name,
+                    url,
+                    timestamp: new Date().toLocaleString()
+                });
+            }
+
+            await syncVideoLecturesToCloud(items);
+            cancelAdminVideoEdit();
+            await loadAdminVideoTable();
+        }
+
+        async function editAdminVideoPost(trueIndex) {
+            if (!isAdminLoggedIn) return;
+            const items = await fetchCloudVideoLectures();
+            const target = items[trueIndex];
+            if (!target) return;
+
+            document.getElementById('videoPostIndex').value = String(trueIndex);
+            document.getElementById('videoPostName').value = target.name || '';
+            document.getElementById('videoPostUrl').value = target.url || '';
+            document.getElementById('videoPostFormTitle').innerText = `✏️ বাটন এডিট: ${target.name || ''}`;
+            document.getElementById('videoPostBtnSubmit').innerText = '💾 Update Video Lecture Button';
+            document.getElementById('videoPostCancelBtn').style.display = 'inline-block';
+        }
+
+        function cancelAdminVideoEdit() {
+            document.getElementById('videoPostIndex').value = '-1';
+            document.getElementById('videoPostName').value = '';
+            document.getElementById('videoPostUrl').value = '';
+            document.getElementById('videoPostFormTitle').innerText = '🎬 Video Lecture Page — নতুন বাটন ও URL লিংক পোস্ট করুন (Admin Only)';
+            document.getElementById('videoPostBtnSubmit').innerText = '➕ Post Video Lecture Button';
+            document.getElementById('videoPostCancelBtn').style.display = 'none';
+        }
+
+        async function deleteAdminVideoPost(trueIndex) {
+            if (!isAdminLoggedIn) return;
+            const items = await fetchCloudVideoLectures();
+            const target = items[trueIndex];
+            if (!target) return;
+
+            if (!confirm(`আপনি কি "${target.name}" বাটনটি মুছে ফেলতে চান?`)) {
+                return;
+            }
+            items.splice(trueIndex, 1);
+            await syncVideoLecturesToCloud(items);
+            cancelAdminVideoEdit();
+            await loadAdminVideoTable();
+        }
+
+        // ==========================================
+        // ADMIN: ALL USERS PAYMENT HISTORY (VIEW / ADD / EDIT / DELETE)
+        // ==========================================
+        function fetchCloudPaymentHistory() {
+            return fetchCloudCollection(PAYMENT_HISTORY_CLOUD_ENDPOINT, PAYMENT_HISTORY_STORAGE_KEY);
+        }
+
+        function syncPaymentHistoryToCloud(items) {
+            return syncCloudCollection(PAYMENT_HISTORY_CLOUD_ENDPOINT, PAYMENT_HISTORY_STORAGE_KEY, items);
+        }
+
+        async function appendPaymentHistoryIfNew(entry) {
+            const history = await fetchCloudPaymentHistory();
+            const dup = history.find(h =>
+                h.userEmail === entry.userEmail &&
+                (h.trxId || '') === (entry.trxId || '') &&
+                Number(h.amount || 0) === Number(entry.amount || 0)
+            );
+            if (!dup) {
+                history.push(entry);
+                await syncPaymentHistoryToCloud(history);
+            }
+        }
+
+        async function seedInitialPaymentHistoryIfNeeded() {
+            if (localStorage.getItem(PAYMENT_HISTORY_SEEDED_KEY) === '1') return;
+            const history = await fetchCloudPaymentHistory();
+            if (history.length > 0) {
+                localStorage.setItem(PAYMENT_HISTORY_SEEDED_KEY, '1');
+                return;
+            }
+            const students = await fetchCloudRecords();
+            const seeded = [];
+            students.forEach(s => {
+                const recv = parseFloat(s.receivedAmount) || 0;
+                const trx = s.trxId && s.trxId !== 'N/A' ? s.trxId : '';
+                if (recv > 0 || trx) {
+                    seeded.push({
+                        userName: getDisplayName(s),
+                        userEmail: s.email || '',
+                        userPhone: s.phone || '',
+                        method: 'Portal Record',
+                        trxId: trx || 'N/A',
+                        amount: recv,
+                        status: s.status === 'VERIFIED' ? 'VERIFIED' : 'PENDING',
+                        note: 'Initial Student Record',
+                        timestamp: s.timestamp || new Date().toLocaleString()
+                    });
+                }
+            });
+            if (seeded.length > 0) {
+                await syncPaymentHistoryToCloud(seeded);
+            }
+            localStorage.setItem(PAYMENT_HISTORY_SEEDED_KEY, '1');
+        }
+
+        async function syncStudentReceivedFromHistory(email, phone, historyList) {
+            const normEmail = String(email || '').trim().toLowerCase();
+            const normPhone = String(phone || '').trim();
+            if (!normEmail && !normPhone) return;
+
+            const students = await fetchCloudRecords();
+            const idx = students.findIndex(s =>
+                (normEmail && (s.email || '').toLowerCase() === normEmail) ||
+                (normPhone && (s.phone || '') === normPhone)
+            );
+            if (idx < 0) return;
+
+            const userEntries = historyList.filter(h =>
+                ((normEmail && (h.userEmail || '').toLowerCase() === normEmail) ||
+                 (normPhone && (h.userPhone || '') === normPhone)) &&
+                h.status !== 'REFUNDED'
+            );
+            const totalPaid = userEntries.reduce((sum, h) => sum + (parseFloat(h.amount) || 0), 0);
+            const fee = (students[idx].courseFee !== undefined && students[idx].courseFee !== null && students[idx].courseFee !== '')
+                ? parseFloat(students[idx].courseFee)
+                : STANDARD_COURSE_FEE;
+
+            students[idx].receivedAmount = totalPaid;
+            students[idx].dueAmount = Math.max(0, fee - totalPaid);
+            await syncToCloud(students);
+        }
+
+        async function populatePaymentUserDropdown(selectedEmail = '') {
+            const select = document.getElementById('editPayUserSelect');
+            if (!select) return;
+            const students = await fetchCloudRecords();
+            select.innerHTML = '<option value="">-- ইউজার নির্বাচন করুন --</option>' +
+                students.map((s, idx) => {
+                    const label = `${getDisplayName(s)} (${s.email || s.phone || 'N/A'})`;
+                    return `<option value="${idx}">${escapeHtml(label)}</option>`;
+                }).join('');
+            if (selectedEmail) {
+                const matchIdx = students.findIndex(s => (s.email || '').toLowerCase() === selectedEmail.toLowerCase());
+                if (matchIdx >= 0) select.value = String(matchIdx);
+            }
+        }
+
+        async function onSelectPayUser(studentIdxStr) {
+            if (studentIdxStr === '') return;
+            const students = await fetchCloudRecords();
+            const s = students[parseInt(studentIdxStr, 10)];
+            if (!s) return;
+            document.getElementById('editPayName').value = s.name || s.fullName || '';
+            document.getElementById('editPayEmail').value = s.email || '';
+            document.getElementById('editPayPhone').value = s.phone || '';
+        }
+
+        async function loadAdminPaymentHistoryTable() {
+            if (!isAdminLoggedIn) return;
+            const tbody = document.getElementById('adminPaymentTableBody');
+            tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#38bdf8; padding: 24px;">পেমেন্ট হিস্ট্রি লোড হচ্ছে...</td></tr>`;
+
+            await seedInitialPaymentHistoryIfNeeded();
+            const history = await fetchCloudPaymentHistory();
+            const query = (document.getElementById('adminPaymentSearchInput')?.value || '').trim().toLowerCase();
+            const statusFilter = document.getElementById('adminPaymentStatusFilter')?.value || 'ALL';
+
+            let verifiedTotal = 0;
+            let pendingTotal = 0;
+            history.forEach(h => {
+                const amt = parseFloat(h.amount) || 0;
+                if (h.status === 'VERIFIED') verifiedTotal += amt;
+                else if (h.status !== 'REFUNDED') pendingTotal += amt;
+            });
+
+            document.getElementById('payStatTotalCount').innerText = history.length;
+            document.getElementById('payStatVerifiedTotal').innerText = `৳${verifiedTotal.toLocaleString()}`;
+            document.getElementById('payStatPendingTotal').innerText = `৳${pendingTotal.toLocaleString()}`;
+
+            const filtered = history
+                .map((item, trueIdx) => ({ item, trueIdx }))
+                .filter(({ item }) => {
+                    if (statusFilter !== 'ALL' && (item.status || 'PENDING') !== statusFilter) return false;
+                    if (!query) return true;
+                    const hay = `${item.userName || ''} ${item.userEmail || ''} ${item.userPhone || ''} ${item.method || ''} ${item.trxId || ''} ${item.note || ''}`.toLowerCase();
+                    return hay.includes(query);
+                })
+                .reverse();
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#94a3b8; padding: 24px;">কোনো পেমেন্ট হিস্ট্রি পাওয়া যায়নি।</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(({ item, trueIdx }, displayIdx) => {
+                const amt = parseFloat(item.amount) || 0;
+                const status = item.status || 'PENDING';
+                let badge = '<span class="badge-status badge-pending">⏳ PENDING</span>';
+                if (status === 'VERIFIED') badge = '<span class="badge-status badge-verified">✅ VERIFIED</span>';
+                else if (status === 'REFUNDED') badge = '<span class="badge-status" style="background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(239,68,68,0.4);">↩️ REFUNDED</span>';
+
+                return `
+                    <tr>
+                        <td>${displayIdx + 1}</td>
+                        <td style="font-size:11px; color:#94a3b8;">${escapeHtml(item.timestamp || 'N/A')}</td>
+                        <td>
+                            <div><strong>${escapeHtml(item.userName || 'N/A')}</strong></div>
+                            <div style="font-size:11.5px;">${escapeHtml(item.userEmail || '')}</div>
+                            <div style="font-size:11px; color:#38bdf8;">${escapeHtml(item.userPhone || '')}</div>
+                        </td>
+                        <td>
+                            <div style="font-size:11.5px; color:#c4b5fd; font-weight:700;">${escapeHtml(item.method || 'Portal')}</div>
+                            <code style="background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:4px; font-size:11px;">${escapeHtml(item.trxId || 'N/A')}</code>
+                        </td>
+                        <td style="font-weight:800; color:#34d399;">৳${amt.toLocaleString()}</td>
+                        <td style="font-size:12px; color:#cbd5e1;">${escapeHtml(item.note || '-')}</td>
+                        <td>${badge}</td>
+                        <td>
+                            <div class="btn-admin-action-group">
+                                <button type="button" onclick="togglePaymentHistoryStatus(${trueIdx})" class="btn-tbl-sm" style="background:${status === 'VERIFIED' ? '#d97706' : '#10b981'};">
+                                    ${status === 'VERIFIED' ? '⏸ Pending' : '✅ Verify'}
+                                </button>
+                                <button type="button" onclick="openEditPaymentPanel(${trueIdx})" class="btn-tbl-sm" style="background:#3b82f6;">
+                                    ✏️ Edit
+                                </button>
+                                <button type="button" onclick="deleteAdminPaymentHistory(${trueIdx})" class="btn-tbl-sm" style="background:#ef4444;">
+                                    🗑️ Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function openAddPaymentPanel() {
+            if (!isAdminLoggedIn) return;
+            await populatePaymentUserDropdown();
+            document.getElementById('editPayIndex').value = '-1';
+            document.getElementById('adminPayEditorTitle').innerText = '➕ নতুন পেমেন্ট রেকর্ড যোগ করুন';
+            document.getElementById('editPayName').value = '';
+            document.getElementById('editPayEmail').value = '';
+            document.getElementById('editPayPhone').value = '';
+            document.getElementById('editPayMethod').value = 'Bkash';
+            document.getElementById('editPayTrxId').value = '';
+            document.getElementById('editPayAmount').value = '0';
+            document.getElementById('editPayStatus').value = 'VERIFIED';
+            document.getElementById('editPayNote').value = '';
+            document.getElementById('adminPaymentEditor').classList.add('active');
+        }
+
+        async function openEditPaymentPanel(trueIndex) {
+            if (!isAdminLoggedIn) return;
+            const history = await fetchCloudPaymentHistory();
+            const target = history[trueIndex];
+            if (!target) return;
+
+            await populatePaymentUserDropdown(target.userEmail || '');
+            document.getElementById('editPayIndex').value = String(trueIndex);
+            document.getElementById('adminPayEditorTitle').innerText = `✏️ পেমেন্ট এডিট: ${target.userName || target.userEmail || ''}`;
+            document.getElementById('editPayName').value = target.userName || '';
+            document.getElementById('editPayEmail').value = target.userEmail || '';
+            document.getElementById('editPayPhone').value = target.userPhone || '';
+            document.getElementById('editPayMethod').value = target.method || 'Bkash';
+            document.getElementById('editPayTrxId').value = target.trxId || '';
+            document.getElementById('editPayAmount').value = target.amount || 0;
+            document.getElementById('editPayStatus').value = target.status || 'PENDING';
+            document.getElementById('editPayNote').value = target.note || '';
+            document.getElementById('adminPaymentEditor').classList.add('active');
+        }
+
+        function closePaymentEditor() {
+            document.getElementById('adminPaymentEditor').classList.remove('active');
+        }
+
+        async function saveAdminPaymentHistory(e) {
+            e.preventDefault();
+            if (!isAdminLoggedIn) return;
+            const idx = parseInt(document.getElementById('editPayIndex').value, 10);
+            const userName = document.getElementById('editPayName').value.trim();
+            const userEmail = document.getElementById('editPayEmail').value.trim().toLowerCase();
+            const userPhone = document.getElementById('editPayPhone').value.trim();
+            const method = document.getElementById('editPayMethod').value;
+            const trxId = document.getElementById('editPayTrxId').value.trim() || 'N/A';
+            const amount = Math.max(0, parseFloat(document.getElementById('editPayAmount').value) || 0);
+            const status = document.getElementById('editPayStatus').value;
+            const note = document.getElementById('editPayNote').value.trim();
+
+            const history = await fetchCloudPaymentHistory();
+            if (idx >= 0 && history[idx]) {
+                history[idx] = {
+                    ...history[idx],
+                    userName,
+                    userEmail,
+                    userPhone,
+                    method,
+                    trxId,
+                    amount,
+                    status,
+                    note,
+                    updatedAt: new Date().toLocaleString()
+                };
+            } else {
+                history.push({
+                    userName,
+                    userEmail,
+                    userPhone,
+                    method,
+                    trxId,
+                    amount,
+                    status,
+                    note,
+                    timestamp: new Date().toLocaleString()
+                });
+            }
+
+            await syncPaymentHistoryToCloud(history);
+            await syncStudentReceivedFromHistory(userEmail, userPhone, history);
+            closePaymentEditor();
+            await loadAdminPaymentHistoryTable();
+        }
+
+        async function togglePaymentHistoryStatus(trueIndex) {
+            if (!isAdminLoggedIn) return;
+            const history = await fetchCloudPaymentHistory();
+            if (!history[trueIndex]) return;
+            history[trueIndex].status = history[trueIndex].status === 'VERIFIED' ? 'PENDING' : 'VERIFIED';
+            await syncPaymentHistoryToCloud(history);
+            await loadAdminPaymentHistoryTable();
+        }
+
+        async function deleteAdminPaymentHistory(trueIndex) {
+            if (!isAdminLoggedIn) return;
+            const history = await fetchCloudPaymentHistory();
+            const target = history[trueIndex];
+            if (!target) return;
+
+            if (!confirm(`আপনি কি এই পেমেন্ট রেকর্ডটি মুছে ফেলতে চান?\n\n${target.userName || target.userEmail} - ৳${target.amount || 0} (${target.trxId || 'N/A'})`)) {
+                return;
+            }
+            const { userEmail, userPhone } = target;
+            history.splice(trueIndex, 1);
+            await syncPaymentHistoryToCloud(history);
+            await syncStudentReceivedFromHistory(userEmail, userPhone, history);
+            closePaymentEditor();
+            await loadAdminPaymentHistoryTable();
+        }
+
+        function downloadCsvContent(filename, csvContent) {
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", filename);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        async function exportPaymentHistoryCSV() {
+            const history = await fetchCloudPaymentHistory();
+            if (history.length === 0) {
+                alert('এক্সপোর্ট করার মতো কোনো পেমেন্ট হিস্ট্রি নেই!');
+                return;
+            }
+            let csvContent = "data:text/csv;charset=utf-8,Index,Timestamp,Name,Email,Phone,Method,TrxID,Amount,Note,Status\n";
+            history.forEach((h, i) => {
+                csvContent += `${i + 1},"${h.timestamp || ''}","${h.userName || ''}","${h.userEmail || ''}","${h.userPhone || ''}","${h.method || ''}","${h.trxId || ''}",${h.amount || 0},"${h.note || ''}","${h.status || 'PENDING'}"\n`;
+            });
+            downloadCsvContent(`MASSBD_Payment_History_${Date.now()}.csv`, csvContent);
         }
 
         function exportStudentCSV() {
@@ -1596,18 +3239,12 @@
                 }
                 let csvContent = "data:text/csv;charset=utf-8,Index,Timestamp,Name,Email,Phone,TrxID,Course Fee,Received Amount,Due Amount,Status\n";
                 records.forEach((r, i) => {
-                    const fee = r.courseFee || STANDARD_COURSE_FEE;
+                    const fee = (r.courseFee !== undefined && r.courseFee !== null && r.courseFee !== '') ? parseFloat(r.courseFee) : STANDARD_COURSE_FEE;
                     const recv = r.receivedAmount || 0;
                     const due = Math.max(0, fee - recv);
-                    csvContent += `${i + 1},"${r.timestamp}","${r.name}","${r.email}","${r.phone}","${r.trxId || ''}",${fee},${recv},${due},"${r.status || 'PENDING'}"\n`;
+                    csvContent += `${i + 1},"${r.timestamp}","${getDisplayName(r)}","${r.email}","${r.phone}","${r.trxId || ''}",${fee},${recv},${due},"${r.status || 'PENDING'}"\n`;
                 });
-                const encodedUri = encodeURI(csvContent);
-                const link = document.createElement("a");
-                link.setAttribute("href", encodedUri);
-                link.setAttribute("download", `MASSBD_Approved_Students_${Date.now()}.csv`);
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
+                downloadCsvContent(`MASSBD_Approved_Students_${Date.now()}.csv`, csvContent);
             });
         }
 
