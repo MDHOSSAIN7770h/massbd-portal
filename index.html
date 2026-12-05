@@ -987,6 +987,143 @@
             font-weight: 900;
             color: #fff;
             flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .user-avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-screen-designation {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-top: 2px;
+        }
+
+        /* ---------------- USER DASHBOARD MODAL ---------------- */
+        .dash-header-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            padding: 16px 20px;
+            margin-bottom: 18px;
+        }
+
+        .dash-user-identity {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* Stamp Size Picture Box (~20x25 ratio) */
+        .stamp-photo-box {
+            width: 78px;
+            height: 96px;
+            border-radius: 10px;
+            border: 2px solid #38bdf8;
+            background: rgba(15, 23, 42, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            font-size: 28px;
+            font-weight: 900;
+            color: #93c5fd;
+            box-shadow: 0 6px 18px rgba(6, 182, 212, 0.28);
+        }
+
+        .stamp-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .dash-action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dash-nav-btn {
+            padding: 10px 15px;
+            border-radius: 11px;
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s ease;
+        }
+
+        .dash-nav-btn:hover {
+            border-color: #38bdf8;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .dash-nav-btn.active {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            border-color: #60a5fa;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+        }
+
+        .dash-website-btn {
+            background: linear-gradient(135deg, #059669, #10b981);
+            border-color: #34d399;
+            color: #ffffff;
+        }
+
+        .dash-section-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 22px;
+        }
+
+        .dash-reading-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .dash-reading-card {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 16px;
+            text-decoration: none;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .dash-reading-card:hover {
+            border-color: #38bdf8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.25);
         }
 
         .user-screen-name {
@@ -1534,10 +1671,10 @@
             </button>
 
             <!-- 5. DASHBOARD -->
-            <a href="https://sites.google.com/view/usdpoound-income/video-lecture" target="_blank" class="btn-stack-action btn-dashboard-stack" onclick="return requireStudentLogin(event)">
+            <button type="button" onclick="openUserDashboard()" class="btn-stack-action btn-dashboard-stack">
                 <span class="icon-label">💻 DASHBOARD</span>
                 <span class="arrow-symbol">➔</span>
-            </a>
+            </button>
 
             <!-- 6. WRITING AND USD INCOME -->
             <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" class="btn-stack-action btn-writing-income-stack" onclick="return requireStudentLogin(event)">
@@ -1585,11 +1722,13 @@
                     <div class="user-avatar-circle" id="screenUserAvatar">👤</div>
                     <div>
                         <div class="user-screen-name">👋 স্বাগতম, <span id="screenActiveUserName">User</span>!</div>
+                        <div class="user-screen-designation" id="screenActiveUserDesignation" style="display:none;"></div>
                         <div class="user-screen-meta" id="screenActiveUserMeta"></div>
                     </div>
                 </div>
                 <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                     <span class="user-session-status pending" id="screenActiveUserStatus" style="font-size:12px; padding:5px 12px;">PENDING</span>
+                    <button type="button" onclick="openUserDashboard()" style="background: linear-gradient(135deg, #0284c7, #2563eb); color:#fff; border:none; border-radius:8px; padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer;">💻 Dashboard</button>
                     <button type="button" onclick="logoutStudent()" class="btn-logout-mini" style="padding:6px 12px; font-size:12px;">🚪 লগআউট</button>
                 </div>
             </div>
@@ -1790,6 +1929,194 @@
         </div>
     </div>
 
+    <!-- 2C. USER DASHBOARD MODAL (PROFILE, PAYMENT, REQUEST, MD & CEO MSG, MORE READING & WEBSITE) -->
+    <div class="portal-modal-overlay" id="userDashboardModal">
+        <div class="portal-modal-box wide-box">
+            <button class="modal-close-cross" onclick="closeUserDashboard()">✕</button>
+
+            <!-- Dashboard Identity Header with Stamp Size Photo & Designation -->
+            <div class="dash-header-card">
+                <div class="dash-user-identity">
+                    <div class="stamp-photo-box" id="dashHeaderStampBox">👤</div>
+                    <div>
+                        <div style="font-size: 22px; font-weight: 900; color: #ffffff;" id="dashHeaderName">User Name</div>
+                        <div style="font-size: 13.5px; font-weight: 700; color: #38bdf8; margin-top: 2px;" id="dashHeaderDesignation">Present Designation: Not Set</div>
+                        <div style="font-size: 12.5px; color: #94a3b8; margin-top: 3px;" id="dashHeaderMeta"></div>
+                    </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <span class="user-session-status pending" id="dashHeaderStatus" style="font-size:12px; padding:5px 12px;">PENDING</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Action Buttons -->
+            <div class="dash-action-bar">
+                <button type="button" class="dash-nav-btn active" id="dashNavProfile" onclick="switchUserDashboardTab('profile')">👤 PROFILE</button>
+                <button type="button" class="dash-nav-btn" id="dashNavPayment" onclick="switchUserDashboardTab('payment')">💳 PAYMENT</button>
+                <button type="button" class="dash-nav-btn" id="dashNavPayReq" onclick="switchUserDashboardTab('payreq')">📩 SEND PAYMENT REQUEST</button>
+                <button type="button" class="dash-nav-btn" id="dashNavMdMsg" onclick="switchUserDashboardTab('mdmsg')">✉️ MESSAGE TO MD &amp; CEO</button>
+                <button type="button" class="dash-nav-btn" id="dashNavReading" onclick="switchUserDashboardTab('reading')">📚 MORE READING</button>
+                <a href="https://www.massbd.org" target="_blank" rel="noopener noreferrer" class="dash-nav-btn dash-website-btn">🌐 WWW.MASSBD.ORG ➔</a>
+            </div>
+
+            <!-- TAB 1: PROFILE (STAMP PHOTO UPLOAD + PRESENT DESIGNATION) -->
+            <div id="dashTabProfile" class="dash-section-card">
+                <div style="font-size: 17px; font-weight: 800; color: #ffffff; margin-bottom: 14px;">👤 আমার প্রোফাইল (Profile &amp; Stamp Size Photo)</div>
+                <form onsubmit="saveUserProfile(event)">
+                    <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom: 18px; padding: 14px; background: rgba(15,23,42,0.55); border-radius: 14px; border: 1px solid rgba(255,255,255,0.08);">
+                        <div class="stamp-photo-box" id="dashProfileStampPreview">📷</div>
+                        <div style="flex:1; min-width: 220px;">
+                            <label class="portal-label">ইউজার স্ট্যাম্প সাইজ ছবি আপলোড (STAMP SIZE PICTURE)</label>
+                            <input type="file" id="dashProfilePhotoInput" accept="image/*" onchange="handleStampPhotoSelected(event)" style="color:#cbd5e1; font-size:13px; margin-bottom:8px; display:block;">
+                            <div style="font-size: 11.5px; color: #94a3b8; margin-bottom: 8px;">স্ট্যাম্প সাইজ প্রিভিউ (78×96px) • JPG/PNG অটোমেটিক রিসাইজ হয়ে সেভ হবে</div>
+                            <button type="button" onclick="clearDashStampPhoto()" style="background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); padding: 4px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 700; cursor: pointer;">🗑️ ছবি মুছুন</button>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-two">
+                        <div class="portal-form-group">
+                            <label class="portal-label">পূর্ণ নাম (FULL NAME)</label>
+                            <input type="text" id="dashProfileName" class="portal-input" required>
+                        </div>
+                        <div class="portal-form-group">
+                            <label class="portal-label">বর্তমান পদবী (PRESENT DESIGNATION)</label>
+                            <input type="text" id="dashProfileDesignation" class="portal-input" placeholder="e.g. Content Writer / Freelancer / Student">
+                        </div>
+                        <div class="portal-form-group">
+                            <label class="portal-label">ইমেইল এড্রেস (EMAIL)</label>
+                            <input type="email" id="dashProfileEmail" class="portal-input" readonly style="opacity:0.75; cursor:not-allowed;">
+                        </div>
+                        <div class="portal-form-group">
+                            <label class="portal-label">মোবাইল নম্বর (MOBILE NO)</label>
+                            <input type="tel" id="dashProfilePhone" class="portal-input" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="portal-btn-primary">💾 প্রোফাইল সেভ করুন (Save Profile)</button>
+                </form>
+                <div class="status-notice-box status-notice-approved" id="dashProfileSavedNotice" style="display:none; margin-top:12px;">
+                    <div class="status-notice-title" style="color:#34d399;">✅ প্রোফাইল সফলভাবে আপডেট হয়েছে!</div>
+                </div>
+            </div>
+
+            <!-- TAB 2: PAYMENT SUMMARY & MAKE PAYMENT -->
+            <div id="dashTabPayment" class="dash-section-card" style="display:none;">
+                <div style="font-size: 17px; font-weight: 800; color: #ffffff; margin-bottom: 14px;">💳 আমার পেমেন্ট ও ফি স্ট্যাটাস</div>
+                <div class="admin-stat-row">
+                    <div class="stat-card">
+                        <div class="stat-card-title">কোর্স ফি (COURSE FEE)</div>
+                        <div class="stat-card-val" id="dashPayCourseFee">৳18,500</div>
+                    </div>
+                    <div class="stat-card" style="border-color: rgba(16, 185, 129, 0.4);">
+                        <div class="stat-card-title" style="color: #6ee7b7;">পরিশোধিত (RECEIVED)</div>
+                        <div class="stat-card-val" style="color: #10b981;" id="dashPayReceivedAmt">৳0</div>
+                    </div>
+                    <div class="stat-card" style="border-color: rgba(245, 158, 11, 0.4);">
+                        <div class="stat-card-title" style="color: #fde047;">বকেয়া (DUE)</div>
+                        <div class="stat-card-val" style="color: #f59e0b;" id="dashPayDueAmt">৳18,500</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-title">অনুমোদন (STATUS)</div>
+                        <div class="stat-card-val" style="font-size:17px;" id="dashPayStatusText">PENDING</div>
+                    </div>
+                </div>
+                <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:10px;">
+                    <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" rel="noopener noreferrer" class="btn-action-pill" style="background: linear-gradient(135deg, #10b981, #059669); color:#fff;">
+                        💳 পেমেন্ট করুন (PAY NOW) ➔
+                    </a>
+                    <button type="button" onclick="switchUserDashboardTab('payreq')" class="btn-action-pill" style="background: linear-gradient(135deg, #0284c7, #2563eb); color:#fff; border:none; cursor:pointer;">
+                        📩 পেমেন্ট রিকোয়েস্ট পাঠান (Send Payment Request)
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 3: SEND PAYMENT REQUEST -->
+            <div id="dashTabPayReq" class="dash-section-card" style="display:none;">
+                <div style="font-size: 17px; font-weight: 800; color: #ffffff; margin-bottom: 6px;">📩 SEND PAYMENT REQUEST</div>
+                <div style="font-size: 13px; color: #94a3b8; margin-bottom: 16px;">পেমেন্ট সম্পন্ন করার পর অ্যাডমিন ভেরিফিকেশনের জন্য আপনার পেমেন্ট তথ্য পাঠান</div>
+                <form onsubmit="submitUserPaymentRequest(event)">
+                    <div class="form-grid-two">
+                        <div class="portal-form-group">
+                            <label class="portal-label">পেমেন্ট মেথড (PAYMENT METHOD)</label>
+                            <select id="dashPayReqMethod" class="portal-input" style="background:#0f172a;">
+                                <option value="Bkash">Bkash</option>
+                                <option value="Nagad">Nagad</option>
+                                <option value="Rocket">Rocket</option>
+                                <option value="Bank">Bank Transfer</option>
+                                <option value="Cash">Cash</option>
+                            </select>
+                        </div>
+                        <div class="portal-form-group">
+                            <label class="portal-label">ট্রানজেকশন আইডি (TRXID)</label>
+                            <input type="text" id="dashPayReqTrxId" class="portal-input" placeholder="e.g. 9X7F2ABC12" required>
+                        </div>
+                        <div class="portal-form-group">
+                            <label class="portal-label">টাকার পরিমাণ (AMOUNT - BDT)</label>
+                            <input type="number" id="dashPayReqAmount" class="portal-input" placeholder="e.g. 18500" min="1" required>
+                        </div>
+                        <div class="portal-form-group">
+                            <label class="portal-label">নোট / কিস্তি (NOTE - ঐচ্ছিক)</label>
+                            <input type="text" id="dashPayReqNote" class="portal-input" placeholder="e.g. 1st Installment / Full Payment">
+                        </div>
+                    </div>
+                    <button type="submit" class="portal-btn-primary" style="background: linear-gradient(135deg, #10b981, #059669);">📩 পেমেন্ট রিকোয়েস্ট পাঠান (Send Request)</button>
+                </form>
+                <div class="status-notice-box status-notice-approved" id="dashPayReqNotice" style="display:none; margin-top:14px;">
+                    <div class="status-notice-title" style="color:#34d399;">✅ আপনার পেমেন্ট রিকোয়েস্ট অ্যাডমিনের কাছে পাঠানো হয়েছে!</div>
+                    <div class="status-notice-msg" style="color:#a7f3d0;">অ্যাডমিন প্যানেলের Payment History-তে আপনার রিকোয়েস্টটি যুক্ত হয়েছে। ভেরিফিকেশনের পর অনুমোদন পাবেন।</div>
+                </div>
+            </div>
+
+            <!-- TAB 4: MESSAGE TO MD & CEO FORM -->
+            <div id="dashTabMdMsg" class="dash-section-card" style="display:none;">
+                <div style="font-size: 17px; font-weight: 800; color: #ffffff; margin-bottom: 6px;">✉️ MESSAGE TO MD &amp; CEO</div>
+                <div style="font-size: 13px; color: #94a3b8; margin-bottom: 16px;">সরাসরি MD &amp; CEO বরাবর আপনার প্রশ্ন, মতামত বা পরামর্শ পাঠান</div>
+                <form onsubmit="submitMessageToMdCeo(event)">
+                    <div class="portal-form-group">
+                        <label class="portal-label">বিষয় (SUBJECT)</label>
+                        <input type="text" id="dashMdSubject" class="portal-input" placeholder="আপনার বার্তার বিষয় লিখুন..." required>
+                    </div>
+                    <div class="portal-form-group">
+                        <label class="portal-label">বিস্তারিত বার্তা (MESSAGE)</label>
+                        <textarea id="dashMdMessage" class="portal-input" rows="4" placeholder="MD & CEO-কে আপনার বিস্তারিত বার্তা লিখুন..." required style="resize: vertical;"></textarea>
+                    </div>
+                    <button type="submit" class="portal-btn-primary" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">✉️ MD &amp; CEO-কে বার্তা পাঠান</button>
+                </form>
+                <div class="status-notice-box status-notice-approved" id="dashMdNotice" style="display:none; margin-top:14px;">
+                    <div class="status-notice-title" style="color:#34d399;">✅ আপনার বার্তা সফলভাবে MD &amp; CEO-এর কাছে পাঠানো হয়েছে!</div>
+                </div>
+                <div id="dashMdSentList" style="margin-top: 16px;"></div>
+            </div>
+
+            <!-- TAB 5: MORE READING & WWW.MASSBD.ORG -->
+            <div id="dashTabReading" class="dash-section-card" style="display:none;">
+                <div style="font-size: 17px; font-weight: 800; color: #ffffff; margin-bottom: 6px;">📚 MORE READING &amp; OFFICIAL RESOURCES</div>
+                <div style="font-size: 13px; color: #94a3b8; margin-bottom: 12px;">অফিসিয়াল ওয়েবসাইট, ম্যাগাজিন, ই-বুক ও রিসোর্সসমূহ</div>
+                <div class="dash-reading-grid">
+                    <a href="https://www.massbd.org" target="_blank" rel="noopener noreferrer" class="dash-reading-card" style="border-color: rgba(16, 185, 129, 0.55); background: linear-gradient(135deg, rgba(16,185,129,0.18), rgba(6,182,212,0.15));">
+                        <div style="font-size: 16px; font-weight: 900; color: #6ee7b7;">🌐 WWW.MASSBD.ORG</div>
+                        <div style="font-size: 12.5px; color: #cbd5e1;">আমাদের অফিসিয়াল ওয়েবসাইট ভিজিট করুন</div>
+                    </a>
+                    <a href="https://sites.google.com/view/news-protal/home" target="_blank" rel="noopener noreferrer" class="dash-reading-card">
+                        <div style="font-size: 15px; font-weight: 800; color: #fdba74;">📖 READ MAGAZINE</div>
+                        <div style="font-size: 12.5px; color: #94a3b8;">নিউজ পোর্টাল ও আর্টিকেল পড়ুন</div>
+                    </a>
+                    <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" class="dash-reading-card">
+                        <div style="font-size: 15px; font-weight: 800; color: #38bdf8;">✍️ WRITING &amp; USD INCOME</div>
+                        <div style="font-size: 12.5px; color: #94a3b8;">কন্টেন্ট রাইটিং ও ইউএসডি ইনকাম ই-বুক</div>
+                    </a>
+                    <a href="https://sites.google.com/view/ai-based-marketing-/training-list?authuser=2" target="_blank" rel="noopener noreferrer" class="dash-reading-card">
+                        <div style="font-size: 15px; font-weight: 800; color: #c4b5fd;">🎓 OTHER TRAINING</div>
+                        <div style="font-size: 12.5px; color: #94a3b8;">অন্যান্য প্রফেশনাল ট্রেনিং তালিকা</div>
+                    </a>
+                    <button type="button" onclick="closeUserDashboard(); handleVideoLecturesClick();" class="dash-reading-card" style="text-align:left;">
+                        <div style="font-size: 15px; font-weight: 800; color: #fda4af;">🎬 VIDEO LECTURES</div>
+                        <div style="font-size: 12.5px; color: #94a3b8;">অ্যাপ্রুভড ইউজারদের ভিডিও ক্লাসরুম</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 3. DIRECT ADMIN CONTROL PANEL MODAL (Strict Finance & Verification) -->
     <div class="portal-modal-overlay" id="adminModal">
         <div class="portal-modal-box wide-box">
@@ -1848,6 +2175,9 @@
                     <button type="button" class="admin-tab-btn" id="tabBtnVideos" onclick="switchAdminTab('videos')">
                         🎬 Video Lecture Page (Admin Post)
                     </button>
+                    <button type="button" class="admin-tab-btn" id="tabBtnMdMessages" onclick="switchAdminTab('messages')">
+                        ✉️ MD &amp; CEO Messages
+                    </button>
                 </div>
 
                 <!-- TAB 1: USERS & FINANCIAL AUDIT -->
@@ -1893,6 +2223,10 @@
                             <div class="admin-editor-field">
                                 <label>মোবাইল (Phone)</label>
                                 <input type="tel" id="editUserPhone" placeholder="01XXXXXXXXX" required>
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>পদবী (Present Designation)</label>
+                                <input type="text" id="editUserDesignation" placeholder="e.g. Content Writer">
                             </div>
                             <div class="admin-editor-field">
                                 <label>TrxID</label>
@@ -2134,6 +2468,33 @@
                         </table>
                     </div>
                 </div>
+
+                <!-- TAB 4: MD & CEO INBOX MESSAGES -->
+                <div id="adminTabMdMessages" style="display: none;">
+                    <div class="admin-toolbar-row">
+                        <div style="font-size:14px; font-weight:800; color:#c4b5fd;">✉️ ইউজারদের কাছ থেকে আসা MD &amp; CEO বার্তাসমূহ</div>
+                        <button type="button" onclick="loadAdminMdMessagesTable()" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); padding: 9px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 12.5px;">
+                            🔄 রিফ্রেশ
+                        </button>
+                    </div>
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>তারিখ</th>
+                                    <th>প্রেরক (নাম / পদবী / যোগাযোগ)</th>
+                                    <th>বিষয় (Subject)</th>
+                                    <th>বার্তা (Message)</th>
+                                    <th>অ্যাকশন</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminMdMessagesBody">
+                                <!-- Populated dynamically via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -2143,9 +2504,11 @@
         const CLOUD_SYNC_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/students.json";
         const VIDEO_LECTURES_CLOUD_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/video_lectures.json";
         const PAYMENT_HISTORY_CLOUD_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/payment_history.json";
+        const MD_MESSAGES_CLOUD_ENDPOINT = "https://massbd-portal-default-rtdb.firebaseio.com/md_messages.json";
         const STUDENT_STORAGE_KEY = "MASSBD_LOGIN_SPREADSHEET";
         const VIDEO_LECTURES_STORAGE_KEY = "MASSBD_VIDEO_LECTURE_BUTTONS";
         const PAYMENT_HISTORY_STORAGE_KEY = "MASSBD_PAYMENT_HISTORY";
+        const MD_MESSAGES_STORAGE_KEY = "MASSBD_MD_MESSAGES";
         const PAYMENT_HISTORY_SEEDED_KEY = "MASSBD_PAYMENT_HISTORY_SEEDED";
         const DASHBOARD_URL = "https://sites.google.com/view/usdpoound-income/video-lecture";
         const VIDEO_LECTURES_URL = "https://sites.google.com/view/usdpoound-income/video-lecture";
@@ -2188,6 +2551,7 @@
 
             const banner = document.getElementById('activeUserScreenBanner');
             const screenName = document.getElementById('screenActiveUserName');
+            const screenDesig = document.getElementById('screenActiveUserDesignation');
             const screenMeta = document.getElementById('screenActiveUserMeta');
             const screenStatus = document.getElementById('screenActiveUserStatus');
             const screenAvatar = document.getElementById('screenUserAvatar');
@@ -2205,10 +2569,20 @@
                 if (banner) {
                     banner.classList.add('active');
                     screenName.innerText = displayName;
+                    if (user.designation) {
+                        screenDesig.innerText = `💼 ${user.designation}`;
+                        screenDesig.style.display = 'block';
+                    } else {
+                        screenDesig.style.display = 'none';
+                    }
                     screenMeta.innerText = [user.email, user.phone].filter(Boolean).join(' • ');
                     screenStatus.innerText = isApproved ? '✅ APPROVED (ALL ACCESS)' : '⏳ PENDING APPROVAL';
                     screenStatus.className = 'user-session-status ' + (isApproved ? 'approved' : 'pending');
-                    screenAvatar.innerText = displayName !== 'N/A' ? displayName.charAt(0).toUpperCase() : '👤';
+                    if (user.stampPhoto) {
+                        screenAvatar.innerHTML = `<img src="${escapeHtml(user.stampPhoto)}" alt="User Photo">`;
+                    } else {
+                        screenAvatar.innerText = displayName !== 'N/A' ? displayName.charAt(0).toUpperCase() : '👤';
+                    }
                 }
             } else {
                 pill.classList.remove('active');
@@ -2550,17 +2924,21 @@
             const usersPanel = document.getElementById('adminTabUsers');
             const paymentsPanel = document.getElementById('adminTabPayments');
             const videosPanel = document.getElementById('adminTabVideos');
+            const msgPanel = document.getElementById('adminTabMdMessages');
             const tabBtnUsers = document.getElementById('tabBtnUsers');
             const tabBtnPayments = document.getElementById('tabBtnPayments');
             const tabBtnVideos = document.getElementById('tabBtnVideos');
+            const tabBtnMsg = document.getElementById('tabBtnMdMessages');
             const addUserBtn = document.getElementById('btnAdminAddUser');
 
             usersPanel.style.display = 'none';
             paymentsPanel.style.display = 'none';
             videosPanel.style.display = 'none';
+            msgPanel.style.display = 'none';
             tabBtnUsers.classList.remove('active');
             tabBtnPayments.classList.remove('active');
             tabBtnVideos.classList.remove('active');
+            tabBtnMsg.classList.remove('active');
 
             if (tab === 'videos') {
                 videosPanel.style.display = 'block';
@@ -2572,6 +2950,11 @@
                 tabBtnPayments.classList.add('active');
                 if (addUserBtn) addUserBtn.style.display = 'none';
                 await loadAdminPaymentHistoryTable();
+            } else if (tab === 'messages') {
+                msgPanel.style.display = 'block';
+                tabBtnMsg.classList.add('active');
+                if (addUserBtn) addUserBtn.style.display = 'none';
+                await loadAdminMdMessagesTable();
             } else {
                 usersPanel.style.display = 'block';
                 tabBtnUsers.classList.add('active');
@@ -2647,7 +3030,15 @@
                     <tr>
                         <td>${displayIdx + 1}</td>
                         <td style="font-size:11px; color:#94a3b8;">${escapeHtml(rec.timestamp || 'N/A')}</td>
-                        <td><strong>${escapeHtml(getDisplayName(rec))}</strong></td>
+                        <td>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                ${rec.stampPhoto ? `<img src="${escapeHtml(rec.stampPhoto)}" alt="Photo" style="width:28px;height:34px;object-fit:cover;border-radius:4px;border:1px solid #38bdf8;">` : ''}
+                                <div>
+                                    <strong>${escapeHtml(getDisplayName(rec))}</strong>
+                                    ${rec.designation ? `<div style="font-size:11px; color:#a5b4fc;">💼 ${escapeHtml(rec.designation)}</div>` : ''}
+                                </div>
+                            </div>
+                        </td>
                         <td>
                             <div style="font-size:12px;">${escapeHtml(rec.email || 'N/A')}</div>
                             <div style="font-size:11px; color:#38bdf8;">${escapeHtml(rec.phone || 'N/A')}</div>
@@ -2683,6 +3074,7 @@
             document.getElementById('editUserName').value = '';
             document.getElementById('editUserEmail').value = '';
             document.getElementById('editUserPhone').value = '';
+            document.getElementById('editUserDesignation').value = '';
             document.getElementById('editUserTrxId').value = '';
             document.getElementById('editUserFee').value = STANDARD_COURSE_FEE;
             document.getElementById('editUserReceived').value = '0';
@@ -2700,6 +3092,7 @@
             document.getElementById('editUserName').value = rec.name || rec.fullName || '';
             document.getElementById('editUserEmail').value = rec.email || '';
             document.getElementById('editUserPhone').value = rec.phone || '';
+            document.getElementById('editUserDesignation').value = rec.designation || '';
             document.getElementById('editUserTrxId').value = rec.trxId || '';
             document.getElementById('editUserFee').value = (rec.courseFee !== undefined && rec.courseFee !== null && rec.courseFee !== '') ? rec.courseFee : STANDARD_COURSE_FEE;
             document.getElementById('editUserReceived').value = rec.receivedAmount || 0;
@@ -2717,6 +3110,7 @@
             const name = document.getElementById('editUserName').value.trim();
             const email = document.getElementById('editUserEmail').value.trim().toLowerCase();
             const phone = document.getElementById('editUserPhone').value.trim();
+            const designation = document.getElementById('editUserDesignation').value.trim();
             const trxId = document.getElementById('editUserTrxId').value.trim();
             const courseFee = Math.max(0, parseFloat(document.getElementById('editUserFee').value) || 0);
             const receivedAmount = Math.max(0, parseFloat(document.getElementById('editUserReceived').value) || 0);
@@ -2731,6 +3125,7 @@
                     name,
                     email,
                     phone,
+                    designation,
                     trxId,
                     courseFee,
                     receivedAmount,
@@ -2743,6 +3138,7 @@
                     name,
                     email,
                     phone,
+                    designation,
                     trxId,
                     claimedPaid: receivedAmount,
                     receivedAmount,
@@ -3305,6 +3701,342 @@
                 });
                 downloadCsvContent(`MASSBD_Approved_Students_${Date.now()}.csv`, csvContent);
             });
+        }
+
+        // ==========================================
+        // USER DASHBOARD CONTROLLERS (PROFILE, STAMP PHOTO, PAYMENT REQUEST, MD & CEO MSG, READING)
+        // ==========================================
+        let pendingStampPhotoDataUrl = null;
+
+        async function openUserDashboard(initialTab = 'profile') {
+            if (!requireStudentLogin()) return;
+
+            let active = getActiveUser();
+            const records = await fetchCloudRecords();
+            const latest = findMatchingApprovedStudent(records, active.email, active.phone);
+            if (latest) {
+                active = latest;
+                setActiveUser(active);
+            }
+
+            pendingStampPhotoDataUrl = active.stampPhoto || '';
+            populateUserDashboardUI(active);
+            switchUserDashboardTab(initialTab);
+            document.getElementById('userDashboardModal').classList.add('active');
+        }
+
+        function closeUserDashboard() {
+            document.getElementById('userDashboardModal').classList.remove('active');
+        }
+
+        function renderStampPreview(boxEl, dataUrl, fallbackText) {
+            if (!boxEl) return;
+            if (dataUrl) {
+                boxEl.innerHTML = `<img src="${escapeHtml(dataUrl)}" alt="Stamp Photo">`;
+            } else {
+                boxEl.innerText = fallbackText || '👤';
+            }
+        }
+
+        function populateUserDashboardUI(user) {
+            const displayName = getDisplayName(user);
+            const isApproved = user.status === 'VERIFIED';
+            const fee = (user.courseFee !== undefined && user.courseFee !== null && user.courseFee !== '') ? parseFloat(user.courseFee) : STANDARD_COURSE_FEE;
+            const recv = parseFloat(user.receivedAmount) || 0;
+            const due = Math.max(0, fee - recv);
+
+            document.getElementById('dashHeaderName').innerText = displayName;
+            document.getElementById('dashHeaderDesignation').innerText = user.designation
+                ? `💼 Present Designation: ${user.designation}`
+                : '💼 Present Designation: Not Set (প্রোফাইলে যোগ করুন)';
+            document.getElementById('dashHeaderMeta').innerText = [user.email, user.phone].filter(Boolean).join(' • ');
+
+            const statusBadge = document.getElementById('dashHeaderStatus');
+            statusBadge.innerText = isApproved ? '✅ APPROVED' : '⏳ PENDING';
+            statusBadge.className = 'user-session-status ' + (isApproved ? 'approved' : 'pending');
+
+            const initialChar = displayName !== 'N/A' ? displayName.charAt(0).toUpperCase() : '👤';
+            renderStampPreview(document.getElementById('dashHeaderStampBox'), user.stampPhoto, initialChar);
+            renderStampPreview(document.getElementById('dashProfileStampPreview'), pendingStampPhotoDataUrl, '📷');
+
+            document.getElementById('dashProfileName').value = user.name || user.fullName || '';
+            document.getElementById('dashProfileDesignation').value = user.designation || '';
+            document.getElementById('dashProfileEmail').value = user.email || '';
+            document.getElementById('dashProfilePhone').value = user.phone || '';
+            document.getElementById('dashProfileSavedNotice').style.display = 'none';
+
+            document.getElementById('dashPayCourseFee').innerText = `৳${fee.toLocaleString()}`;
+            document.getElementById('dashPayReceivedAmt').innerText = `৳${recv.toLocaleString()}`;
+            document.getElementById('dashPayDueAmt').innerText = `৳${due.toLocaleString()}`;
+            const payStatusEl = document.getElementById('dashPayStatusText');
+            payStatusEl.innerText = isApproved ? '✅ VERIFIED / APPROVED' : '⏳ PENDING APPROVAL';
+            payStatusEl.style.color = isApproved ? '#10b981' : '#f59e0b';
+
+            document.getElementById('dashPayReqNotice').style.display = 'none';
+            document.getElementById('dashMdNotice').style.display = 'none';
+            renderUserSentMdMessages();
+        }
+
+        function switchUserDashboardTab(tab) {
+            const tabs = {
+                profile: { panel: 'dashTabProfile', btn: 'dashNavProfile' },
+                payment: { panel: 'dashTabPayment', btn: 'dashNavPayment' },
+                payreq: { panel: 'dashTabPayReq', btn: 'dashNavPayReq' },
+                mdmsg: { panel: 'dashTabMdMsg', btn: 'dashNavMdMsg' },
+                reading: { panel: 'dashTabReading', btn: 'dashNavReading' }
+            };
+            Object.values(tabs).forEach(({ panel, btn }) => {
+                document.getElementById(panel).style.display = 'none';
+                document.getElementById(btn).classList.remove('active');
+            });
+            const selected = tabs[tab] || tabs.profile;
+            document.getElementById(selected.panel).style.display = 'block';
+            document.getElementById(selected.btn).classList.add('active');
+            if (tab === 'mdmsg') renderUserSentMdMessages();
+        }
+
+        function resizeImageToStampDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const targetW = 156;
+                        const targetH = 192;
+                        const canvas = document.createElement('canvas');
+                        canvas.width = targetW;
+                        canvas.height = targetH;
+                        const ctx = canvas.getContext('2d');
+                        const scale = Math.max(targetW / img.width, targetH / img.height);
+                        const drawW = img.width * scale;
+                        const drawH = img.height * scale;
+                        const dx = (targetW - drawW) / 2;
+                        const dy = (targetH - drawH) / 2;
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, targetW, targetH);
+                        ctx.drawImage(img, dx, dy, drawW, drawH);
+                        resolve(canvas.toDataURL('image/jpeg', 0.82));
+                    };
+                    img.onerror = reject;
+                    img.src = reader.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleStampPhotoSelected(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try {
+                pendingStampPhotoDataUrl = await resizeImageToStampDataUrl(file);
+                renderStampPreview(document.getElementById('dashProfileStampPreview'), pendingStampPhotoDataUrl, '📷');
+            } catch (err) {
+                alert('ছবিটি প্রসেস করা যায়নি। অনুগ্রহ করে একটি সঠিক JPG বা PNG ছবি নির্বাচন করুন।');
+            }
+        }
+
+        function clearDashStampPhoto() {
+            pendingStampPhotoDataUrl = '';
+            const input = document.getElementById('dashProfilePhotoInput');
+            if (input) input.value = '';
+            renderStampPreview(document.getElementById('dashProfileStampPreview'), '', '📷');
+        }
+
+        async function saveUserProfile(e) {
+            e.preventDefault();
+            const active = getActiveUser();
+            if (!active) return;
+
+            const name = document.getElementById('dashProfileName').value.trim();
+            const designation = document.getElementById('dashProfileDesignation').value.trim();
+            const phone = document.getElementById('dashProfilePhone').value.trim();
+            const email = (active.email || document.getElementById('dashProfileEmail').value || '').trim().toLowerCase();
+
+            const records = await fetchCloudRecords();
+            let idx = records.findIndex(r =>
+                String(r.email || '').trim().toLowerCase() === email &&
+                normalizePhoneValue(r.phone) === normalizePhoneValue(active.phone)
+            );
+            if (idx < 0) {
+                idx = records.findIndex(r => String(r.email || '').trim().toLowerCase() === email);
+            }
+
+            let updatedUser;
+            if (idx >= 0) {
+                records[idx] = {
+                    ...records[idx],
+                    name,
+                    designation,
+                    phone,
+                    stampPhoto: pendingStampPhotoDataUrl || '',
+                    updatedAt: new Date().toLocaleString()
+                };
+                updatedUser = records[idx];
+            } else {
+                updatedUser = {
+                    ...active,
+                    name,
+                    email,
+                    phone,
+                    designation,
+                    stampPhoto: pendingStampPhotoDataUrl || '',
+                    updatedAt: new Date().toLocaleString()
+                };
+                records.push(updatedUser);
+            }
+
+            await syncToCloud(records);
+            setActiveUser(updatedUser);
+            populateUserDashboardUI(updatedUser);
+            document.getElementById('dashProfileSavedNotice').style.display = 'block';
+        }
+
+        async function submitUserPaymentRequest(e) {
+            e.preventDefault();
+            const active = getActiveUser();
+            if (!active) return;
+
+            const method = document.getElementById('dashPayReqMethod').value;
+            const trxId = document.getElementById('dashPayReqTrxId').value.trim();
+            const amount = Math.max(1, parseFloat(document.getElementById('dashPayReqAmount').value) || 0);
+            const note = document.getElementById('dashPayReqNote').value.trim() || 'User Payment Request';
+            const timestamp = new Date().toLocaleString();
+
+            const history = await fetchCloudPaymentHistory();
+            history.push({
+                userName: getDisplayName(active),
+                userEmail: active.email || '',
+                userPhone: active.phone || '',
+                method,
+                trxId,
+                amount,
+                status: 'PENDING',
+                note,
+                timestamp
+            });
+            await syncPaymentHistoryToCloud(history);
+
+            const records = await fetchCloudRecords();
+            const matchedIdx = records.findIndex(r =>
+                String(r.email || '').trim().toLowerCase() === String(active.email || '').trim().toLowerCase() &&
+                normalizePhoneValue(r.phone) === normalizePhoneValue(active.phone)
+            );
+            if (matchedIdx >= 0) {
+                records[matchedIdx].trxId = trxId;
+                records[matchedIdx].claimedPaid = (parseFloat(records[matchedIdx].claimedPaid) || 0) + amount;
+                await syncToCloud(records);
+            }
+
+            document.getElementById('dashPayReqTrxId').value = '';
+            document.getElementById('dashPayReqAmount').value = '';
+            document.getElementById('dashPayReqNote').value = '';
+            document.getElementById('dashPayReqNotice').style.display = 'block';
+        }
+
+        // ==========================================
+        // MESSAGE TO MD & CEO CONTROLLERS
+        // ==========================================
+        function fetchCloudMdMessages() {
+            return fetchCloudCollection(MD_MESSAGES_CLOUD_ENDPOINT, MD_MESSAGES_STORAGE_KEY);
+        }
+
+        function syncMdMessagesToCloud(items) {
+            return syncCloudCollection(MD_MESSAGES_CLOUD_ENDPOINT, MD_MESSAGES_STORAGE_KEY, items);
+        }
+
+        async function submitMessageToMdCeo(e) {
+            e.preventDefault();
+            const active = getActiveUser();
+            if (!active) return;
+
+            const subject = document.getElementById('dashMdSubject').value.trim();
+            const message = document.getElementById('dashMdMessage').value.trim();
+            const msgs = await fetchCloudMdMessages();
+
+            msgs.push({
+                userName: getDisplayName(active),
+                userEmail: active.email || '',
+                userPhone: active.phone || '',
+                designation: active.designation || '',
+                subject,
+                message,
+                timestamp: new Date().toLocaleString()
+            });
+
+            await syncMdMessagesToCloud(msgs);
+            document.getElementById('dashMdSubject').value = '';
+            document.getElementById('dashMdMessage').value = '';
+            document.getElementById('dashMdNotice').style.display = 'block';
+            await renderUserSentMdMessages();
+        }
+
+        async function renderUserSentMdMessages() {
+            const container = document.getElementById('dashMdSentList');
+            const active = getActiveUser();
+            if (!container || !active) return;
+
+            const msgs = await fetchCloudMdMessages();
+            const mine = msgs.filter(m =>
+                String(m.userEmail || '').trim().toLowerCase() === String(active.email || '').trim().toLowerCase()
+            ).reverse();
+
+            if (mine.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+            container.innerHTML = `
+                <div style="font-size:13px; font-weight:800; color:#94a3b8; margin-bottom:8px;">📨 আপনার পাঠানো বার্তাসমূহ (${mine.length})</div>
+                ${mine.map(m => `
+                    <div style="background: rgba(15,23,42,0.7); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:10px 14px; margin-bottom:8px;">
+                        <div style="display:flex; justify-content:space-between; gap:8px; font-size:12px;">
+                            <strong style="color:#a5b4fc;">${escapeHtml(m.subject)}</strong>
+                            <span style="color:#64748b;">${escapeHtml(m.timestamp || '')}</span>
+                        </div>
+                        <div style="font-size:13px; color:#cbd5e1; margin-top:4px; white-space:pre-wrap;">${escapeHtml(m.message)}</div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        async function loadAdminMdMessagesTable() {
+            if (!isAdminLoggedIn) return;
+            const tbody = document.getElementById('adminMdMessagesBody');
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#38bdf8; padding: 24px;">বার্তাসমূহ লোড হচ্ছে...</td></tr>`;
+
+            const msgs = await fetchCloudMdMessages();
+            if (msgs.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8; padding: 24px;">এখনও কোনো MD &amp; CEO বার্তা পাওয়া যায়নি।</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = msgs.map((m, trueIdx) => ({ m, trueIdx })).reverse().map(({ m, trueIdx }, displayIdx) => `
+                <tr>
+                    <td>${displayIdx + 1}</td>
+                    <td style="font-size:11px; color:#94a3b8;">${escapeHtml(m.timestamp || 'N/A')}</td>
+                    <td>
+                        <div><strong>${escapeHtml(m.userName || 'N/A')}</strong></div>
+                        ${m.designation ? `<div style="font-size:11px; color:#a5b4fc;">💼 ${escapeHtml(m.designation)}</div>` : ''}
+                        <div style="font-size:11.5px;">${escapeHtml(m.userEmail || '')}</div>
+                        <div style="font-size:11px; color:#38bdf8;">${escapeHtml(m.userPhone || '')}</div>
+                    </td>
+                    <td><strong>${escapeHtml(m.subject || '')}</strong></td>
+                    <td style="max-width:340px; white-space:pre-wrap; font-size:12.5px; color:#e2e8f0;">${escapeHtml(m.message || '')}</td>
+                    <td>
+                        <button type="button" onclick="deleteAdminMdMessage(${trueIdx})" class="btn-tbl-sm" style="background:#ef4444;">🗑️ Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function deleteAdminMdMessage(trueIndex) {
+            if (!isAdminLoggedIn) return;
+            const msgs = await fetchCloudMdMessages();
+            if (!msgs[trueIndex]) return;
+            if (!confirm('আপনি কি এই বার্তাটি মুছে ফেলতে চান?')) return;
+            msgs.splice(trueIndex, 1);
+            await syncMdMessagesToCloud(msgs);
+            await loadAdminMdMessagesTable();
         }
 
         // Anti-Copy & Anti-Inspect Security
