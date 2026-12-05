@@ -890,8 +890,14 @@
         const PAYMENT_HISTORY_STORAGE_KEY = "MASSBD_PAYMENT_HISTORY";
         const MD_MESSAGES_STORAGE_KEY = "MASSBD_MD_MESSAGES";
         const PAYMENT_HISTORY_SEEDED_KEY = "MASSBD_PAYMENT_HISTORY_SEEDED";
+        const ADMIN_FREE_ACCESS_KEY = "MASSBD_ADMIN_FREE_ACCESS";
         const STANDARD_COURSE_FEE = 18500;
         let isAdminLoggedIn = false;
+
+        function isValidAdminPassword(rawPass) {
+            const p = String(rawPass || '').trim();
+            return p === "Z@rajshahi4512" || p === "z@RAJSHAHI4512" || p.toLowerCase() === "z@rajshahi4512";
+        }
 
         function normalizeExternalUrl(rawUrl) {
             const trimmed = String(rawUrl || '').trim();
@@ -916,6 +922,7 @@
 
         function logoutAdmin() {
             isAdminLoggedIn = false;
+            localStorage.removeItem(ADMIN_FREE_ACCESS_KEY);
             document.getElementById('adminAuthSection').style.display = 'block';
             document.getElementById('adminDataSection').style.display = 'none';
             document.getElementById('adminPassInput').value = '';
@@ -923,9 +930,10 @@
         }
 
         async function checkAdminPassword() {
-            const pass = document.getElementById('adminPassInput').value.trim();
-            if (pass === "z@RAJSHAHI4512" || pass === "Z@rajshahi4512" || pass.toLowerCase() === "z@rajshahi4512") {
+            const pass = document.getElementById('adminPassInput').value;
+            if (isValidAdminPassword(pass)) {
                 isAdminLoggedIn = true;
+                localStorage.setItem(ADMIN_FREE_ACCESS_KEY, '1');
                 document.getElementById('adminAuthErr').style.display = 'none';
                 document.getElementById('adminAuthSection').style.display = 'none';
                 document.getElementById('adminDataSection').style.display = 'block';
@@ -1772,6 +1780,16 @@
             await syncMdMessagesToCloud(msgs);
             await loadAdminMdMessagesTable();
         }
+
+        // Auto-unlock Admin Panel when Admin Free Access is already active
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (localStorage.getItem(ADMIN_FREE_ACCESS_KEY) === '1') {
+                isAdminLoggedIn = true;
+                document.getElementById('adminAuthSection').style.display = 'none';
+                document.getElementById('adminDataSection').style.display = 'block';
+                await switchAdminTab('users');
+            }
+        });
 
         // Anti-Copy & Anti-Inspect Security
         document.addEventListener('contextmenu', e => e.preventDefault());

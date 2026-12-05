@@ -1940,6 +1940,22 @@
                 <div class="status-notice-msg" id="statusNoticeMsg"></div>
                 <div id="statusNoticeActions"></div>
             </div>
+
+            <!-- Admin Password Quick Free Access -->
+            <div style="margin-top: 18px; padding-top: 14px; border-top: 1px dashed #cbd5e1;">
+                <div style="font-size: 12px; font-weight: 800; color: #4338ca; margin-bottom: 8px;">
+                    🛡️ ADMIN PASSWORD UNLOCK (যেকোনো বাটন ও পেজে ফ্রি অ্যাক্সেস)
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <input type="password" id="loginAdminPassInput" class="portal-input" style="flex:1; min-width: 190px; padding: 9px 12px; font-size: 13px;" placeholder="Admin Password দিন..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); unlockAdminFreeAccess('loginAdminPassInput','loginAdminErr','loginModal'); }">
+                    <button type="button" onclick="unlockAdminFreeAccess('loginAdminPassInput','loginAdminErr','loginModal')" style="background: linear-gradient(135deg, #4f46e5, #6366f1); color: #ffffff; border: none; padding: 9px 16px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">
+                        🔓 Free Access
+                    </button>
+                </div>
+                <div id="loginAdminErr" style="color: #dc2626; font-size: 12px; font-weight: 700; margin-top: 6px; display: none;">
+                    ❌ ভুল অ্যাডমিন পাসওয়ার্ড!
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1970,6 +1986,22 @@
                 <div class="status-notice-title" id="videoNoticeTitle" style="color: #fde047;">⏳ WAIT FOR APPROVAL OR CALL 01758871568</div>
                 <div class="status-notice-msg" id="videoNoticeMsg" style="color: #fef08a;"></div>
                 <div id="videoNoticeActions" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;"></div>
+            </div>
+
+            <!-- Admin Password Instant Video Unlock -->
+            <div id="videoAdminUnlockBar" style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(255,255,255,0.16);">
+                <div style="font-size: 12px; font-weight: 800; color: #a5b4fc; margin-bottom: 8px;">
+                    🛡️ ADMIN PASSWORD FREE ACCESS (সকল ভিডিও ও পেজ আনলক করুন)
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <input type="password" id="videoAdminPassInput" class="portal-input" style="flex:1; min-width: 190px; padding: 9px 12px; font-size: 13px;" placeholder="Admin Password দিন..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); unlockAdminFreeAccess('videoAdminPassInput','videoAdminErr','videoAccessModal'); }">
+                    <button type="button" onclick="unlockAdminFreeAccess('videoAdminPassInput','videoAdminErr','videoAccessModal')" style="background: linear-gradient(135deg, #4f46e5, #0ea5e9); color: #ffffff; border: none; padding: 9px 16px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">
+                        🔓 Admin Unlock All
+                    </button>
+                </div>
+                <div id="videoAdminErr" style="color: #f87171; font-size: 12px; font-weight: 700; margin-top: 6px; display: none;">
+                    ❌ ভুল অ্যাডমিন পাসওয়ার্ড!
+                </div>
             </div>
         </div>
     </div>
@@ -2181,7 +2213,49 @@
         const DASHBOARD_URL = "https://sites.google.com/view/usdpoound-income/video-lecture";
         const VIDEO_LECTURES_URL = "https://sites.google.com/view/usdpoound-income/video-lecture";
         const ACTIVE_USER_KEY = "MASSBD_ACTIVE_USER";
+        const ADMIN_FREE_ACCESS_KEY = "MASSBD_ADMIN_FREE_ACCESS";
         const STANDARD_COURSE_FEE = 18500;
+
+        function isValidAdminPassword(rawPass) {
+            const p = String(rawPass || '').trim();
+            return p === "Z@rajshahi4512" || p === "z@RAJSHAHI4512" || p.toLowerCase() === "z@rajshahi4512";
+        }
+
+        function isAdminFreeAccess() {
+            return localStorage.getItem(ADMIN_FREE_ACCESS_KEY) === '1';
+        }
+
+        function getAdminVirtualUser() {
+            return {
+                name: 'ADMIN FREE ACCESS',
+                email: 'admin@massbd.org',
+                phone: '01758871568',
+                designation: 'Admin (Free Access to All Buttons & Pages)',
+                status: 'VERIFIED',
+                courseFee: 0,
+                receivedAmount: 0,
+                isAdminSession: true
+            };
+        }
+
+        async function unlockAdminFreeAccess(inputId, errId, sourceModalId) {
+            const input = document.getElementById(inputId);
+            const errEl = document.getElementById(errId);
+            const pass = input ? input.value : '';
+            if (isValidAdminPassword(pass)) {
+                localStorage.setItem(ADMIN_FREE_ACCESS_KEY, '1');
+                if (errEl) errEl.style.display = 'none';
+                if (input) input.value = '';
+                updateUserSessionUI();
+                if (sourceModalId === 'videoAccessModal') {
+                    await renderUnlockedVideoLectures();
+                } else if (sourceModalId === 'loginModal') {
+                    closeLoginModal();
+                }
+            } else if (errEl) {
+                errEl.style.display = 'block';
+            }
+        }
 
         function normalizeExternalUrl(rawUrl) {
             const trimmed = String(rawUrl || '').trim();
@@ -2192,6 +2266,9 @@
         }
 
         function getActiveUser() {
+            if (isAdminFreeAccess()) {
+                return getAdminVirtualUser();
+            }
             try {
                 const raw = localStorage.getItem(ACTIVE_USER_KEY);
                 return raw ? JSON.parse(raw) : null;
@@ -2206,6 +2283,11 @@
             } else {
                 localStorage.removeItem(ACTIVE_USER_KEY);
             }
+            window.addEventListener('storage', (ev) => {
+                if (ev.key === ADMIN_FREE_ACCESS_KEY || ev.key === ACTIVE_USER_KEY) {
+                    updateUserSessionUI();
+                }
+            });
             updateUserSessionUI();
         }
 
@@ -2243,7 +2325,9 @@
                         screenDesig.style.display = 'none';
                     }
                     screenMeta.innerText = [user.email, user.phone].filter(Boolean).join(' • ');
-                    screenStatus.innerText = isApproved ? '✅ APPROVED (ALL ACCESS)' : '⏳ PENDING APPROVAL';
+                    screenStatus.innerText = user.isAdminSession
+                        ? '🛡️ ADMIN FREE ACCESS (ALL UNLOCKED)'
+                        : (isApproved ? '✅ APPROVED (ALL ACCESS)' : '⏳ PENDING APPROVAL');
                     screenStatus.className = 'user-session-status ' + (isApproved ? 'approved' : 'pending');
                     if (user.stampPhoto) {
                         screenAvatar.innerHTML = `<img src="${escapeHtml(user.stampPhoto)}" alt="User Photo">`;
@@ -2259,16 +2343,17 @@
         }
 
         function logoutStudent() {
+            localStorage.removeItem(ADMIN_FREE_ACCESS_KEY);
             setActiveUser(null);
         }
 
         function requireStudentLogin(e) {
-            if (!getActiveUser()) {
-                if (e) e.preventDefault();
-                openLoginModal('সব পেজ ভিজিট করতে প্রথমে আপনার নাম, ইমেইল ও মোবাইল দিয়ে সাইন আপ / লগইন করুন।');
-                return false;
+            if (isAdminFreeAccess() || getActiveUser()) {
+                return true;
             }
-            return true;
+            if (e) e.preventDefault();
+            openLoginModal('সব পেজ ভিজিট করতে প্রথমে আপনার নাম, ইমেইল ও মোবাইল দিয়ে সাইন আপ / লগইন করুন।');
+            return false;
         }
 
         // Notification Drawer Toggle
@@ -2345,11 +2430,15 @@
             const msgEl = document.getElementById('videoNoticeMsg');
             const actionsEl = document.getElementById('videoNoticeActions');
             const verifyForm = document.getElementById('videoVerifyForm');
+            const adminUnlockBar = document.getElementById('videoAdminUnlockBar');
 
             if (verifyForm) verifyForm.style.display = 'none';
+            if (adminUnlockBar) adminUnlockBar.style.display = 'none';
             const videoButtons = await fetchCloudVideoLectures();
             noticeBox.className = 'status-notice-box status-notice-approved';
-            titleEl.innerText = '✅ ADMIN APPROVED — VIDEO LECTURES';
+            titleEl.innerText = isAdminFreeAccess()
+                ? '🛡️ ADMIN FREE ACCESS — ALL VIDEO LECTURES'
+                : '✅ ADMIN APPROVED — VIDEO LECTURES';
             titleEl.style.color = '#34d399';
 
             if (videoButtons.length > 0) {
@@ -2437,6 +2526,7 @@
         async function handleVideoLecturesClick() {
             const modal = document.getElementById('videoAccessModal');
             const verifyForm = document.getElementById('videoVerifyForm');
+            const adminUnlockBar = document.getElementById('videoAdminUnlockBar');
             const noticeBox = document.getElementById('videoNoticeBox');
             const emailInput = document.getElementById('videoVerifyEmail');
             const phoneInput = document.getElementById('videoVerifyPhone');
@@ -2445,8 +2535,14 @@
             if (emailInput) emailInput.value = activeUser?.email || '';
             if (phoneInput) phoneInput.value = activeUser?.phone || '';
             if (verifyForm) verifyForm.style.display = 'block';
+            if (adminUnlockBar) adminUnlockBar.style.display = isAdminFreeAccess() ? 'none' : 'block';
             noticeBox.style.display = 'none';
             modal.classList.add('active');
+
+            if (isAdminFreeAccess()) {
+                await renderUnlockedVideoLectures();
+                return;
+            }
 
             if (activeUser && activeUser.email && activeUser.phone) {
                 const records = await fetchCloudRecords();
@@ -2557,6 +2653,11 @@
 
         // Sync active student status on load
         document.addEventListener('DOMContentLoaded', async () => {
+            window.addEventListener('storage', (ev) => {
+                if (ev.key === ADMIN_FREE_ACCESS_KEY || ev.key === ACTIVE_USER_KEY) {
+                    updateUserSessionUI();
+                }
+            });
             updateUserSessionUI();
             const active = getActiveUser();
             if (active) {
@@ -2659,11 +2760,13 @@
             if (!requireStudentLogin()) return;
 
             let active = getActiveUser();
-            const records = await fetchCloudRecords();
-            const latest = findMatchingApprovedStudent(records, active.email, active.phone);
-            if (latest) {
-                active = latest;
-                setActiveUser(active);
+            if (!active.isAdminSession) {
+                const records = await fetchCloudRecords();
+                const latest = findMatchingApprovedStudent(records, active.email, active.phone);
+                if (latest) {
+                    active = latest;
+                    setActiveUser(active);
+                }
             }
 
             pendingStampPhotoDataUrl = active.stampPhoto || '';
