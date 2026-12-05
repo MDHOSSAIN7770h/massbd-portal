@@ -1755,6 +1755,10 @@
                     🔑 সাইন আপ / লগইন
                 </button>
 
+                <button type="button" class="btn-header-login" id="emailMobileLoginBtn" onclick="openEmailMobileLoginModal()">
+                    📧 LOGIN
+                </button>
+
                 <a href="admin.html" target="_blank" rel="noopener noreferrer" class="btn-header-admin" title="নতুন পেজে এডমিন ডিরেক্ট কন্ট্রোল প্যানেল খুলুন">
                     🛡️ ADMIN LOGIN
                 </a>
@@ -2057,6 +2061,34 @@
                 <div id="loginAdminErr" style="color: #dc2626; font-size: 12px; font-weight: 700; margin-top: 6px; display: none;">
                     ❌ ভুল অ্যাডমিন পাসওয়ার্ড!
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal: Email & Mobile No Only -->
+    <div class="portal-modal-overlay" id="emailMobileLoginModal">
+        <div class="portal-modal-box modal-offwhite" style="max-width: 560px;">
+            <button type="button" class="modal-close-cross" onclick="closeEmailMobileLoginModal()">✕</button>
+            <div class="modal-heading">📧 লগইন (EMAIL &amp; MOBILE NO)</div>
+            <div class="modal-subline">শুধুমাত্র আপনার রেজিস্টার্ড ইমেইল ও মোবাইল নম্বর দিয়ে লগইন করুন</div>
+
+            <form onsubmit="handleEmailMobileOnlyLogin(event)">
+                <div class="portal-form-group">
+                    <label class="portal-label">ইমেইল এড্রেস (EMAIL)</label>
+                    <input type="email" id="onlyLoginEmail" class="portal-input" placeholder="name@example.com" required>
+                </div>
+
+                <div class="portal-form-group">
+                    <label class="portal-label">মোবাইল নম্বর (MOBILE NO)</label>
+                    <input type="tel" id="onlyLoginPhone" class="portal-input" placeholder="017XXXXXXXX" required>
+                </div>
+
+                <button type="submit" class="portal-btn-primary">লগইন করুন (LOGIN)</button>
+            </form>
+
+            <div class="status-notice-box" id="onlyLoginStatusBox" style="display: none; margin-top: 14px;">
+                <div class="status-notice-title" id="onlyLoginStatusTitle"></div>
+                <div class="status-notice-msg" id="onlyLoginStatusMsg"></div>
             </div>
         </div>
     </div>
@@ -2796,6 +2828,7 @@
             const user = getActiveUser();
             const pill = document.getElementById('userSessionPill');
             const loginBtn = document.getElementById('headerLoginBtn');
+            const onlyLoginBtn = document.getElementById('emailMobileLoginBtn');
             const nameEl = document.getElementById('activeUserName');
             const badgeEl = document.getElementById('activeUserStatusBadge');
 
@@ -2812,6 +2845,7 @@
 
                 pill.classList.add('active');
                 loginBtn.style.display = 'none';
+                if (onlyLoginBtn) onlyLoginBtn.style.display = 'none';
                 nameEl.innerText = displayName;
                 badgeEl.innerText = isApproved ? 'APPROVED' : 'PENDING';
                 badgeEl.className = 'user-session-status ' + (isApproved ? 'approved' : 'pending');
@@ -2839,6 +2873,7 @@
             } else {
                 pill.classList.remove('active');
                 loginBtn.style.display = 'flex';
+                if (onlyLoginBtn) onlyLoginBtn.style.display = 'flex';
                 if (banner) banner.classList.remove('active');
             }
         }
@@ -2904,6 +2939,56 @@
         }
         function closeLoginModal() {
             document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function openEmailMobileLoginModal() {
+            const box = document.getElementById('onlyLoginStatusBox');
+            if (box) box.style.display = 'none';
+            document.getElementById('emailMobileLoginModal').classList.add('active');
+        }
+
+        function closeEmailMobileLoginModal() {
+            document.getElementById('emailMobileLoginModal').classList.remove('active');
+        }
+
+        async function handleEmailMobileOnlyLogin(e) {
+            e.preventDefault();
+            const email = normalizeEmailValue(document.getElementById('onlyLoginEmail').value);
+            const phone = normalizePhoneValue(document.getElementById('onlyLoginPhone').value);
+            const box = document.getElementById('onlyLoginStatusBox');
+            const titleEl = document.getElementById('onlyLoginStatusTitle');
+            const msgEl = document.getElementById('onlyLoginStatusMsg');
+
+            box.className = 'status-notice-box status-notice-pending';
+            titleEl.innerText = '⏳ যাচাই করা হচ্ছে...';
+            titleEl.style.color = '#b45309';
+            msgEl.style.color = '#92400e';
+            msgEl.innerText = 'আপনার ইমেইল ও মোবাইল নম্বর যাচাই করা হচ্ছে...';
+            box.style.display = 'block';
+
+            const records = await fetchCloudRecords();
+            const matched = records.find(r =>
+                normalizeEmailValue(r.email) === email &&
+                normalizePhoneValue(r.phone) === phone
+            );
+
+            if (matched) {
+                setActiveUser(matched);
+                box.className = 'status-notice-box status-notice-approved';
+                titleEl.innerText = '✅ লগইন সফল হয়েছে!';
+                titleEl.style.color = '#047857';
+                msgEl.style.color = '#065f46';
+                msgEl.innerHTML = `স্বাগতম <strong>${escapeHtml(getDisplayName(matched))}</strong>!`;
+                setTimeout(() => {
+                    closeEmailMobileLoginModal();
+                }, 900);
+            } else {
+                box.className = 'status-notice-box status-notice-pending';
+                titleEl.innerText = '❌ লগইন ব্যর্থ হয়েছে';
+                titleEl.style.color = '#b45309';
+                msgEl.style.color = '#92400e';
+                msgEl.innerHTML = 'এই ইমেইল ও মোবাইল নম্বরের সাথে কোনো অ্যাকাউন্ট পাওয়া যায়নি।';
+            }
         }
 
         function findMatchingApprovedStudent(records, email, phone) {
