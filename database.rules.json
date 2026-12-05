@@ -1,0 +1,40 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "massbd_portal": {
+      "students": {
+        ".read": true,
+        ".write": true
+      },
+      "video_lectures": {
+        ".read": true,
+        ".write": true
+      },
+      "payment_history": {
+        ".read": true,
+        ".write": true
+      },
+      "md_messages": {
+        ".read": true,
+        ".write": true
+      },
+      "user_jobs": {
+        ".read": true,
+        ".write": true
+      },
+      "work_received": {
+        ".read": true,
+        ".write": true
+      },
+      "withdrawals": {
+        ".read": true,
+        ".write": true
+      },
+      "$other": {
+        ".read": false,
+        ".write": false
+      }
+    }
+  }
+}
