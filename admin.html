@@ -648,10 +648,17 @@
                         <input type="hidden" id="videoPostIndex" value="-1">
                         <div class="admin-editor-grid">
                             <div class="admin-editor-field">
+                                <label>Video Category (ক্যাটাগরি)</label>
+                                <select id="videoPostCategory" required>
+                                    <option value="UK CONTENT">🇬🇧 UK CONTENT</option>
+                                    <option value="BANGLA CONTENT">🇧🇩 BANGLA CONTENT</option>
+                                </select>
+                            </div>
+                            <div class="admin-editor-field">
                                 <label>Button Name (বাটনের নাম)</label>
                                 <input type="text" id="videoPostName" placeholder="e.g. Class 01 - Writing Intro" required>
                             </div>
-                            <div class="admin-editor-field" style="grid-column: span 2;">
+                            <div class="admin-editor-field">
                                 <label>URL Link (ভিডিও / ক্লাস লিংক)</label>
                                 <input type="url" id="videoPostUrl" placeholder="https://..." required>
                             </div>
@@ -667,19 +674,56 @@
                     </form>
                 </div>
 
-                <div class="admin-table-container">
-                    <table class="admin-table">
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>Posted Date</th>
-                                <th>Button Name</th>
-                                <th>URL Link</th>
-                                <th>অ্যাকশন (OPEN / EDIT / DELETE)</th>
-                            </tr>
-                        </thead>
-                        <tbody id="adminVideoTableBody"></tbody>
-                    </table>
+                <!-- VIDEO SECTION 1: UK CONTENT -->
+                <div style="margin-bottom: 22px;">
+                    <div class="admin-toolbar-row" style="margin-bottom: 10px;">
+                        <div style="font-size: 15px; font-weight: 900; color: #38bdf8; display:flex; align-items:center; gap:8px;">
+                            🇬🇧 UK CONTENT — Video Lectures (<span id="ukVideoCount">0</span>)
+                        </div>
+                        <button type="button" onclick="prepareVideoCategoryPost('UK CONTENT')" style="background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border:none; padding: 7px 14px; border-radius: 9px; font-weight:800; font-size: 12px; cursor:pointer;">
+                            ➕ Add UK CONTENT Video
+                        </button>
+                    </div>
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Posted Date</th>
+                                    <th>Button Name</th>
+                                    <th>URL Link</th>
+                                    <th>অ্যাকশন (OPEN / EDIT / DELETE)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminVideoUkTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- VIDEO SECTION 2: BANGLA CONTENT -->
+                <div>
+                    <div class="admin-toolbar-row" style="margin-bottom: 10px;">
+                        <div style="font-size: 15px; font-weight: 900; color: #34d399; display:flex; align-items:center; gap:8px;">
+                            🇧🇩 BANGLA CONTENT — Video Lectures (<span id="banglaVideoCount">0</span>)
+                        </div>
+                        <button type="button" onclick="prepareVideoCategoryPost('BANGLA CONTENT')" style="background: linear-gradient(135deg, #059669, #10b981); color: #fff; border:none; padding: 7px 14px; border-radius: 9px; font-weight:800; font-size: 12px; cursor:pointer;">
+                            ➕ Add BANGLA CONTENT Video
+                        </button>
+                    </div>
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Posted Date</th>
+                                    <th>Button Name</th>
+                                    <th>URL Link</th>
+                                    <th>অ্যাকশন (OPEN / EDIT / DELETE)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminVideoBanglaTableBody"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
@@ -1223,18 +1267,23 @@
         // ==========================================
         // ADMIN ONLY: VIDEO LECTURE PAGE MANAGEMENT
         // ==========================================
-        async function loadAdminVideoTable() {
-            if (!isAdminLoggedIn) return;
-            const tbody = document.getElementById('adminVideoTableBody');
-            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#38bdf8; padding: 20px;">ভিডিও লেকচার বাটন লোড হচ্ছে...</td></tr>`;
+        function normalizeVideoCategory(rawCat) {
+            return String(rawCat || '').toUpperCase() === 'BANGLA CONTENT' ? 'BANGLA CONTENT' : 'UK CONTENT';
+        }
 
-            const items = await fetchCloudVideoLectures();
-            if (items.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#94a3b8; padding: 24px;">এখনও কোনো ভিডিও লেকচার বাটন পোস্ট করা হয়নি। উপরের ফর্ম থেকে Button Name ও URL Link পোস্ট করুন।</td></tr>`;
+        function prepareVideoCategoryPost(category) {
+            cancelAdminVideoEdit();
+            document.getElementById('videoPostCategory').value = normalizeVideoCategory(category);
+            document.getElementById('videoPostName').focus();
+        }
+
+        function renderAdminVideoCategoryRows(tbody, indexedItems, emptyMsg) {
+            if (!tbody) return;
+            if (indexedItems.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#94a3b8; padding: 20px;">${escapeHtml(emptyMsg)}</td></tr>`;
                 return;
             }
-
-            tbody.innerHTML = items.map((item, trueIdx) => ({ item, trueIdx })).reverse().map(({ item, trueIdx }, displayIdx) => {
+            tbody.innerHTML = indexedItems.map(({ item, trueIdx }, displayIdx) => {
                 const safeUrl = escapeHtml(normalizeExternalUrl(item.url));
                 return `
                     <tr>
@@ -1264,6 +1313,25 @@
             }).join('');
         }
 
+        async function loadAdminVideoTable() {
+            if (!isAdminLoggedIn) return;
+            const ukBody = document.getElementById('adminVideoUkTableBody');
+            const banglaBody = document.getElementById('adminVideoBanglaTableBody');
+            ukBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#38bdf8; padding: 18px;">ভিডিও লোড হচ্ছে...</td></tr>`;
+            banglaBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#34d399; padding: 18px;">ভিডিও লোড হচ্ছে...</td></tr>`;
+
+            const items = await fetchCloudVideoLectures();
+            const indexed = items.map((item, trueIdx) => ({ item, trueIdx })).reverse();
+            const ukItems = indexed.filter(({ item }) => normalizeVideoCategory(item.category) === 'UK CONTENT');
+            const banglaItems = indexed.filter(({ item }) => normalizeVideoCategory(item.category) === 'BANGLA CONTENT');
+
+            document.getElementById('ukVideoCount').innerText = ukItems.length;
+            document.getElementById('banglaVideoCount').innerText = banglaItems.length;
+
+            renderAdminVideoCategoryRows(ukBody, ukItems, 'এখনও কোনো UK CONTENT ভিডিও যোগ করা হয়নি। উপরের ফর্মে ক্যাটাগরি "UK CONTENT" দিয়ে পোস্ট করুন।');
+            renderAdminVideoCategoryRows(banglaBody, banglaItems, 'এখনও কোনো BANGLA CONTENT ভিডিও যোগ করা হয়নি। উপরের ফর্মে ক্যাটাগরি "BANGLA CONTENT" দিয়ে পোস্ট করুন।');
+        }
+
         async function saveAdminVideoPost(e) {
             e.preventDefault();
             if (!isAdminLoggedIn) {
@@ -1271,6 +1339,7 @@
                 return;
             }
             const idx = parseInt(document.getElementById('videoPostIndex').value, 10);
+            const category = normalizeVideoCategory(document.getElementById('videoPostCategory').value);
             const name = document.getElementById('videoPostName').value.trim();
             const rawUrl = document.getElementById('videoPostUrl').value.trim();
             const url = normalizeExternalUrl(rawUrl);
@@ -1284,12 +1353,14 @@
             if (idx >= 0 && items[idx]) {
                 items[idx] = {
                     ...items[idx],
+                    category,
                     name,
                     url,
                     updatedAt: new Date().toLocaleString()
                 };
             } else {
                 items.push({
+                    category,
                     name,
                     url,
                     timestamp: new Date().toLocaleString()
@@ -1308,11 +1379,13 @@
             if (!target) return;
 
             document.getElementById('videoPostIndex').value = String(trueIndex);
+            document.getElementById('videoPostCategory').value = normalizeVideoCategory(target.category);
             document.getElementById('videoPostName').value = target.name || '';
             document.getElementById('videoPostUrl').value = target.url || '';
             document.getElementById('videoPostFormTitle').innerText = `✏️ বাটন এডিট: ${target.name || ''}`;
             document.getElementById('videoPostBtnSubmit').innerText = '💾 Update Video Lecture Button';
             document.getElementById('videoPostCancelBtn').style.display = 'inline-block';
+            document.getElementById('videoPostName').focus();
         }
 
         function cancelAdminVideoEdit() {

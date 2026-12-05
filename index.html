@@ -1521,7 +1521,23 @@
             grid-template-columns: 1fr;
             gap: 10px;
             width: 100%;
-            margin-top: 10px;
+            margin-top: 8px;
+        }
+
+        .video-cat-section {
+            width: 100%;
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .video-cat-title {
+            font-size: 13.5px;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
         }
 
         .video-lecture-btn-link {
@@ -2323,16 +2339,30 @@
             titleEl.style.color = '#34d399';
 
             if (videoButtons.length > 0) {
-                msgEl.innerHTML = 'আপনার ইমেইল ও মোবাইল নম্বর অ্যাডমিন অনুমোদিত! নিচের ভিডিও লেকচার বাটনগুলোতে ক্লিক করে ক্লাস দেখুন:';
+                msgEl.innerHTML = 'আপনার ইমেইল ও মোবাইল নম্বর অ্যাডমিন অনুমোদিত! নিচের <strong>UK CONTENT</strong> এবং <strong>BANGLA CONTENT</strong> ভিডিওগুলোতে ক্লিক করে ক্লাস দেখুন:';
                 msgEl.style.color = '#a7f3d0';
-                const buttonsHtml = videoButtons.map(btn => {
-                    const safeUrl = escapeHtml(normalizeExternalUrl(btn.url));
-                    return `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="video-lecture-btn-link">
-                        <span>🎬 ${escapeHtml(btn.name)}</span>
-                        <span>➔</span>
-                    </a>`;
-                }).join('');
-                actionsEl.innerHTML = `<div class="video-lecture-grid">${buttonsHtml}</div>`;
+                const ukButtons = videoButtons.filter(b => String(b.category || '').toUpperCase() !== 'BANGLA CONTENT');
+                const banglaButtons = videoButtons.filter(b => String(b.category || '').toUpperCase() === 'BANGLA CONTENT');
+
+                const renderVideoGroupHtml = (title, titleColor, list, emptyText) => {
+                    const linksHtml = list.length > 0
+                        ? list.map(btn => {
+                            const safeUrl = escapeHtml(normalizeExternalUrl(btn.url));
+                            return `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="video-lecture-btn-link">
+                                <span>🎬 ${escapeHtml(btn.name)}</span>
+                                <span>➔</span>
+                            </a>`;
+                        }).join('')
+                        : `<div style="font-size:12.5px; color:#94a3b8; padding:6px 2px;">${escapeHtml(emptyText)}</div>`;
+                    return `<div class="video-cat-section">
+                        <div class="video-cat-title" style="color:${titleColor};">${title} (${list.length})</div>
+                        <div class="video-lecture-grid">${linksHtml}</div>
+                    </div>`;
+                };
+
+                actionsEl.innerHTML =
+                    renderVideoGroupHtml('🇬🇧 UK CONTENT', '#38bdf8', ukButtons, 'এখনও কোনো UK CONTENT ভিডিও পোস্ট করা হয়নি।') +
+                    renderVideoGroupHtml('🇧🇩 BANGLA CONTENT', '#34d399', banglaButtons, 'এখনও কোনো BANGLA CONTENT ভিডিও পোস্ট করা হয়নি।');
             } else {
                 msgEl.innerHTML = 'আপনার ইমেইল ও মোবাইল নম্বর অ্যাডমিন অনুমোদিত! মূল ভিডিও লেকচার ক্লাসরুমে প্রবেশ করতে নিচের বাটনে ক্লিক করুন:';
                 msgEl.style.color = '#a7f3d0';
