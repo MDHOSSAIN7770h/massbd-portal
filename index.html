@@ -1791,14 +1791,67 @@
 
         /* ---------------- RESPONSIVE DYNAMICS ---------------- */
         @media (max-width: 860px) {
+            .glass-header {
+                padding: 10px 12px;
+            }
+            .header-inner {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .brand-name {
+                font-size: 20px;
+            }
+            .brand-badge {
+                display: none;
+            }
+            .header-right-tools {
+                flex-wrap: wrap;
+                width: 100%;
+                justify-content: flex-start;
+                gap: 8px;
+            }
+            .btn-header-pay, .btn-header-login, .btn-header-admin {
+                padding: 8px 11px;
+                font-size: 12px;
+            }
+            .notif-drawer {
+                left: 0;
+                right: auto;
+                width: min(320px, 92vw);
+            }
             .portal-workspace {
+                grid-template-columns: 1fr;
+                padding: 0 12px 28px;
+                margin: 14px auto;
+                gap: 18px;
+            }
+            .left-command-sidebar {
+                position: static;
+                padding: 16px 14px;
+            }
+            .stage-main-card {
+                padding: 22px 18px;
+            }
+            .stage-title {
+                font-size: 26px;
+            }
+            .stage-desc {
+                font-size: 16px;
+            }
+            .fee-card-banner {
+                padding: 20px 16px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+            }
+            .benefits-grid {
                 grid-template-columns: 1fr;
             }
             .form-grid-two {
                 grid-template-columns: 1fr;
             }
             .portal-modal-box {
-                padding: 24px 18px;
+                padding: 20px 14px;
             }
         }
 
