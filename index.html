@@ -1450,6 +1450,205 @@
             box-shadow: 0 6px 18px rgba(16, 185, 129, 0.4);
         }
 
+        /* ---------------- LEARNING HUB MANAGEMENT SYSTEM ---------------- */
+        .learning-hub-shell {
+            width: 100%;
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .learning-hub-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 14px;
+            padding: 12px 16px;
+        }
+
+        .hub-filter-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .hub-filter-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .hub-filter-btn.active {
+            background: linear-gradient(135deg, #0284c7, #4f46e5);
+            border-color: transparent;
+            color: #ffffff;
+        }
+
+        .hub-progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 210px;
+        }
+
+        .hub-progress-track {
+            flex: 1;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+        }
+
+        .hub-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #10b981, #38bdf8);
+            transition: width 0.3s ease;
+        }
+
+        .learning-hub-grid {
+            display: grid;
+            grid-template-columns: 1.55fr 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .learning-hub-stage {
+            background: rgba(9, 13, 22, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .protected-video-frame {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000000;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .protected-video-frame iframe,
+        .protected-video-frame video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-top-shield {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 54px;
+            z-index: 5;
+            background: transparent;
+        }
+
+        .video-corner-shield {
+            position: absolute;
+            bottom: 0;
+            right: 46px;
+            width: 118px;
+            height: 46px;
+            z-index: 5;
+            background: transparent;
+        }
+
+        .learning-hub-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .learning-hub-playlist {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 12px;
+            max-height: 440px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .hub-lecture-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            text-align: left;
+            padding: 11px 12px;
+            border-radius: 11px;
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .hub-lecture-btn:hover {
+            border-color: #38bdf8;
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        .hub-lecture-btn.active {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(2, 132, 199, 0.35));
+            border-color: #34d399;
+            color: #ffffff;
+        }
+
+        .hub-watch-badge {
+            font-size: 10px;
+            font-weight: 900;
+            padding: 3px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .hub-watch-badge.done {
+            background: rgba(16, 185, 129, 0.25);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.5);
+        }
+
+        .hub-watch-badge.play {
+            background: rgba(56, 189, 248, 0.2);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+        }
+
+        @media (max-width: 820px) {
+            .learning-hub-grid {
+                grid-template-columns: 1fr;
+            }
+            .learning-hub-playlist {
+                max-height: 290px;
+            }
+        }
+
         .btn-tbl-sm {
             padding: 5px 9px;
             border-radius: 6px;
@@ -2106,12 +2305,12 @@
         </div>
     </div>
 
-    <!-- 2B. VIDEO LECTURES APPROVAL GATE MODAL (EMAIL + MOBILE MATCH) -->
+    <!-- 2B. LEARNING HUB & VIDEO LECTURES APPROVAL GATE MODAL -->
     <div class="portal-modal-overlay" id="videoAccessModal">
-        <div class="portal-modal-box" style="max-width: 720px;">
+        <div class="portal-modal-box" style="max-width: 1020px;">
             <button class="modal-close-cross" onclick="closeVideoAccessModal()">✕</button>
-            <div class="modal-heading" id="videoModalHeading">🎬 VIDEO LECTURES ACCESS</div>
-            <div class="modal-subline" id="videoModalSubline">ভিডিও ডাটাবেসে প্রবেশ করতে আপনার অনুমোদিত ইমেইল এবং মোবাইল নম্বর দিন</div>
+            <div class="modal-heading" id="videoModalHeading">🎬 LEARNING HUB — VIDEO LECTURES</div>
+            <div class="modal-subline" id="videoModalSubline">অ্যাডমিন অনুমোদিত শিক্ষার্থীদের সুরক্ষিত লার্নিং হাব (শুধুমাত্র দেখার জন্য • ডাউনলোড ও কপি সম্পূর্ণ নিষিদ্ধ)</div>
 
             <form id="videoVerifyForm" onsubmit="verifyVideoAccessByEmailPhone(event)">
                 <div class="form-grid-two">
@@ -3031,8 +3230,174 @@
             return -1;
         }
 
+        let hubAllLectures = [];
+        let hubActiveIndex = 0;
+        let hubActiveCategoryFilter = 'ALL';
+
+        function getLearningHubWatchedMap() {
+            const active = getActiveUser();
+            const keySuffix = normalizeEmailValue(active?.email || 'guest');
+            try {
+                const all = JSON.parse(localStorage.getItem(HUB_PROGRESS_STORAGE_KEY) || '{}');
+                return all[keySuffix] || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function setLearningHubLectureWatched(lectureKey, watched) {
+            const active = getActiveUser();
+            const keySuffix = normalizeEmailValue(active?.email || 'guest');
+            let all = {};
+            try { all = JSON.parse(localStorage.getItem(HUB_PROGRESS_STORAGE_KEY) || '{}'); } catch (e) {}
+            const userMap = all[keySuffix] || {};
+            if (watched) userMap[lectureKey] = true;
+            else delete userMap[lectureKey];
+            all[keySuffix] = userMap;
+            localStorage.setItem(HUB_PROGRESS_STORAGE_KEY, JSON.stringify(all));
+        }
+
+        function getLectureStorageKey(lecture) {
+            return `${String(lecture?.name || '').trim()}::${String(lecture?.url || '').trim()}`;
+        }
+
+        function extractYouTubeVideoId(rawUrl) {
+            const url = String(rawUrl || '').trim();
+            const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
+            return match ? match[1] : null;
+        }
+
+        function buildWatchOnlyPlayerHtml(rawUrl) {
+            const safeUrl = normalizeExternalUrl(rawUrl);
+            const ytId = extractYouTubeVideoId(safeUrl);
+            if (ytId) {
+                const embedUrl = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0&modestbranding=1&iv_load_policy=3&disablekb=1`;
+                return `<div class="protected-video-frame" oncontextmenu="return false;">
+                    <div class="video-top-shield" oncontextmenu="return false;" title="Copy & Share Disabled"></div>
+                    <div class="video-corner-shield" oncontextmenu="return false;" title="Watch Only Inside Portal"></div>
+                    <iframe src="${escapeHtml(embedUrl)}" title="MASSBD Learning Hub Player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>`;
+            }
+            const driveMatch = safeUrl.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+            if (driveMatch) {
+                const previewUrl = `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
+                return `<div class="protected-video-frame" oncontextmenu="return false;">
+                    <div class="video-top-shield" oncontextmenu="return false;"></div>
+                    <iframe src="${escapeHtml(previewUrl)}" title="MASSBD Learning Hub Player" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                </div>`;
+            }
+            if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(safeUrl)) {
+                return `<div class="protected-video-frame" oncontextmenu="return false;">
+                    <video src="${escapeHtml(safeUrl)}" controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;"></video>
+                </div>`;
+            }
+            return `<div class="protected-video-frame" oncontextmenu="return false;">
+                <div class="video-top-shield" oncontextmenu="return false;"></div>
+                <iframe src="${escapeHtml(safeUrl)}" title="MASSBD Learning Hub Player" allowfullscreen></iframe>
+            </div>`;
+        }
+
         function closeVideoAccessModal() {
+            const playerWrap = document.getElementById('hubPlayerStageContainer');
+            if (playerWrap) playerWrap.innerHTML = '';
             document.getElementById('videoAccessModal').classList.remove('active');
+        }
+
+        function renderLearningHubPlaylistAndPlayer() {
+            const watchedMap = getLearningHubWatchedMap();
+            const filtered = hubAllLectures
+                .map((item, idx) => ({ item, idx }))
+                .filter(({ item }) => {
+                    if (hubActiveCategoryFilter === 'ALL') return true;
+                    const cat = String(item.category || '').toUpperCase() === 'BANGLA CONTENT' ? 'BANGLA CONTENT' : 'UK CONTENT';
+                    return cat === hubActiveCategoryFilter;
+                });
+
+            const totalCount = hubAllLectures.length;
+            const watchedCount = hubAllLectures.filter(l => watchedMap[getLectureStorageKey(l)]).length;
+            const pct = totalCount > 0 ? Math.round((watchedCount / totalCount) * 100) : 0;
+
+            const pctFill = document.getElementById('hubProgressFill');
+            const pctLabel = document.getElementById('hubProgressLabel');
+            if (pctFill) pctFill.style.width = `${pct}%`;
+            if (pctLabel) pctLabel.innerText = `${watchedCount}/${totalCount} Watched (${pct}%)`;
+
+            document.querySelectorAll('.hub-filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cat === hubActiveCategoryFilter);
+            });
+
+            const activeLecture = hubAllLectures[hubActiveIndex] || hubAllLectures[0];
+            const stageTitle = document.getElementById('hubActiveLectureTitle');
+            const stageCat = document.getElementById('hubActiveLectureCategory');
+            const stageContainer = document.getElementById('hubPlayerStageContainer');
+            const toggleBtn = document.getElementById('hubMarkWatchedBtn');
+
+            if (activeLecture && stageContainer) {
+                const catLabel = String(activeLecture.category || '').toUpperCase() === 'BANGLA CONTENT'
+                    ? '🇧🇩 BANGLA CONTENT'
+                    : '🇬🇧 UK CONTENT';
+                const isDone = Boolean(watchedMap[getLectureStorageKey(activeLecture)]);
+                if (stageCat) stageCat.innerText = catLabel;
+                if (stageTitle) stageTitle.innerText = `🎬 ${activeLecture.name || 'Lecture'}`;
+                if (toggleBtn) {
+                    toggleBtn.innerText = isDone ? '✅ Watched (Mark Incomplete)' : '☑️ Mark as Watched';
+                    toggleBtn.style.background = isDone
+                        ? 'linear-gradient(135deg, #059669, #10b981)'
+                        : 'linear-gradient(135deg, #0284c7, #4f46e5)';
+                }
+                if (stageContainer.dataset.renderedIdx !== String(hubActiveIndex)) {
+                    stageContainer.innerHTML = buildWatchOnlyPlayerHtml(activeLecture.url);
+                    stageContainer.dataset.renderedIdx = String(hubActiveIndex);
+                }
+            }
+
+            const playlistEl = document.getElementById('hubPlaylistContainer');
+            if (!playlistEl) return;
+            if (filtered.length === 0) {
+                playlistEl.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:22px; font-size:13px;">এই ক্যাটাগরিতে এখনও কোনো ভিডিও লেকচার যোগ করা হয়নি।</div>`;
+                return;
+            }
+
+            playlistEl.innerHTML = filtered.map(({ item, idx }) => {
+                const isActive = idx === hubActiveIndex;
+                const isDone = Boolean(watchedMap[getLectureStorageKey(item)]);
+                const catTag = String(item.category || '').toUpperCase() === 'BANGLA CONTENT' ? '🇧🇩 BANGLA' : '🇬🇧 UK';
+                return `<button type="button" class="hub-lecture-btn ${isActive ? 'active' : ''}" onclick="playLearningHubVideo(${idx})">
+                    <div style="min-width:0;">
+                        <div style="font-size:10.5px; color:#94a3b8; font-weight:800; margin-bottom:2px;">#${idx + 1} • ${catTag}</div>
+                        <div style="font-size:13px; font-weight:800; line-height:1.35;">${escapeHtml(item.name || 'Lecture')}</div>
+                    </div>
+                    <span class="hub-watch-badge ${isDone ? 'done' : 'play'}">${isDone ? '✓ DONE' : (isActive ? '▶ PLAYING' : '▶ WATCH')}</span>
+                </button>`;
+            }).join('');
+        }
+
+        function playLearningHubVideo(idx) {
+            if (idx < 0 || idx >= hubAllLectures.length) return;
+            hubActiveIndex = idx;
+            const stageContainer = document.getElementById('hubPlayerStageContainer');
+            if (stageContainer) stageContainer.dataset.renderedIdx = '';
+            renderLearningHubPlaylistAndPlayer();
+        }
+
+        function stepLearningHubVideo(delta) {
+            if (hubAllLectures.length === 0) return;
+            const nextIdx = (hubActiveIndex + delta + hubAllLectures.length) % hubAllLectures.length;
+            playLearningHubVideo(nextIdx);
+        }
+
+        function toggleLearningHubWatched() {
+            const activeLecture = hubAllLectures[hubActiveIndex];
+            if (!activeLecture) return;
+            const key = getLectureStorageKey(activeLecture);
+            const watchedMap = getLearningHubWatchedMap();
+            setLearningHubLectureWatched(key, !watchedMap[key]);
+            renderLearningHubPlaylistAndPlayer();
+        }
+
+        function filterLearningHubCategory(cat) {
+            hubActiveCategoryFilter = cat;
+            renderLearningHubPlaylistAndPlayer();
         }
 
         async function renderUnlockedVideoLectures() {
@@ -3045,44 +3410,55 @@
 
             if (verifyForm) verifyForm.style.display = 'none';
             if (adminUnlockBar) adminUnlockBar.style.display = 'none';
-            const videoButtons = await fetchCloudVideoLectures();
+            hubAllLectures = await fetchCloudVideoLectures();
+            if (hubActiveIndex >= hubAllLectures.length) hubActiveIndex = 0;
+
             noticeBox.className = 'status-notice-box status-notice-approved';
             titleEl.innerText = isAdminFreeAccess()
-                ? '🛡️ ADMIN FREE ACCESS — ALL VIDEO LECTURES'
-                : '✅ ADMIN APPROVED — VIDEO LECTURES';
+                ? '🛡️ ADMIN FREE ACCESS — MASSBD LEARNING HUB'
+                : '🎓 MASSBD LEARNING HUB (WATCH ONLY • PROTECTED)';
             titleEl.style.color = '#34d399';
+            msgEl.innerHTML = 'শুধুমাত্র পোর্টালের ভেতরে ভিডিও দেখুন • কোনো লিংক/টেক্সট কপি, রাইট-ক্লিক বা ডাউনলোড অনুমোদিত নয়।';
+            msgEl.style.color = '#a7f3d0';
 
-            if (videoButtons.length > 0) {
-                msgEl.innerHTML = 'আপনার ইমেইল ও মোবাইল নম্বর অ্যাডমিন অনুমোদিত! নিচের <strong>UK CONTENT</strong> এবং <strong>BANGLA CONTENT</strong> ভিডিওগুলোতে ক্লিক করে ক্লাস দেখুন:';
-                msgEl.style.color = '#a7f3d0';
-                const ukButtons = videoButtons.filter(b => String(b.category || '').toUpperCase() !== 'BANGLA CONTENT');
-                const banglaButtons = videoButtons.filter(b => String(b.category || '').toUpperCase() === 'BANGLA CONTENT');
+            actionsEl.innerHTML = `
+                <div class="learning-hub-shell" oncontextmenu="return false;">
+                    <div class="learning-hub-topbar">
+                        <div class="hub-filter-group">
+                            <button type="button" class="hub-filter-btn active" data-cat="ALL" onclick="filterLearningHubCategory('ALL')">📚 ALL (${hubAllLectures.length})</button>
+                            <button type="button" class="hub-filter-btn" data-cat="UK CONTENT" onclick="filterLearningHubCategory('UK CONTENT')">🇬🇧 UK CONTENT</button>
+                            <button type="button" class="hub-filter-btn" data-cat="BANGLA CONTENT" onclick="filterLearningHubCategory('BANGLA CONTENT')">🇧🇩 BANGLA CONTENT</button>
+                        </div>
+                        <div class="hub-progress-wrap">
+                            <div class="hub-progress-track"><div class="hub-progress-fill" id="hubProgressFill"></div></div>
+                            <span id="hubProgressLabel" style="font-size:12px; font-weight:800; color:#7dd3fc; white-space:nowrap;">0/0 Watched</span>
+                        </div>
+                    </div>
 
-                const renderVideoGroupHtml = (title, titleColor, list, emptyText) => {
-                    const linksHtml = list.length > 0
-                        ? list.map(btn => {
-                            const safeUrl = escapeHtml(normalizeExternalUrl(btn.url));
-                            return `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="video-lecture-btn-link">
-                                <span>🎬 ${escapeHtml(btn.name)}</span>
-                                <span>➔</span>
-                            </a>`;
-                        }).join('')
-                        : `<div style="font-size:12.5px; color:#94a3b8; padding:6px 2px;">${escapeHtml(emptyText)}</div>`;
-                    return `<div class="video-cat-section">
-                        <div class="video-cat-title" style="color:${titleColor};">${title} (${list.length})</div>
-                        <div class="video-lecture-grid">${linksHtml}</div>
-                    </div>`;
-                };
+                    <div class="learning-hub-grid">
+                        <div class="learning-hub-stage">
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                                <span id="hubActiveLectureCategory" style="font-size:11px; font-weight:900; color:#38bdf8; background:rgba(56,189,248,0.14); padding:3px 10px; border-radius:999px; border:1px solid rgba(56,189,248,0.35);">🇬🇧 UK CONTENT</span>
+                                <span style="font-size:11px; font-weight:800; color:#fda4af;">🔒 Watch Only • No Download</span>
+                            </div>
+                            <div id="hubActiveLectureTitle" style="font-size:16px; font-weight:900; color:#ffffff;">🎬 Loading...</div>
+                            <div id="hubPlayerStageContainer" data-rendered-idx=""></div>
+                            <div class="learning-hub-controls">
+                                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                    <button type="button" onclick="stepLearningHubVideo(-1)" class="btn-tbl-sm" style="background:#334155; padding:7px 12px; font-size:12px;">⏮ Previous</button>
+                                    <button type="button" onclick="stepLearningHubVideo(1)" class="btn-tbl-sm" style="background:#334155; padding:7px 12px; font-size:12px;">Next ⏭</button>
+                                </div>
+                                <button type="button" id="hubMarkWatchedBtn" onclick="toggleLearningHubWatched()" class="btn-tbl-sm" style="background:#0284c7; padding:7px 14px; font-size:12px;">☑️ Mark as Watched</button>
+                            </div>
+                        </div>
 
-                actionsEl.innerHTML =
-                    renderVideoGroupHtml('🇬🇧 UK CONTENT', '#38bdf8', ukButtons, 'এখনও কোনো UK CONTENT ভিডিও পোস্ট করা হয়নি।') +
-                    renderVideoGroupHtml('🇧🇩 BANGLA CONTENT', '#34d399', banglaButtons, 'এখনও কোনো BANGLA CONTENT ভিডিও পোস্ট করা হয়নি।');
-            } else {
-                msgEl.innerHTML = 'আপনার ইমেইল ও মোবাইল নম্বর অ্যাডমিন অনুমোদিত! মূল ভিডিও লেকচার ক্লাসরুমে প্রবেশ করতে নিচের বাটনে ক্লিক করুন:';
-                msgEl.style.color = '#a7f3d0';
-                actionsEl.innerHTML = `<a href="${VIDEO_LECTURES_URL}" target="_blank" rel="noopener noreferrer" class="btn-action-pill" style="background:#10b981; color:#fff;">🎬 এখনই Video Lectures খুলুন ➔</a>`;
-            }
+                        <div class="learning-hub-playlist" id="hubPlaylistContainer"></div>
+                    </div>
+                </div>
+            `;
+
             noticeBox.style.display = 'block';
+            renderLearningHubPlaylistAndPlayer();
         }
 
         function showVideoPendingNotice(messageText) {
@@ -3339,8 +3715,24 @@
             return syncCloudCollection(CLOUD_SYNC_ENDPOINT, STUDENT_STORAGE_KEY, records);
         }
 
-        function fetchCloudVideoLectures() {
-            return fetchCloudCollection(VIDEO_LECTURES_CLOUD_ENDPOINT, VIDEO_LECTURES_STORAGE_KEY);
+        const DEFAULT_VIDEO_LECTURES = [
+            {
+                category: "UK CONTENT",
+                name: "CONTENT VIDEO LECTURE 01 : WELCOME SPEECH",
+                url: "https://youtu.be/LVkgpZRI3B0",
+                timestamp: "Official Course Launch"
+            }
+        ];
+        const HUB_PROGRESS_STORAGE_KEY = "MASSBD_LEARNING_HUB_PROGRESS";
+
+        async function fetchCloudVideoLectures() {
+            const list = await fetchCloudCollection(VIDEO_LECTURES_CLOUD_ENDPOINT, VIDEO_LECTURES_STORAGE_KEY);
+            if (list.length === 0) {
+                const seeded = DEFAULT_VIDEO_LECTURES.map(v => ({ ...v }));
+                await syncCloudCollection(VIDEO_LECTURES_CLOUD_ENDPOINT, VIDEO_LECTURES_STORAGE_KEY, seeded);
+                return seeded;
+            }
+            return list;
         }
 
         function fetchCloudPaymentHistory() {
@@ -4002,15 +4394,25 @@
             `;
         }
 
-        // Anti-Copy & Anti-Inspect Security
+        // Anti-Copy, Anti-Right-Click, Anti-Drag & Anti-Inspect Security
+        function isEditableTarget(el) {
+            return Boolean(el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT'));
+        }
         document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('copy', e => { if (!isEditableTarget(e.target)) e.preventDefault(); });
+        document.addEventListener('cut', e => { if (!isEditableTarget(e.target)) e.preventDefault(); });
+        document.addEventListener('dragstart', e => e.preventDefault());
+        document.addEventListener('selectstart', e => { if (!isEditableTarget(e.target)) e.preventDefault(); });
         document.addEventListener('keydown', e => {
+            const k = String(e.key || '').toLowerCase();
             if (
                 e.key === 'F12' ||
-                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
-                (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S' || e.key === 'p' || e.key === 'P'))
+                (e.ctrlKey && e.shiftKey && (k === 'i' || k === 'j' || k === 'c' || k === 'k')) ||
+                (e.ctrlKey && (k === 'u' || k === 's' || k === 'p')) ||
+                (e.ctrlKey && !isEditableTarget(e.target) && (k === 'c' || k === 'x' || k === 'a'))
             ) {
                 e.preventDefault();
+                return false;
             }
         });
     </script>

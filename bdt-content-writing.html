@@ -10,6 +10,13 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            user-select: none;
+        }
+
+        @media print {
+            body { display: none !important; }
         }
 
         body {
@@ -196,5 +203,19 @@
             </div>
         </section>
     </main>
+    <script>
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('copy', e => e.preventDefault());
+        document.addEventListener('cut', e => e.preventDefault());
+        document.addEventListener('dragstart', e => e.preventDefault());
+        document.addEventListener('selectstart', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            const k = String(e.key || '').toLowerCase();
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) || (e.ctrlKey && (k === 'u' || k === 'c' || k === 'x' || k === 'a' || k === 's' || k === 'p'))) {
+                e.preventDefault();
+                return false;
+            }
+        });
+    </script>
 </body>
 </html>
