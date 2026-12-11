@@ -2010,6 +2010,12 @@
                 <span class="arrow-symbol">➔</span>
             </button>
 
+            <!-- 5B. VIDEO, NOTE & DOCUMENTS PANEL (Admin Approved) -->
+            <button type="button" onclick="openUserDashboard('mycourses')" class="btn-stack-action btn-dashboard-stack">
+                <span class="icon-label">📚 VIDEO, NOTE &amp; DOCS PANEL 🔒</span>
+                <span class="arrow-symbol">➔</span>
+            </button>
+
             <!-- 6. WRITING AND USD INCOME -->
             <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" class="btn-stack-action btn-writing-income-stack" onclick="return requireStudentLogin(event)">
                 <span class="icon-label">✍️ WRITING AND USD INCOME</span>
@@ -2375,7 +2381,7 @@
             <!-- Dashboard Action Buttons -->
             <div class="dash-action-bar">
                 <button type="button" class="dash-nav-btn active" id="dashNavProfile" onclick="switchUserDashboardTab('profile')">👤 PROFILE</button>
-                <button type="button" class="dash-nav-btn" id="dashNavMyCourses" onclick="switchUserDashboardTab('mycourses')" style="border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7;">🎓 MY COURSES</button>
+                <button type="button" class="dash-nav-btn" id="dashNavMyCourses" onclick="switchUserDashboardTab('mycourses')" style="border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7;">🎬 VIDEO, NOTE &amp; DOCS PANEL</button>
                 <button type="button" class="dash-nav-btn" id="dashNavClassSchedule" onclick="switchUserDashboardTab('classschedule')" style="border-color: rgba(56, 189, 248, 0.55); color: #7dd3fc;">📅 ONLINE CLASS &amp; SCHEDULE</button>
                 <button type="button" class="dash-nav-btn" id="dashNavExamPanel" onclick="switchUserDashboardTab('exampanel')" style="border-color: rgba(251, 191, 36, 0.55); color: #fde047;">📝 EXAM PANEL</button>
                 <button type="button" class="dash-nav-btn" id="dashNavJobs" onclick="switchUserDashboardTab('jobs')">📋 JOBS DESCRIPTION</button>
@@ -2938,18 +2944,24 @@
                 </div>
             </div>
 
-            <!-- TAB 6: MY ASSIGNED COURSES (VIDEOS & DOC FILES - WATCH/READ ONLY) -->
-            <div id="dashTabMyCourses" class="dash-section-card" style="display:none;">
-                <div style="font-size: 17px; font-weight: 800; color: #6ee7b7; margin-bottom: 6px;">🎓 MY ASSIGNED COURSES (আমার কোর্স, ভিডিও ও ডকুমেন্ট)</div>
-                <div style="font-size: 12.5px; color: #94a3b8; margin-bottom: 14px;">অ্যাডমিন শুধুমাত্র আপনার জন্য যে কোর্সগুলো বরাদ্দ করেছেন, সেগুলোর Video Lecture ও Doc File এখানে দেখতে পারবেন।</div>
-                <div id="dashMyCoursesLockNotice" style="display:none; padding:16px; border-radius:12px; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.45); color:#fde047; font-size:13.5px; font-weight:700;"></div>
+            <!-- TAB 6: VIDEO, NOTE & DOCUMENT LEARNING PANEL (ADMIN APPROVED: WATCH + READ + DOWNLOAD) -->
+            <div id="dashTabMyCourses" class="dash-section-card" style="display:none; user-select:text;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+                    <div style="font-size: 17px; font-weight: 800; color: #6ee7b7;">🎬 VIDEO, NOTE &amp; DOCUMENT LEARNING PANEL</div>
+                    <button type="button" onclick="refreshDashboardApprovalAndPanel()" class="btn-tbl-sm" style="background:rgba(56,189,248,0.2); border:1px solid rgba(56,189,248,0.45); color:#7dd3fc; padding:6px 12px; font-size:12px;">🔄 Refresh Panel</button>
+                </div>
+                <div style="font-size: 12.5px; color: #94a3b8; margin-bottom: 14px;">অ্যাডমিন অনুমোদিত (Approved) শিক্ষার্থীরা এখান থেকে সব Video Lecture দেখতে এবং Note ও Document সরাসরি পড়তে ও Download করতে পারবেন।</div>
+                <div id="dashMyCoursesLockNotice" style="display:none; padding:18px; border-radius:12px; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.45); color:#fde047; font-size:13.5px; font-weight:700;"></div>
                 <div id="dashMyCoursesContent" style="display:none;">
+                    <div id="dashMyCoursesApprovedBanner" style="margin-bottom:12px; padding:10px 14px; border-radius:10px; background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.4); color:#a7f3d0; font-size:12.5px; font-weight:800;">
+                        ✅ ADMIN APPROVED — প্যানেল আনলকড (ভিডিও দেখুন • নোট পড়ুন • ডকুমেন্ট ডাউনলোড করুন)
+                    </div>
                     <div id="dashMyCoursesGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-bottom:16px;"></div>
                     <div class="learning-hub-grid">
-                        <div class="learning-hub-stage" oncontextmenu="return false;">
-                            <div id="dashCourseMatTitle" style="font-size:15px; font-weight:900; color:#ffffff;">তালিকা থেকে একটি Video বা Doc নির্বাচন করুন</div>
+                        <div class="learning-hub-stage" style="user-select:text;">
+                            <div id="dashCourseMatTitle" style="font-size:15.5px; font-weight:900; color:#ffffff;">তালিকা থেকে একটি Video, Note বা Document নির্বাচন করুন</div>
                             <div id="dashCourseMatViewer" style="margin-top:8px;">
-                                <div style="padding:28px 14px; text-align:center; color:#94a3b8; font-size:13px; border:1px dashed rgba(255,255,255,0.15); border-radius:12px;">ডান পাশের তালিকা থেকে লেকচার বা ডকুমেন্ট সিলেক্ট করুন।</div>
+                                <div style="padding:28px 14px; text-align:center; color:#94a3b8; font-size:13px; border:1px dashed rgba(255,255,255,0.15); border-radius:12px;">ডান পাশের তালিকা থেকে Video বা Document সিলেক্ট করুন।</div>
                             </div>
                         </div>
                         <div class="learning-hub-playlist" id="dashCourseMatPlaylist"></div>
@@ -3566,6 +3578,7 @@
                                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                                     <button type="button" onclick="stepLearningHubVideo(-1)" class="btn-tbl-sm" style="background:#334155; padding:7px 12px; font-size:12px;">⏮ Previous</button>
                                     <button type="button" onclick="stepLearningHubVideo(1)" class="btn-tbl-sm" style="background:#334155; padding:7px 12px; font-size:12px;">Next ⏭</button>
+                                    <button type="button" onclick="closeVideoAccessModal(); openUserDashboard('mycourses');" class="btn-tbl-sm" style="background:linear-gradient(135deg,#059669,#10b981); padding:7px 12px; font-size:12px;">📚 Open Notes &amp; Download Docs Panel ➔</button>
                                 </div>
                                 <button type="button" id="hubMarkWatchedBtn" onclick="toggleLearningHubWatched()" class="btn-tbl-sm" style="background:#0284c7; padding:7px 14px; font-size:12px;">☑️ Mark as Watched</button>
                             </div>
@@ -4001,33 +4014,67 @@
         }
 
         // ==========================================
-        // DASHBOARD: MY COURSES, ONLINE CLASS SCHEDULE & EXAM PANEL (PER USER)
+        // DASHBOARD: VIDEO, NOTE & DOCUMENT LEARNING PANEL, SCHEDULE & EXAM PANEL
         // ==========================================
         let dashCourseMaterialsCache = [];
         let dashSelectedCourseId = '';
+        let dashSelectedMaterialIdx = -1;
 
         function getDashboardCourseLabel(courseId) {
+            if (courseId === 'ALL_APPROVED_PANEL') return '🌐 All Approved Videos, Notes & Docs';
             const found = OFFICIAL_COURSES.find(c => c.id === courseId);
             return found ? found.label : courseId;
         }
 
+        function isUserApprovedForPanel(user) {
+            if (!user) return false;
+            if (user.isAdminSession || isAdminFreeAccess()) return true;
+            if (user.status === 'VERIFIED') return true;
+            return Array.isArray(user.assignedCourses) && user.assignedCourses.length > 0;
+        }
+
         function getActiveUserAssignedCourseIds(user) {
             if (!user) return [];
-            if (user.isAdminSession || isAdminFreeAccess()) return OFFICIAL_COURSES.map(c => c.id);
-            return Array.isArray(user.assignedCourses) ? user.assignedCourses : [];
+            if (user.isAdminSession || isAdminFreeAccess()) {
+                return ['ALL_APPROVED_PANEL', ...OFFICIAL_COURSES.map(c => c.id)];
+            }
+            const assigned = Array.isArray(user.assignedCourses) ? user.assignedCourses : [];
+            if (user.status === 'VERIFIED' || assigned.length > 0) {
+                return Array.from(new Set(['ALL_APPROVED_PANEL', ...assigned]));
+            }
+            return [];
+        }
+
+        async function refreshDashboardApprovalAndPanel() {
+            const active = getActiveUser();
+            if (!active) return;
+            if (!active.isAdminSession) {
+                const records = await fetchCloudRecords();
+                const latest = findMatchingApprovedStudent(records, active.email, active.phone);
+                if (latest) {
+                    setActiveUser(latest);
+                    populateUserDashboardUI(latest);
+                    return;
+                }
+            }
+            await renderUserMyCoursesTab();
         }
 
         async function renderUserMyCoursesTab() {
             const active = getActiveUser();
             if (!active) return;
+            const approved = isUserApprovedForPanel(active);
             const assignedIds = getActiveUserAssignedCourseIds(active);
             const lockEl = document.getElementById('dashMyCoursesLockNotice');
             const contentEl = document.getElementById('dashMyCoursesContent');
 
-            if (assignedIds.length === 0) {
+            if (!approved || assignedIds.length === 0) {
                 contentEl.style.display = 'none';
                 lockEl.style.display = 'block';
-                lockEl.innerHTML = '🔒 অ্যাডমিন এখনও আপনার অ্যাকাউন্টে কোনো কোর্স অ্যাসাইন করেননি। কোর্স এক্সেস পেতে অনুগ্রহ করে অপেক্ষা করুন অথবা কল করুন: <strong>01758871568</strong>।';
+                lockEl.innerHTML = `
+                    <div style="margin-bottom:12px;">🔒 অ্যাডমিন এখনও আপনার অ্যাকাউন্ট Approve করেননি। অ্যাডমিন Approve করলেই আপনি এই প্যানেলে প্রবেশ করে সব Video দেখতে এবং Note ও Document পড়তে ও Download করতে পারবেন। সাহায্যের জন্য কল করুন: <strong>01758871568</strong>।</div>
+                    <button type="button" onclick="refreshDashboardApprovalAndPanel()" class="btn-tbl-sm" style="background:#0284c7; padding:8px 14px; font-size:12.5px;">🔄 অ্যাপ্রুভাল স্ট্যাটাস চেক / রিফ্রেশ করুন</button>
+                `;
                 return;
             }
 
@@ -4038,68 +4085,261 @@
                 dashSelectedCourseId = assignedIds[0];
             }
 
+            const panelEntries = [
+                { id: 'ALL_APPROVED_PANEL', label: '🌐 ALL APPROVED PANEL (Videos & Notes)', icon: '📚' },
+                ...OFFICIAL_COURSES
+            ].filter(c => assignedIds.includes(c.id));
+
             const gridEl = document.getElementById('dashMyCoursesGrid');
-            gridEl.innerHTML = OFFICIAL_COURSES
-                .filter(c => assignedIds.includes(c.id))
-                .map(c => {
-                    const cnt = dashCourseMaterialsCache.filter(m => m.courseId === c.id).length;
-                    const isAct = dashSelectedCourseId === c.id;
-                    return `<button type="button" onclick="selectDashCourse('${c.id}')" style="padding:12px 14px; border-radius:12px; border:1.5px solid ${isAct ? '#34d399' : 'rgba(255,255,255,0.16)'}; background:${isAct ? 'linear-gradient(135deg, rgba(16,185,129,0.28), rgba(2,132,199,0.32))' : 'rgba(30,41,59,0.65)'}; color:#fff; text-align:left; cursor:pointer; font-weight:800;">
-                        <div style="font-size:11px; color:#7dd3fc;">${c.icon} ${cnt} Video / Doc</div>
-                        <div style="font-size:13px; margin-top:2px;">${escapeHtml(c.label)}</div>
-                    </button>`;
-                }).join('');
+            gridEl.innerHTML = panelEntries.map(c => {
+                const cnt = dashCourseMaterialsCache.filter(m => m.courseId === c.id).length;
+                const isAct = dashSelectedCourseId === c.id;
+                return `<button type="button" onclick="selectDashCourse('${c.id}')" style="padding:12px 14px; border-radius:12px; border:1.5px solid ${isAct ? '#34d399' : 'rgba(255,255,255,0.16)'}; background:${isAct ? 'linear-gradient(135deg, rgba(16,185,129,0.28), rgba(2,132,199,0.32))' : 'rgba(30,41,59,0.65)'}; color:#fff; text-align:left; cursor:pointer; font-weight:800;">
+                    <div style="font-size:11px; color:#7dd3fc;">${c.icon} ${cnt} Video / Note / Doc</div>
+                    <div style="font-size:13px; margin-top:2px;">${escapeHtml(c.label)}</div>
+                </button>`;
+            }).join('');
 
             const playlistEl = document.getElementById('dashCourseMatPlaylist');
             const items = dashCourseMaterialsCache
                 .map((m, trueIdx) => ({ m, trueIdx }))
                 .filter(({ m }) => m.courseId === dashSelectedCourseId);
             if (items.length === 0) {
-                playlistEl.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:18px; font-size:12.5px;">এই কোর্সে এখনও কোনো Video বা Doc File যুক্ত হয়নি।</div>`;
+                playlistEl.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:18px; font-size:12.5px;">এই প্যানেলে এখনও কোনো Video, Note বা Document আপলোড করা হয়নি।</div>`;
+                document.getElementById('dashCourseMatTitle').innerText = 'তালিকা থেকে একটি Video, Note বা Document নির্বাচন করুন';
+                document.getElementById('dashCourseMatViewer').innerHTML = '<div style="padding:28px 14px; text-align:center; color:#94a3b8; font-size:13px; border:1px dashed rgba(255,255,255,0.15); border-radius:12px;">অ্যাডমিন কনটেন্ট আপলোড করলে এখানে দেখতে পাবেন।</div>';
+                dashSelectedMaterialIdx = -1;
             } else {
+                const validIdxSet = new Set(items.map(it => it.trueIdx));
+                if (!validIdxSet.has(dashSelectedMaterialIdx)) {
+                    dashSelectedMaterialIdx = items[0].trueIdx;
+                }
                 playlistEl.innerHTML = items.map(({ m, trueIdx }, idx) => {
-                    const isDoc = m.materialType === 'DOC';
-                    return `<button type="button" class="hub-lecture-btn" onclick="openDashCourseMaterial(${trueIdx})">
+                    const mType = String(m.materialType || 'VIDEO').toUpperCase();
+                    const typeTag = mType === 'DOC' ? '📄 DOC FILE' : (mType === 'NOTE' ? '📝 LECTURE NOTE' : '🎬 VIDEO');
+                    const typeColor = mType === 'DOC' ? '#fde047' : (mType === 'NOTE' ? '#6ee7b7' : '#7dd3fc');
+                    const badgeLabel = mType === 'DOC' ? 'READ & DL' : (mType === 'NOTE' ? 'READ NOTE' : 'WATCH');
+                    const isActItem = trueIdx === dashSelectedMaterialIdx;
+                    return `<button type="button" class="hub-lecture-btn ${isActItem ? 'active' : ''}" onclick="openDashCourseMaterial(${trueIdx})">
                         <div>
-                            <div style="font-size:10.5px; color:${isDoc ? '#fde047' : '#7dd3fc'}; font-weight:800;">#${idx + 1} • ${isDoc ? '📄 DOC FILE' : '🎬 VIDEO'}</div>
+                            <div style="font-size:10.5px; color:${typeColor}; font-weight:800;">#${idx + 1} • ${typeTag}</div>
                             <div style="font-size:13px; font-weight:800;">${escapeHtml(m.title || 'Lesson')}</div>
                         </div>
-                        <span class="hub-watch-badge play">${isDoc ? 'READ' : 'WATCH'}</span>
+                        <span class="hub-watch-badge play">${badgeLabel}</span>
                     </button>`;
                 }).join('');
+                openDashCourseMaterial(dashSelectedMaterialIdx, true);
             }
         }
 
         function selectDashCourse(courseId) {
             dashSelectedCourseId = courseId;
+            dashSelectedMaterialIdx = -1;
             renderUserMyCoursesTab();
         }
 
-        function openDashCourseMaterial(trueIdx) {
+        function buildApprovedPanelVideoHtml(rawUrl) {
+            const safeUrl = normalizeExternalUrl(rawUrl);
+            const ytId = extractYouTubeVideoId(safeUrl);
+            if (ytId) {
+                const embedUrl = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0&modestbranding=1`;
+                return `<div class="protected-video-frame">
+                    <iframe src="${escapeHtml(embedUrl)}" title="Course Video Player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>`;
+            }
+            const driveMatch = safeUrl.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+            if (driveMatch) {
+                return `<div class="protected-video-frame">
+                    <iframe src="${escapeHtml(`https://drive.google.com/file/d/${driveMatch[1]}/preview`)}" title="Course Video Player" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                </div>`;
+            }
+            if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(safeUrl)) {
+                return `<div class="protected-video-frame">
+                    <video src="${escapeHtml(safeUrl)}" controls playsinline></video>
+                </div>`;
+            }
+            return `<div class="protected-video-frame">
+                <iframe src="${escapeHtml(safeUrl)}" title="Course Video Player" allowfullscreen></iframe>
+            </div>`;
+        }
+
+        function buildApprovedDocPreviewUrl(rawUrl) {
+            const url = normalizeExternalUrl(rawUrl);
+            if (/docs\.google\.com\/document\/d\/([^/]+)/i.test(url)) {
+                const id = url.match(/docs\.google\.com\/document\/d\/([^/]+)/i)[1];
+                return `https://docs.google.com/document/d/${id}/preview`;
+            }
+            if (/docs\.google\.com\/spreadsheets\/d\/([^/]+)/i.test(url)) {
+                const id = url.match(/docs\.google\.com\/spreadsheets\/d\/([^/]+)/i)[1];
+                return `https://docs.google.com/spreadsheets/d/${id}/preview`;
+            }
+            if (/docs\.google\.com\/presentation\/d\/([^/]+)/i.test(url)) {
+                const id = url.match(/docs\.google\.com\/presentation\/d\/([^/]+)/i)[1];
+                return `https://docs.google.com/presentation/d/${id}/preview`;
+            }
+            if (/drive\.google\.com\/file\/d\/([^/]+)/i.test(url)) {
+                const id = url.match(/drive\.google\.com\/file\/d\/([^/]+)/i)[1];
+                return `https://drive.google.com/file/d/${id}/preview`;
+            }
+            return url;
+        }
+
+        function buildApprovedDocDownloadUrl(rawUrl) {
+            const url = normalizeExternalUrl(rawUrl);
+            if (/docs\.google\.com\/document\/d\/([^/]+)/i.test(url)) {
+                const id = url.match(/docs\.google\.com\/document\/d\/([^/]+)/i)[1];
+                return `https://docs.google.com/document/d/${id}/export?format=pdf`;
+            }
+            if (/docs\.google\.com\/spreadsheets\/d\/([^/]+)/i.test(url)) {
+                const id = url.match(/docs\.google\.com\/spreadsheets\/d\/([^/]+)/i)[1];
+                return `https://docs.google.com/spreadsheets/d/${id}/export?format=xlsx`;
+            }
+            if (/docs\.google\.com\/presentation\/d\/([^/]+)/i.test(url)) {
+                const id = url.match(/docs\.google\.com\/presentation\/d\/([^/]+)/i)[1];
+                return `https://docs.google.com/presentation/d/${id}/export/pdf`;
+            }
+            if (/drive\.google\.com\/file\/d\/([^/]+)/i.test(url)) {
+                const id = url.match(/drive\.google\.com\/file\/d\/([^/]+)/i)[1];
+                return `https://drive.google.com/uc?export=download&id=${id}`;
+            }
+            return url;
+        }
+
+        function decodeTextDataUrl(dataUrl) {
+            try {
+                const parts = String(dataUrl || '').split(',');
+                if (parts.length < 2) return '';
+                const b64 = parts[1];
+                const binStr = atob(b64);
+                const bytes = new Uint8Array(binStr.length);
+                for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+                return new TextDecoder('utf-8').decode(bytes);
+            } catch (err) {
+                return '';
+            }
+        }
+
+        async function downloadUploadedMaterialFile(trueIdx) {
+            const item = dashCourseMaterialsCache[trueIdx];
+            if (!item || !item.fileDataUrl) return;
+            const filename = item.fileName || ((item.title || 'MASSBD_Document').replace(/[^a-zA-Z0-9._-]+/g, '_'));
+            try {
+                const res = await fetch(item.fileDataUrl);
+                const blob = await res.blob();
+                const blobUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+            } catch (err) {
+                const a = document.createElement('a');
+                a.href = item.fileDataUrl;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }
+        }
+
+        function downloadMaterialNoteAsTxt(trueIdx) {
+            const item = dashCourseMaterialsCache[trueIdx];
+            if (!item || !item.note) return;
+            const safeName = String(item.title || 'Lecture_Note').trim().replace(/[^a-zA-Z0-9\u0980-\u09FF._-]+/g, '_');
+            const textBody = `${item.title || 'MASSBD Lecture Note'}\nDate: ${item.updatedAt || item.timestamp || ''}\n========================================\n\n${item.note}\n`;
+            const blob = new Blob([textBody], { type: 'text/plain;charset=utf-8' });
+            const blobUrl = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = blobUrl;
+            a.download = `${safeName}_Note.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+        }
+
+        function openDashCourseMaterial(trueIdx, skipPlaylistHighlight = false) {
             const item = dashCourseMaterialsCache[trueIdx];
             if (!item) return;
+            dashSelectedMaterialIdx = trueIdx;
+            if (!skipPlaylistHighlight) {
+                const btns = document.querySelectorAll('#dashCourseMatPlaylist .hub-lecture-btn');
+                btns.forEach(b => {
+                    const isMatch = String(b.getAttribute('onclick') || '').includes(`(${trueIdx})`);
+                    b.classList.toggle('active', isMatch);
+                });
+            }
+
             const titleEl = document.getElementById('dashCourseMatTitle');
             const viewerEl = document.getElementById('dashCourseMatViewer');
-            const isDoc = item.materialType === 'DOC';
-            titleEl.innerText = `${isDoc ? '📄' : '🎬'} ${item.title || 'Material'}`;
+            const mType = String(item.materialType || 'VIDEO').toUpperCase();
+            const icon = mType === 'DOC' ? '📄' : (mType === 'NOTE' ? '📝' : '🎬');
+            titleEl.innerText = `${icon} ${item.title || 'Material'}`;
 
-            let html = '';
-            if (isDoc) {
-                if (item.fileDataUrl && item.fileDataUrl.startsWith('data:image/')) {
-                    html += `<img src="${escapeHtml(item.fileDataUrl)}" alt="Document" style="width:100%; border-radius:12px; pointer-events:none;">`;
-                } else if (item.fileDataUrl) {
-                    html += `<iframe src="${escapeHtml(item.fileDataUrl)}#toolbar=0&navpanes=0" style="width:100%; height:360px; border:none; border-radius:12px; background:#fff;" title="Document"></iframe>`;
-                } else if (item.url && item.url !== '#') {
-                    const docSrc = item.url.replace(/\/edit.*$/i, '/preview').replace(/\/view.*$/i, '/preview');
-                    html += `<iframe src="${escapeHtml(docSrc)}" style="width:100%; height:360px; border:none; border-radius:12px; background:#fff;" title="Document"></iframe>`;
+            let actionBtns = '';
+            if (item.fileDataUrl) {
+                const dlName = item.fileName ? ` (${escapeHtml(item.fileName)})` : '';
+                actionBtns += `<button type="button" onclick="downloadUploadedMaterialFile(${trueIdx})" class="btn-tbl-sm" style="background:linear-gradient(135deg,#059669,#10b981); padding:8px 14px; font-size:12.5px;">⬇️ Download Document${dlName}</button>`;
+            }
+            if (item.url && item.url !== '#') {
+                const dlLink = buildApprovedDocDownloadUrl(item.url);
+                const extLink = normalizeExternalUrl(item.url);
+                if (mType !== 'VIDEO' || !extractYouTubeVideoId(extLink)) {
+                    actionBtns += `<a href="${escapeHtml(dlLink)}" target="_blank" rel="noopener noreferrer" download class="btn-tbl-sm" style="background:linear-gradient(135deg,#0284c7,#2563eb); padding:8px 14px; font-size:12.5px; text-decoration:none; display:inline-flex; align-items:center;">⬇️ Download Link File</a>`;
                 }
-            } else if (item.url && item.url !== '#') {
-                html += buildWatchOnlyPlayerHtml(item.url);
+                actionBtns += `<a href="${escapeHtml(extLink)}" target="_blank" rel="noopener noreferrer" class="btn-tbl-sm" style="background:#334155; padding:8px 14px; font-size:12.5px; text-decoration:none; display:inline-flex; align-items:center;">🔗 Open Link</a>`;
             }
             if (item.note) {
-                html += `<div style="margin-top:10px; padding:12px; border-radius:10px; background:rgba(15,23,42,0.9); border:1px solid rgba(251,191,36,0.3); font-size:13.5px; color:#e2e8f0; white-space:pre-wrap;">${escapeHtml(item.note)}</div>`;
+                actionBtns += `<button type="button" onclick="downloadMaterialNoteAsTxt(${trueIdx})" class="btn-tbl-sm" style="background:linear-gradient(135deg,#d97706,#ea580c); padding:8px 14px; font-size:12.5px;">⬇️ Download Note (.txt)</button>`;
             }
-            viewerEl.innerHTML = html || '<div style="padding:20px; color:#94a3b8;">কোনো প্রিভিউ পাওয়া যায়নি।</div>';
+
+            let html = '';
+            if (actionBtns) {
+                html += `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">${actionBtns}</div>`;
+            }
+
+            // Video Preview (URL or uploaded video file)
+            if (item.fileDataUrl && item.fileDataUrl.startsWith('data:video/')) {
+                html += `<div class="protected-video-frame" style="margin-bottom:12px;">
+                    <video src="${escapeHtml(item.fileDataUrl)}" controls playsinline></video>
+                </div>`;
+            } else if (mType === 'VIDEO' && item.url && item.url !== '#') {
+                html += `<div style="margin-bottom:12px;">${buildApprovedPanelVideoHtml(item.url)}</div>`;
+            }
+
+            // Document Preview (Uploaded File or External URL)
+            if (item.fileDataUrl && !item.fileDataUrl.startsWith('data:video/')) {
+                if (item.fileDataUrl.startsWith('data:image/')) {
+                    html += `<img src="${escapeHtml(item.fileDataUrl)}" alt="Document Preview" style="width:100%; border-radius:12px; margin-bottom:12px; border:1px solid rgba(255,255,255,0.16);">`;
+                } else if (item.fileDataUrl.startsWith('data:application/pdf')) {
+                    html += `<iframe src="${escapeHtml(item.fileDataUrl)}" style="width:100%; height:440px; border:none; border-radius:12px; background:#fff; margin-bottom:12px;" title="Document Reader"></iframe>`;
+                } else if (item.fileDataUrl.startsWith('data:text/')) {
+                    const decodedText = decodeTextDataUrl(item.fileDataUrl);
+                    html += `<div style="padding:14px; border-radius:12px; background:#0f172a; border:1px solid rgba(56,189,248,0.35); color:#f1f5f9; font-size:13.5px; line-height:1.65; white-space:pre-wrap; max-height:380px; overflow-y:auto; margin-bottom:12px; user-select:text;">${escapeHtml(decodedText || 'ডকুমেন্টটি পড়তে উপরের Download বাটনে ক্লিক করুন।')}</div>`;
+                } else {
+                    html += `<div style="padding:18px; border-radius:12px; background:rgba(30,41,59,0.75); border:1px solid rgba(56,189,248,0.35); color:#e2e8f0; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                        <div>
+                            <div style="font-size:13.5px; font-weight:800; color:#fde047;">📎 ফাইল সংযুক্ত: ${escapeHtml(item.fileName || 'Document File')}</div>
+                            <div style="font-size:12px; color:#94a3b8; margin-top:3px;">পড়া ও সংরক্ষণের জন্য "Download Document" বাটনে ক্লিক করুন।</div>
+                        </div>
+                        <button type="button" onclick="downloadUploadedMaterialFile(${trueIdx})" class="btn-tbl-sm" style="background:#10b981; padding:8px 14px; font-size:12.5px;">⬇️ Download Now</button>
+                    </div>`;
+                }
+            } else if (mType !== 'VIDEO' && item.url && item.url !== '#') {
+                html += `<iframe src="${escapeHtml(buildApprovedDocPreviewUrl(item.url))}" style="width:100%; height:420px; border:none; border-radius:12px; background:#fff; margin-bottom:12px;" title="Document Reader"></iframe>`;
+            }
+
+            // Detailed Note Reader
+            if (item.note) {
+                html += `<div style="padding:14px; border-radius:12px; background:rgba(15,23,42,0.92); border:1px solid rgba(251,191,36,0.38); user-select:text;">
+                    <div style="font-size:12px; font-weight:800; color:#fde047; margin-bottom:6px;">📝 লেকচার নোট / পড়ার অংশ (READABLE NOTE)</div>
+                    <div style="font-size:13.5px; color:#f1f5f9; line-height:1.68; white-space:pre-wrap; user-select:text;">${escapeHtml(item.note)}</div>
+                </div>`;
+            }
+
+            viewerEl.innerHTML = html || '<div style="padding:20px; color:#94a3b8;">কোনো কনটেন্ট প্রিভিউ পাওয়া যায়নি।</div>';
         }
 
         async function renderUserClassScheduleTab() {
@@ -4756,21 +4996,25 @@
         }
 
         // Anti-Copy, Anti-Right-Click, Anti-Drag & Anti-Inspect Security
+        // Approved Dashboard Learning Panel (#dashTabMyCourses) remains readable & downloadable
         function isEditableTarget(el) {
             return Boolean(el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT'));
         }
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.addEventListener('copy', e => { if (!isEditableTarget(e.target)) e.preventDefault(); });
+        function isReadablePanelTarget(el) {
+            return Boolean(el && el.closest && el.closest('#dashTabMyCourses'));
+        }
+        document.addEventListener('contextmenu', e => { if (!isReadablePanelTarget(e.target)) e.preventDefault(); });
+        document.addEventListener('copy', e => { if (!isEditableTarget(e.target) && !isReadablePanelTarget(e.target)) e.preventDefault(); });
         document.addEventListener('cut', e => { if (!isEditableTarget(e.target)) e.preventDefault(); });
         document.addEventListener('dragstart', e => e.preventDefault());
-        document.addEventListener('selectstart', e => { if (!isEditableTarget(e.target)) e.preventDefault(); });
+        document.addEventListener('selectstart', e => { if (!isEditableTarget(e.target) && !isReadablePanelTarget(e.target)) e.preventDefault(); });
         document.addEventListener('keydown', e => {
             const k = String(e.key || '').toLowerCase();
             if (
                 e.key === 'F12' ||
                 (e.ctrlKey && e.shiftKey && (k === 'i' || k === 'j' || k === 'c' || k === 'k')) ||
                 (e.ctrlKey && (k === 'u' || k === 's' || k === 'p')) ||
-                (e.ctrlKey && !isEditableTarget(e.target) && (k === 'c' || k === 'x' || k === 'a'))
+                (e.ctrlKey && !isEditableTarget(e.target) && !isReadablePanelTarget(e.target) && (k === 'c' || k === 'x' || k === 'a'))
             ) {
                 e.preventDefault();
                 return false;

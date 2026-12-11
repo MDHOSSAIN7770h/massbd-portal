@@ -552,7 +552,7 @@
                     🎬 Video Lecture Page (Admin Post)
                 </button>
                 <button type="button" class="admin-tab-btn" id="tabBtnCourses" onclick="switchAdminTab('courses')">
-                    🎓 4 Courses (Videos, Docs &amp; Learners)
+                    🎬 Video, Note &amp; Docs Panel (Upload &amp; Approve)
                 </button>
                 <button type="button" class="admin-tab-btn" id="tabBtnExamsSchedule" onclick="switchAdminTab('exams')">
                     📅 Online Class &amp; Exam Panel
@@ -1061,21 +1061,22 @@
                 </div>
             </div>
 
-            <!-- TAB 7: 4 OFFICIAL COURSES — ADD VIDEO / DOC FILE + NEW STUDENT & COURSE ASSIGNMENT -->
+            <!-- TAB 7: VIDEO, NOTE & DOCUMENT LEARNING PANEL UPLOAD + STUDENT APPROVAL -->
             <div id="adminTabCourses" style="display: none;">
-                <!-- Card 1: Add Video & Doc File per Course -->
+                <!-- Card 1: Upload Video, Note & Downloadable Document to Panel -->
                 <div class="admin-video-post-card" style="border-color: rgba(56, 189, 248, 0.4);">
                     <div class="admin-editor-header">
                         <div class="admin-editor-title" id="courseMatFormTitle" style="color: #7dd3fc;">
-                            📚 Add Video Lecture বা Doc File — যেকোনো কোর্সে কনটেন্ট যোগ করুন
+                            🎬 Upload Video, Note &amp; Document — প্যানেলে ভিডিও, নোট এবং ডাউনলোডযোগ্য ডকুমেন্ট আপলোড করুন
                         </div>
                     </div>
                     <form onsubmit="saveAdminCourseMaterial(event)">
                         <input type="hidden" id="courseMatIndex" value="-1">
                         <div class="admin-editor-grid">
                             <div class="admin-editor-field">
-                                <label>Course নির্বাচন করুন (4 Courses)</label>
+                                <label>Panel / Course নির্বাচন করুন</label>
                                 <select id="courseMatCourseId" required>
+                                    <option value="ALL_APPROVED_PANEL">🌐 All Approved Students Panel (সব অনুমোদিত শিক্ষার্থী)</option>
                                     <option value="USD_POUND_INCOME">1&gt; USD AND POUND INCOME</option>
                                     <option value="BDT_WRITING_INCOME">2&gt; BDT INCOME BY WRITING CONTENT</option>
                                     <option value="TRAINING_OTHERS">3&gt; TRAINING OTHERS</option>
@@ -1083,27 +1084,31 @@
                                 </select>
                             </div>
                             <div class="admin-editor-field">
-                                <label>Type (Video / Doc File)</label>
+                                <label>Content Type (Video / Document / Note)</label>
                                 <select id="courseMatType" required>
-                                    <option value="VIDEO">🎬 Video Lecture</option>
-                                    <option value="DOC">📄 Doc File (PDF / Doc / Notes)</option>
+                                    <option value="VIDEO">🎬 Video Lecture + Note</option>
+                                    <option value="DOC">📄 Document / PDF / Sheet (Read &amp; Download)</option>
+                                    <option value="NOTE">📝 Lecture Note Only (Read &amp; Download .txt)</option>
                                 </select>
                             </div>
                             <div class="admin-editor-field">
-                                <label>Lesson / Document Title</label>
-                                <input type="text" id="courseMatTitle" placeholder="e.g. Lecture 01 / Practice Sheet Doc" required>
+                                <label>Video / Document Title (শিরোনাম)</label>
+                                <input type="text" id="courseMatTitle" placeholder="e.g. Class 01 Video + Guide PDF / Writing Note" required>
                             </div>
                             <div class="admin-editor-field">
-                                <label>Video বা Doc URL Link (YouTube / Google Doc / PDF Link)</label>
-                                <input type="url" id="courseMatUrl" placeholder="https://... (ফাইল আপলোড করলে ঐচ্ছিক)">
+                                <label>Video বা Document URL Link (YouTube / Google Drive / Doc Link)</label>
+                                <input type="url" id="courseMatUrl" placeholder="https://... (ফাইল আপলোড বা নোট লিখলে ঐচ্ছিক)">
                             </div>
-                            <div class="admin-editor-field">
-                                <label>অথবা Doc / PDF ফাইল আপলোড (&lt; 650KB)</label>
-                                <input type="file" id="courseMatFileInput" accept=".pdf,.txt,.doc,.docx,.png,.jpg,.jpeg" onchange="handleCourseDocFileUpload(event)" style="padding:6px 8px;">
+                            <div class="admin-editor-field" style="grid-column: 1 / -1;">
+                                <label>সরাসরি File Upload করুন — PDF, Word, Text, PPT, Excel, Image বা ছোট Video (&lt; 1.5MB; বড় ভিডিও হলে উপরের URL বক্সে লিংক দিন)</label>
+                                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                                    <input type="file" id="courseMatFileInput" accept=".pdf,.doc,.docx,.txt,.rtf,.csv,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.mp4,.webm,.mov" onchange="handleCourseDocFileUpload(event)" style="padding:6px 8px; flex:1; min-width:220px;">
+                                    <button type="button" id="courseMatClearFileBtn" onclick="clearCourseDocFile()" style="display:none; padding:7px 12px; border-radius:8px; border:1px solid rgba(248,113,113,0.5); background:rgba(239,68,68,0.18); color:#fca5a5; font-size:12px; font-weight:700; cursor:pointer;">🗑️ Clear File</button>
+                                </div>
                             </div>
-                            <div class="admin-editor-field">
-                                <label>পড়ার নোট / বিবরণ (Document Text / Notes)</label>
-                                <input type="text" id="courseMatNote" placeholder="শিক্ষার্থীদের জন্য ডকুমেন্ট নোট (ঐচ্ছিক)">
+                            <div class="admin-editor-field" style="grid-column: 1 / -1;">
+                                <label>বিস্তারিত লেকচার নোট / ডকুমেন্ট লেখা (Detailed Lecture Note — শিক্ষার্থী পড়তে ও ডাউনলোড করতে পারবে)</label>
+                                <textarea id="courseMatNote" rows="4" placeholder="এখানে সম্পূর্ণ নোট, নির্দেশনা বা লিখিত ডকুমেন্ট লিখুন / পেস্ট করুন..." style="width:100%; min-height:96px; padding:10px 12px; border-radius:9px; background:rgba(15,23,42,0.85); border:1px solid rgba(255,255,255,0.16); color:#fff; font-size:13px; line-height:1.55; resize:vertical;"></textarea>
                             </div>
                         </div>
                         <div id="courseMatFileStatus" style="font-size:12px; color:#6ee7b7; margin-top:8px; display:none;"></div>
@@ -1112,7 +1117,7 @@
                                 বাতিল
                             </button>
                             <button type="submit" id="courseMatSubmitBtn" style="padding: 9px 20px; border-radius: 9px; border: none; background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; font-weight: 800; cursor: pointer;">
-                                ➕ Add Video / Doc to Course
+                                ➕ Upload Video / Note / Document to Panel
                             </button>
                         </div>
                     </form>
@@ -1120,9 +1125,10 @@
 
                 <!-- Card 2: Course Materials List -->
                 <div class="admin-toolbar-row">
-                    <div style="font-size:14px; font-weight:800; color:#7dd3fc;">📂 Posted Course Videos &amp; Doc Files</div>
+                    <div style="font-size:14px; font-weight:800; color:#7dd3fc;">📂 Uploaded Videos, Notes &amp; Documents</div>
                     <select id="adminCourseFilter" onchange="loadAdminCoursesTab()" style="padding: 8px 12px; border-radius: 10px; background: rgba(15,23,42,0.9); border: 1px solid rgba(255,255,255,0.16); color: #fff; font-size: 12.5px; font-weight: 700;">
-                        <option value="ALL">All 4 Courses</option>
+                        <option value="ALL">🌐 All Uploaded Materials</option>
+                        <option value="ALL_APPROVED_PANEL">🌐 All Approved Students Panel</option>
                         <option value="USD_POUND_INCOME">1&gt; USD AND POUND INCOME</option>
                         <option value="BDT_WRITING_INCOME">2&gt; BDT INCOME BY WRITING CONTENT</option>
                         <option value="TRAINING_OTHERS">3&gt; TRAINING OTHERS</option>
@@ -1188,9 +1194,9 @@
                     </form>
                 </div>
 
-                <!-- Card 4: Assign Courses to Existing Learners -->
+                <!-- Card 4: Approve Students & Assign Courses to Learners -->
                 <div style="font-size:14.5px; font-weight:800; color:#fde047; margin-bottom:10px;">
-                    🔐 Assign Courses to All Learners (এখান থেকে টিক দিয়ে সেভ করলেই ইউজার কোর্স এক্সেস পাবে)
+                    🔐 Approve Student Panel Access &amp; Assign Courses (Approve করলে স্টুডেন্ট প্যানেলে ঢুকে Video দেখতে ও Document পড়তে/ডাউনলোড করতে পারবে)
                 </div>
                 <div class="admin-table-container">
                     <table class="admin-table">
@@ -1198,11 +1204,12 @@
                             <tr>
                                 <th>#</th>
                                 <th>Learner (Name / Email / Phone)</th>
+                                <th>Panel Status</th>
                                 <th>1&gt; USD &amp; POUND</th>
                                 <th>2&gt; BDT WRITING</th>
                                 <th>3&gt; TRAINING OTHERS</th>
                                 <th>4&gt; ONLINE BUSINESS</th>
-                                <th>Save</th>
+                                <th>Approve / Save</th>
                             </tr>
                         </thead>
                         <tbody id="adminLearnerCourseAssignBody"></tbody>
@@ -2572,12 +2579,14 @@
         }
 
         // ==========================================
-        // ADMIN: 4 COURSES MATERIALS (VIDEOS & DOC FILES) + LEARNER COURSE ASSIGNMENT
+        // ADMIN: VIDEO, NOTE & DOCUMENT LEARNING PANEL + STUDENT APPROVAL
         // ==========================================
         let pendingCourseDocDataUrl = '';
         let pendingCourseDocFileName = '';
+        let courseDocFileCleared = false;
 
         function getCourseLabelById(courseId) {
+            if (courseId === 'ALL_APPROVED_PANEL') return '🌐 All Approved Students Panel';
             const found = OFFICIAL_COURSES.find(c => c.id === courseId);
             return found ? found.label : courseId;
         }
@@ -2593,14 +2602,16 @@
         function handleCourseDocFileUpload(event) {
             const file = event.target.files?.[0];
             const statusEl = document.getElementById('courseMatFileStatus');
+            const clearBtn = document.getElementById('courseMatClearFileBtn');
             if (!file) {
                 pendingCourseDocDataUrl = '';
                 pendingCourseDocFileName = '';
                 if (statusEl) statusEl.style.display = 'none';
+                if (clearBtn) clearBtn.style.display = 'none';
                 return;
             }
-            if (file.size > 700 * 1024) {
-                alert('ফাইল সাইজ 700KB-এর নিচে রাখুন (অথবা বড় ফাইল হলে Google Doc / Drive URL ব্যবহার করুন)।');
+            if (file.size > 1500 * 1024) {
+                alert('সরাসরি আপলোডের জন্য ফাইল সাইজ 1.5MB-এর নিচে রাখুন (বড় ভিডিও বা ফাইল হলে Google Drive / YouTube URL লিংক দিন)।');
                 event.target.value = '';
                 return;
             }
@@ -2608,12 +2619,26 @@
             reader.onload = () => {
                 pendingCourseDocDataUrl = String(reader.result || '');
                 pendingCourseDocFileName = file.name;
+                courseDocFileCleared = false;
                 if (statusEl) {
                     statusEl.innerText = `✅ ফাইল প্রস্তুত: ${file.name} (${Math.round(file.size / 1024)} KB)`;
                     statusEl.style.display = 'block';
                 }
+                if (clearBtn) clearBtn.style.display = 'inline-block';
             };
             reader.readAsDataURL(file);
+        }
+
+        function clearCourseDocFile() {
+            pendingCourseDocDataUrl = '';
+            pendingCourseDocFileName = '';
+            courseDocFileCleared = true;
+            const fileInput = document.getElementById('courseMatFileInput');
+            if (fileInput) fileInput.value = '';
+            const statusEl = document.getElementById('courseMatFileStatus');
+            if (statusEl) statusEl.style.display = 'none';
+            const clearBtn = document.getElementById('courseMatClearFileBtn');
+            if (clearBtn) clearBtn.style.display = 'none';
         }
 
         async function loadAdminCoursesTab() {
@@ -2628,22 +2653,32 @@
                 .reverse();
 
             if (filteredMats.length === 0) {
-                matBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8; padding:20px;">এখনও কোনো Course Video বা Doc File যোগ করা হয়নি।</td></tr>`;
+                matBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8; padding:20px;">এখনও কোনো Video, Note বা Document আপলোড করা হয়নি।</td></tr>`;
             } else {
                 matBody.innerHTML = filteredMats.map(({ m, trueIdx }, idx) => {
-                    const typeBadge = m.materialType === 'DOC'
+                    const mType = String(m.materialType || 'VIDEO').toUpperCase();
+                    const typeBadge = mType === 'DOC'
                         ? '<span class="badge-status" style="background:rgba(245,158,11,0.2);color:#fde047;border:1px solid rgba(245,158,11,0.4);">📄 DOC FILE</span>'
-                        : '<span class="badge-status" style="background:rgba(56,189,248,0.2);color:#7dd3fc;border:1px solid rgba(56,189,248,0.4);">🎬 VIDEO</span>';
-                    const srcDisplay = m.url && m.url !== '#'
-                        ? `<a href="${escapeHtml(normalizeExternalUrl(m.url))}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline; word-break:break-all; font-size:12px;">${escapeHtml(m.url)}</a>`
-                        : (m.fileName ? `<span style="color:#6ee7b7; font-size:12px;">📎 ${escapeHtml(m.fileName)}</span>` : '<span style="color:#94a3b8;">Text Note Only</span>');
+                        : (mType === 'NOTE'
+                            ? '<span class="badge-status" style="background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">📝 NOTE</span>'
+                            : '<span class="badge-status" style="background:rgba(56,189,248,0.2);color:#7dd3fc;border:1px solid rgba(56,189,248,0.4);">🎬 VIDEO</span>');
+                    const urlHtml = (m.url && m.url !== '#')
+                        ? `<div><a href="${escapeHtml(normalizeExternalUrl(m.url))}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline; word-break:break-all; font-size:12px;">🔗 ${escapeHtml(m.url)}</a></div>`
+                        : '';
+                    const fileHtml = m.fileName
+                        ? `<div><a href="${escapeHtml(m.fileDataUrl || '#')}" download="${escapeHtml(m.fileName)}" style="color:#6ee7b7; font-size:12px; font-weight:700;">📎 ${escapeHtml(m.fileName)} ⬇️</a></div>`
+                        : '';
+                    const srcDisplay = (urlHtml || fileHtml) || '<span style="color:#94a3b8; font-size:12px;">📝 Text Note Only</span>';
+                    const notePreview = m.note
+                        ? `<div style="font-size:11.5px; color:#cbd5e1; margin-top:3px; max-width:340px; white-space:pre-wrap;">${escapeHtml(m.note.length > 160 ? m.note.slice(0, 160) + '...' : m.note)}</div>`
+                        : '';
                     return `<tr>
                         <td>${idx + 1}</td>
                         <td style="font-weight:700; color:#fde047; font-size:12px;">${escapeHtml(getCourseLabelById(m.courseId))}</td>
                         <td>${typeBadge}</td>
                         <td>
                             <div><strong>${escapeHtml(m.title || '')}</strong></div>
-                            ${m.note ? `<div style="font-size:11.5px; color:#cbd5e1; margin-top:2px;">${escapeHtml(m.note)}</div>` : ''}
+                            ${notePreview}
                         </td>
                         <td>${srcDisplay}</td>
                         <td>
@@ -2659,10 +2694,11 @@
             const assignBody = document.getElementById('adminLearnerCourseAssignBody');
             const students = await fetchCloudRecords();
             if (students.length === 0) {
-                assignBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#94a3b8; padding:20px;">কোনো শিক্ষার্থী পাওয়া যায়নি। উপরে থেকে নতুন শিক্ষার্থী যোগ করুন।</td></tr>`;
+                assignBody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#94a3b8; padding:20px;">কোনো শিক্ষার্থী পাওয়া যায়নি। উপরে থেকে নতুন শিক্ষার্থী যোগ করুন।</td></tr>`;
             } else {
                 assignBody.innerHTML = students.map((s, trueIdx) => ({ s, trueIdx })).reverse().map(({ s, trueIdx }, idx) => {
                     const assigned = Array.isArray(s.assignedCourses) ? s.assignedCourses : [];
+                    const isVerified = s.status === 'VERIFIED';
                     const cells = OFFICIAL_COURSES.map(c => `
                         <td style="text-align:center;">
                             <input type="checkbox" class="learner-row-${trueIdx}-chk" value="${c.id}" ${assigned.includes(c.id) ? 'checked' : ''} style="width:16px;height:16px;cursor:pointer;">
@@ -2675,9 +2711,15 @@
                             <div style="font-size:11px; color:#94a3b8;">${escapeHtml(s.email || '')}</div>
                             <div style="font-size:11px; color:#38bdf8;">${escapeHtml(s.phone || '')}</div>
                         </td>
+                        <td>
+                            <span class="badge-status ${isVerified ? 'badge-verified' : 'badge-pending'}">${isVerified ? '✅ APPROVED' : '⏳ PENDING'}</span>
+                        </td>
                         ${cells}
                         <td>
-                            <button type="button" onclick="saveRowLearnerCourses(${trueIdx})" class="btn-tbl-sm" style="background:#10b981;">💾 Save</button>
+                            <div class="btn-admin-action-group">
+                                <button type="button" onclick="toggleLearnerPanelApproval(${trueIdx})" class="btn-tbl-sm" style="background:${isVerified ? '#d97706' : '#059669'};">${isVerified ? '⏸ Revoke' : '✅ Approve'}</button>
+                                <button type="button" onclick="saveRowLearnerCourses(${trueIdx})" class="btn-tbl-sm" style="background:#10b981;">💾 Save</button>
+                            </div>
                         </td>
                     </tr>`;
                 }).join('');
@@ -2695,22 +2737,25 @@
             const url = rawUrl ? normalizeExternalUrl(rawUrl) : '#';
             const note = document.getElementById('courseMatNote').value.trim();
 
+            const items = await fetchCloudCourseMaterials();
+            const existing = (idx >= 0 && items[idx]) ? items[idx] : {};
+            const resolvedFileDataUrl = pendingCourseDocDataUrl ? pendingCourseDocDataUrl : (courseDocFileCleared ? '' : (existing.fileDataUrl || ''));
+            const resolvedFileName = pendingCourseDocDataUrl ? pendingCourseDocFileName : (courseDocFileCleared ? '' : (existing.fileName || ''));
+
             if (!title) { alert('দয়া করে Title লিখুন।'); return; }
-            if (url === '#' && !pendingCourseDocDataUrl && !note) {
-                alert('দয়া করে Video/Doc URL দিন অথবা একটি ফাইল আপলোড বা নোট লিখুন।');
+            if (url === '#' && !resolvedFileDataUrl && !note) {
+                alert('দয়া করে Video/Doc URL দিন অথবা একটি ফাইল আপলোড করুন বা Note লিখুন।');
                 return;
             }
 
-            const items = await fetchCloudCourseMaterials();
-            const existing = (idx >= 0 && items[idx]) ? items[idx] : {};
             const entry = {
                 courseId,
                 materialType,
                 title,
                 url,
                 note,
-                fileDataUrl: pendingCourseDocDataUrl || existing.fileDataUrl || '',
-                fileName: pendingCourseDocFileName || existing.fileName || '',
+                fileDataUrl: resolvedFileDataUrl,
+                fileName: resolvedFileName,
                 timestamp: existing.timestamp || new Date().toLocaleString(),
                 updatedAt: new Date().toLocaleString()
             };
@@ -2730,17 +2775,23 @@
             if (!target) return;
 
             document.getElementById('courseMatIndex').value = String(trueIndex);
-            document.getElementById('courseMatCourseId').value = target.courseId || 'USD_POUND_INCOME';
+            document.getElementById('courseMatCourseId').value = target.courseId || 'ALL_APPROVED_PANEL';
             document.getElementById('courseMatType').value = target.materialType || 'VIDEO';
             document.getElementById('courseMatTitle').value = target.title || '';
             document.getElementById('courseMatUrl').value = (target.url && target.url !== '#') ? target.url : '';
             document.getElementById('courseMatNote').value = target.note || '';
             pendingCourseDocDataUrl = target.fileDataUrl || '';
             pendingCourseDocFileName = target.fileName || '';
+            courseDocFileCleared = false;
             const statusEl = document.getElementById('courseMatFileStatus');
+            const clearBtn = document.getElementById('courseMatClearFileBtn');
             if (statusEl && pendingCourseDocFileName) {
                 statusEl.innerText = `📎 সংরক্ষিত ফাইল: ${pendingCourseDocFileName}`;
                 statusEl.style.display = 'block';
+                if (clearBtn) clearBtn.style.display = 'inline-block';
+            } else {
+                if (statusEl) statusEl.style.display = 'none';
+                if (clearBtn) clearBtn.style.display = 'none';
             }
             document.getElementById('courseMatFormTitle').innerText = `✏️ কনটেন্ট এডিট: ${target.title || ''}`;
             document.getElementById('courseMatSubmitBtn').innerText = '💾 Update Material';
@@ -2756,11 +2807,24 @@
             if (fileInput) fileInput.value = '';
             pendingCourseDocDataUrl = '';
             pendingCourseDocFileName = '';
+            courseDocFileCleared = false;
             const statusEl = document.getElementById('courseMatFileStatus');
             if (statusEl) statusEl.style.display = 'none';
-            document.getElementById('courseMatFormTitle').innerText = '📚 Add Video Lecture বা Doc File — যেকোনো কোর্সে কনটেন্ট যোগ করুন';
-            document.getElementById('courseMatSubmitBtn').innerText = '➕ Add Video / Doc to Course';
+            const clearBtn = document.getElementById('courseMatClearFileBtn');
+            if (clearBtn) clearBtn.style.display = 'none';
+            document.getElementById('courseMatFormTitle').innerText = '🎬 Upload Video, Note & Document — প্যানেলে ভিডিও, নোট এবং ডাউনলোডযোগ্য ডকুমেন্ট আপলোড করুন';
+            document.getElementById('courseMatSubmitBtn').innerText = '➕ Upload Video / Note / Document to Panel';
             document.getElementById('courseMatCancelBtn').style.display = 'none';
+        }
+
+        async function toggleLearnerPanelApproval(trueIndex) {
+            if (!isAdminLoggedIn) return;
+            const records = await fetchCloudRecords();
+            if (!records[trueIndex]) return;
+            records[trueIndex].status = records[trueIndex].status === 'VERIFIED' ? 'PENDING' : 'VERIFIED';
+            records[trueIndex].updatedAt = new Date().toLocaleString();
+            await syncToCloud(records);
+            await loadAdminCoursesTab();
         }
 
         async function deleteAdminCourseMaterial(trueIndex) {
@@ -2783,11 +2847,6 @@
             const phone = document.getElementById('newLearnerPhone').value.trim();
             const designation = document.getElementById('newLearnerDesignation').value.trim();
             const assignedCourses = Array.from(document.querySelectorAll('.new-learner-course-chk:checked')).map(c => c.value);
-
-            if (assignedCourses.length === 0) {
-                alert('অন্তত ১টি কোর্স সিলেক্ট করুন।');
-                return;
-            }
 
             const records = await fetchCloudRecords();
             const existingIdx = records.findIndex(r =>
