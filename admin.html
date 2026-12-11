@@ -642,6 +642,7 @@
                             <div class="admin-editor-field" style="grid-column: 1 / -1;">
                                 <label>Assigned Courses (শুধুমাত্র অ্যাডমিন নির্ধারিত কোর্সেই ইউজার এক্সেস পাবে)</label>
                                 <div id="editUserCoursesGroup" style="display:flex; gap:12px; flex-wrap:wrap; padding:8px 10px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:8px;">
+                                    <label style="display:flex; align-items:center; gap:6px; margin:0; text-transform:none; color:#7dd3fc; cursor:pointer;"><input type="checkbox" class="edit-user-course-chk" value="ALL_APPROVED_PANEL" style="width:auto;"> 🌐 General Panel</label>
                                     <label style="display:flex; align-items:center; gap:6px; margin:0; text-transform:none; color:#e2e8f0; cursor:pointer;"><input type="checkbox" class="edit-user-course-chk" value="USD_POUND_INCOME" style="width:auto;"> 1&gt; USD AND POUND INCOME</label>
                                     <label style="display:flex; align-items:center; gap:6px; margin:0; text-transform:none; color:#e2e8f0; cursor:pointer;"><input type="checkbox" class="edit-user-course-chk" value="BDT_WRITING_INCOME" style="width:auto;"> 2&gt; BDT INCOME BY WRITING CONTENT</label>
                                     <label style="display:flex; align-items:center; gap:6px; margin:0; text-transform:none; color:#e2e8f0; cursor:pointer;"><input type="checkbox" class="edit-user-course-chk" value="TRAINING_OTHERS" style="width:auto;"> 3&gt; TRAINING OTHERS</label>
@@ -706,6 +707,16 @@
                                 <select id="videoPostCategory" required>
                                     <option value="UK CONTENT">🇬🇧 UK CONTENT</option>
                                     <option value="BANGLA CONTENT">🇧🇩 BANGLA CONTENT</option>
+                                </select>
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>Course Permission (কোন কোর্সের ইউজার দেখবে)</label>
+                                <select id="videoPostCourseId">
+                                    <option value="ALL">🌐 All Approved Users (সকল অনুমোদিত)</option>
+                                    <option value="USD_POUND_INCOME">1&gt; USD AND POUND INCOME</option>
+                                    <option value="BDT_WRITING_INCOME">2&gt; BDT INCOME BY WRITING CONTENT</option>
+                                    <option value="TRAINING_OTHERS">3&gt; TRAINING OTHERS</option>
+                                    <option value="ONLINE_BUSINESS">4&gt; ONLINE BUSINESS</option>
                                 </select>
                             </div>
                             <div class="admin-editor-field">
@@ -1179,6 +1190,7 @@
                             <div class="admin-editor-field" style="grid-column: 1 / -1;">
                                 <label>Assign Courses to This New Student</label>
                                 <div style="display:flex; gap:12px; flex-wrap:wrap; padding:8px 10px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:8px;">
+                                    <label style="display:flex; align-items:center; gap:6px; margin:0; text-transform:none; color:#7dd3fc; cursor:pointer;"><input type="checkbox" class="new-learner-course-chk" value="ALL_APPROVED_PANEL" style="width:auto;"> 🌐 General Panel</label>
                                     <label style="display:flex; align-items:center; gap:6px; margin:0; text-transform:none; color:#e2e8f0; cursor:pointer;"><input type="checkbox" class="new-learner-course-chk" value="USD_POUND_INCOME" style="width:auto;"> 1&gt; USD AND POUND INCOME</label>
                                     <label style="display:flex; align-items:center; gap:6px; margin:0; text-transform:none; color:#e2e8f0; cursor:pointer;"><input type="checkbox" class="new-learner-course-chk" value="BDT_WRITING_INCOME" style="width:auto;" checked> 2&gt; BDT INCOME BY WRITING CONTENT</label>
                                     <label style="display:flex; align-items:center; gap:6px; margin:0; text-transform:none; color:#e2e8f0; cursor:pointer;"><input type="checkbox" class="new-learner-course-chk" value="TRAINING_OTHERS" style="width:auto;"> 3&gt; TRAINING OTHERS</label>
@@ -1205,6 +1217,7 @@
                                 <th>#</th>
                                 <th>Learner (Name / Email / Phone)</th>
                                 <th>Panel Status</th>
+                                <th>🌐 General</th>
                                 <th>1&gt; USD &amp; POUND</th>
                                 <th>2&gt; BDT WRITING</th>
                                 <th>3&gt; TRAINING OTHERS</th>
@@ -2090,11 +2103,15 @@
             }
             tbody.innerHTML = indexedItems.map(({ item, trueIdx }, displayIdx) => {
                 const safeUrl = escapeHtml(normalizeExternalUrl(item.url));
+                const permCourse = item.courseId && item.courseId !== 'ALL' ? getCourseLabelById(item.courseId) : '🌐 All Approved Users';
                 return `
                     <tr>
                         <td>${displayIdx + 1}</td>
                         <td style="font-size:11px; color:#94a3b8;">${escapeHtml(item.timestamp || 'N/A')}</td>
-                        <td><strong>🎬 ${escapeHtml(item.name || 'Untitled')}</strong></td>
+                        <td>
+                            <div><strong>🎬 ${escapeHtml(item.name || 'Untitled')}</strong></div>
+                            <div style="font-size:11px; color:#fde047; margin-top:2px;">🔐 ${escapeHtml(permCourse)}</div>
+                        </td>
                         <td>
                             <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline; word-break:break-all; font-size:12px;">
                                 ${safeUrl}
@@ -2145,6 +2162,7 @@
             }
             const idx = parseInt(document.getElementById('videoPostIndex').value, 10);
             const category = normalizeVideoCategory(document.getElementById('videoPostCategory').value);
+            const courseId = document.getElementById('videoPostCourseId')?.value || 'ALL';
             const name = document.getElementById('videoPostName').value.trim();
             const rawUrl = document.getElementById('videoPostUrl').value.trim();
             const url = normalizeExternalUrl(rawUrl);
@@ -2159,6 +2177,7 @@
                 items[idx] = {
                     ...items[idx],
                     category,
+                    courseId,
                     name,
                     url,
                     updatedAt: new Date().toLocaleString()
@@ -2166,6 +2185,7 @@
             } else {
                 items.push({
                     category,
+                    courseId,
                     name,
                     url,
                     timestamp: new Date().toLocaleString()
@@ -2185,6 +2205,9 @@
 
             document.getElementById('videoPostIndex').value = String(trueIndex);
             document.getElementById('videoPostCategory').value = normalizeVideoCategory(target.category);
+            if (document.getElementById('videoPostCourseId')) {
+                document.getElementById('videoPostCourseId').value = target.courseId || 'ALL';
+            }
             document.getElementById('videoPostName').value = target.name || '';
             document.getElementById('videoPostUrl').value = target.url || '';
             document.getElementById('videoPostFormTitle').innerText = `✏️ বাটন এডিট: ${target.name || ''}`;
@@ -2195,6 +2218,9 @@
 
         function cancelAdminVideoEdit() {
             document.getElementById('videoPostIndex').value = '-1';
+            if (document.getElementById('videoPostCourseId')) {
+                document.getElementById('videoPostCourseId').value = 'ALL';
+            }
             document.getElementById('videoPostName').value = '';
             document.getElementById('videoPostUrl').value = '';
             document.getElementById('videoPostFormTitle').innerText = '🎬 Video Lecture Page — নতুন বাটন ও URL লিংক পোস্ট করুন (Admin Only)';
@@ -2694,12 +2720,13 @@
             const assignBody = document.getElementById('adminLearnerCourseAssignBody');
             const students = await fetchCloudRecords();
             if (students.length === 0) {
-                assignBody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#94a3b8; padding:20px;">কোনো শিক্ষার্থী পাওয়া যায়নি। উপরে থেকে নতুন শিক্ষার্থী যোগ করুন।</td></tr>`;
+                assignBody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#94a3b8; padding:20px;">কোনো শিক্ষার্থী পাওয়া যায়নি। উপরে থেকে নতুন শিক্ষার্থী যোগ করুন।</td></tr>`;
             } else {
+                const permCols = [{ id: 'ALL_APPROVED_PANEL' }, ...OFFICIAL_COURSES];
                 assignBody.innerHTML = students.map((s, trueIdx) => ({ s, trueIdx })).reverse().map(({ s, trueIdx }, idx) => {
                     const assigned = Array.isArray(s.assignedCourses) ? s.assignedCourses : [];
                     const isVerified = s.status === 'VERIFIED';
-                    const cells = OFFICIAL_COURSES.map(c => `
+                    const cells = permCols.map(c => `
                         <td style="text-align:center;">
                             <input type="checkbox" class="learner-row-${trueIdx}-chk" value="${c.id}" ${assigned.includes(c.id) ? 'checked' : ''} style="width:16px;height:16px;cursor:pointer;">
                         </td>

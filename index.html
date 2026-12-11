@@ -3434,18 +3434,38 @@
             document.getElementById('videoAccessModal').classList.remove('active');
         }
 
+        function isLecturePermittedForUser(lecture, user) {
+            if (!lecture) return false;
+            if (!user) return isAdminFreeAccess();
+            if (user.isAdminSession || isAdminFreeAccess()) return true;
+            if (user.status !== 'VERIFIED') return false;
+            const assignedIds = getActiveUserAssignedCourseIds(user);
+            if (assignedIds.length === 0) return false;
+            if (lecture.courseId && lecture.courseId !== 'ALL') {
+                return assignedIds.includes(lecture.courseId);
+            }
+            return true;
+        }
+
         function renderLearningHubPlaylistAndPlayer() {
             const watchedMap = getLearningHubWatchedMap();
-            const filtered = hubAllLectures
+            const activeUser = getActiveUser();
+            const permittedLectures = hubAllLectures
                 .map((item, idx) => ({ item, idx }))
-                .filter(({ item }) => {
-                    if (hubActiveCategoryFilter === 'ALL') return true;
-                    const cat = String(item.category || '').toUpperCase() === 'BANGLA CONTENT' ? 'BANGLA CONTENT' : 'UK CONTENT';
-                    return cat === hubActiveCategoryFilter;
-                });
+                .filter(({ item }) => isLecturePermittedForUser(item, activeUser));
 
-            const totalCount = hubAllLectures.length;
-            const watchedCount = hubAllLectures.filter(l => watchedMap[getLectureStorageKey(l)]).length;
+            if (permittedLectures.length > 0 && !permittedLectures.some(({ idx }) => idx === hubActiveIndex)) {
+                hubActiveIndex = permittedLectures[0].idx;
+            }
+
+            const filtered = permittedLectures.filter(({ item }) => {
+                if (hubActiveCategoryFilter === 'ALL') return true;
+                const cat = String(item.category || '').toUpperCase() === 'BANGLA CONTENT' ? 'BANGLA CONTENT' : 'UK CONTENT';
+                return cat === hubActiveCategoryFilter;
+            });
+
+            const totalCount = permittedLectures.length;
+            const watchedCount = permittedLectures.filter(({ item }) => watchedMap[getLectureStorageKey(item)]).length;
             const pct = totalCount > 0 ? Math.round((watchedCount / totalCount) * 100) : 0;
 
             const pctFill = document.getElementById('hubProgressFill');
@@ -3457,7 +3477,7 @@
                 btn.classList.toggle('active', btn.dataset.cat === hubActiveCategoryFilter);
             });
 
-            const activeLecture = hubAllLectures[hubActiveIndex] || hubAllLectures[0];
+            const activeLecture = permittedLectures.find(({ idx }) => idx === hubActiveIndex)?.item || null;
             const stageTitle = document.getElementById('hubActiveLectureTitle');
             const stageCat = document.getElementById('hubActiveLectureCategory');
             const stageContainer = document.getElementById('hubPlayerStageContainer');
@@ -3480,22 +3500,26 @@
                     stageContainer.innerHTML = buildWatchOnlyPlayerHtml(activeLecture.url);
                     stageContainer.dataset.renderedIdx = String(hubActiveIndex);
                 }
+            } else if (stageContainer) {
+                if (stageTitle) stageTitle.innerText = '🔒 আপনার জন্য কোনো ভিডিও অনুমোদিত নয়';
+                stageContainer.innerHTML = '<div style="padding:26px 14px; text-align:center; color:#fde047; font-size:13px; border:1px dashed rgba(245,158,11,0.45); border-radius:12px;">অ্যাডমিন শুধুমাত্র আপনার জন্য পারমিশন দেওয়া কোর্সের ভিডিও এখানে আনলক করবেন।</div>';
+                stageContainer.dataset.renderedIdx = '';
             }
 
             const playlistEl = document.getElementById('hubPlaylistContainer');
             if (!playlistEl) return;
             if (filtered.length === 0) {
-                playlistEl.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:22px; font-size:13px;">এই ক্যাটাগরিতে এখনও কোনো ভিডিও লেকচার যোগ করা হয়নি।</div>`;
+                playlistEl.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:22px; font-size:13px;">আপনার অনুমোদিত ক্যাটাগরি বা কোর্সে এখনও কোনো ভিডিও লেকচার যোগ করা হয়নি।</div>`;
                 return;
             }
 
-            playlistEl.innerHTML = filtered.map(({ item, idx }) => {
+            playlistEl.innerHTML = filtered.map(({ item, idx }, pos) => {
                 const isActive = idx === hubActiveIndex;
                 const isDone = Boolean(watchedMap[getLectureStorageKey(item)]);
                 const catTag = String(item.category || '').toUpperCase() === 'BANGLA CONTENT' ? '🇧🇩 BANGLA' : '🇬🇧 UK';
                 return `<button type="button" class="hub-lecture-btn ${isActive ? 'active' : ''}" onclick="playLearningHubVideo(${idx})">
                     <div style="min-width:0;">
-                        <div style="font-size:10.5px; color:#94a3b8; font-weight:800; margin-bottom:2px;">#${idx + 1} • ${catTag}</div>
+                        <div style="font-size:10.5px; color:#94a3b8; font-weight:800; margin-bottom:2px;">#${pos + 1} • ${catTag}</div>
                         <div style="font-size:13px; font-weight:800; line-height:1.35;">${escapeHtml(item.name || 'Lecture')}</div>
                     </div>
                     <span class="hub-watch-badge ${isDone ? 'done' : 'play'}">${isDone ? '✓ DONE' : (isActive ? '▶ PLAYING' : '▶ WATCH')}</span>
@@ -3505,6 +3529,10 @@
 
         function playLearningHubVideo(idx) {
             if (idx < 0 || idx >= hubAllLectures.length) return;
+            if (!isLecturePermittedForUser(hubAllLectures[idx], getActiveUser())) {
+                alert('⛔ এই ভিডিওতে আপনার পারমিশন নেই! শুধুমাত্র অ্যাডমিন অনুমোদিত কোর্সের ভিডিও দেখতে পারবেন।');
+                return;
+            }
             hubActiveIndex = idx;
             const stageContainer = document.getElementById('hubPlayerStageContainer');
             if (stageContainer) stageContainer.dataset.renderedIdx = '';
@@ -3512,9 +3540,14 @@
         }
 
         function stepLearningHubVideo(delta) {
-            if (hubAllLectures.length === 0) return;
-            const nextIdx = (hubActiveIndex + delta + hubAllLectures.length) % hubAllLectures.length;
-            playLearningHubVideo(nextIdx);
+            const activeUser = getActiveUser();
+            const permittedIndices = hubAllLectures
+                .map((item, idx) => (isLecturePermittedForUser(item, activeUser) ? idx : -1))
+                .filter(idx => idx >= 0);
+            if (permittedIndices.length === 0) return;
+            const curPos = Math.max(0, permittedIndices.indexOf(hubActiveIndex));
+            const nextPos = (curPos + delta + permittedIndices.length) % permittedIndices.length;
+            playLearningHubVideo(permittedIndices[nextPos]);
         }
 
         function toggleLearningHubWatched() {
@@ -4029,8 +4062,8 @@
         function isUserApprovedForPanel(user) {
             if (!user) return false;
             if (user.isAdminSession || isAdminFreeAccess()) return true;
-            if (user.status === 'VERIFIED') return true;
-            return Array.isArray(user.assignedCourses) && user.assignedCourses.length > 0;
+            if (user.status !== 'VERIFIED') return false;
+            return getActiveUserAssignedCourseIds(user).length > 0;
         }
 
         function getActiveUserAssignedCourseIds(user) {
@@ -4038,11 +4071,15 @@
             if (user.isAdminSession || isAdminFreeAccess()) {
                 return ['ALL_APPROVED_PANEL', ...OFFICIAL_COURSES.map(c => c.id)];
             }
-            const assigned = Array.isArray(user.assignedCourses) ? user.assignedCourses : [];
-            if (user.status === 'VERIFIED' || assigned.length > 0) {
-                return Array.from(new Set(['ALL_APPROVED_PANEL', ...assigned]));
+            if (user.status !== 'VERIFIED') {
+                return [];
             }
-            return [];
+            const assigned = Array.isArray(user.assignedCourses) ? user.assignedCourses : [];
+            return Array.from(new Set(assigned.filter(Boolean)));
+        }
+
+        function denyLockedCourseOpen() {
+            alert('⛔ এই কোর্স/ক্লাসে আপনার পারমিশন নেই! অ্যাডমিন আপনাকে শুধুমাত্র যে কোর্স ও ক্লাসের পারমিশন দিয়েছেন, সেটিই ড্যাশবোর্ডে ওপেন করতে পারবেন।');
         }
 
         async function refreshDashboardApprovalAndPanel() {
@@ -4063,17 +4100,20 @@
         async function renderUserMyCoursesTab() {
             const active = getActiveUser();
             if (!active) return;
-            const approved = isUserApprovedForPanel(active);
+            const isVerified = Boolean(active.status === 'VERIFIED' || active.isAdminSession || isAdminFreeAccess());
             const assignedIds = getActiveUserAssignedCourseIds(active);
             const lockEl = document.getElementById('dashMyCoursesLockNotice');
             const contentEl = document.getElementById('dashMyCoursesContent');
 
-            if (!approved || assignedIds.length === 0) {
+            if (!isVerified || assignedIds.length === 0) {
                 contentEl.style.display = 'none';
                 lockEl.style.display = 'block';
+                const lockMsg = !isVerified
+                    ? '🔒 অ্যাডমিন এখনও আপনার অ্যাকাউন্ট Approve করেননি। অ্যাডমিন Approve এবং আপনার নির্দিষ্ট কোর্স/ক্লাসের পারমিশন দিলে তবেই সেটি ড্যাশবোর্ডে ওপেন করতে পারবেন।'
+                    : '🔒 আপনার অ্যাকাউন্ট অনুমোদিত হয়েছে, কিন্তু অ্যাডমিন এখনও কোনো কোর্স বা ক্লাসের পারমিশন নির্ধারণ করেননি। অ্যাডমিন যে কোর্সের পারমিশন দেবেন শুধুমাত্র সেটিই ওপেন করতে পারবেন।';
                 lockEl.innerHTML = `
-                    <div style="margin-bottom:12px;">🔒 অ্যাডমিন এখনও আপনার অ্যাকাউন্ট Approve করেননি। অ্যাডমিন Approve করলেই আপনি এই প্যানেলে প্রবেশ করে সব Video দেখতে এবং Note ও Document পড়তে ও Download করতে পারবেন। সাহায্যের জন্য কল করুন: <strong>01758871568</strong>।</div>
-                    <button type="button" onclick="refreshDashboardApprovalAndPanel()" class="btn-tbl-sm" style="background:#0284c7; padding:8px 14px; font-size:12.5px;">🔄 অ্যাপ্রুভাল স্ট্যাটাস চেক / রিফ্রেশ করুন</button>
+                    <div style="margin-bottom:12px;">${lockMsg} সাহায্যের জন্য কল করুন: <strong>01758871568</strong>।</div>
+                    <button type="button" onclick="refreshDashboardApprovalAndPanel()" class="btn-tbl-sm" style="background:#0284c7; padding:8px 14px; font-size:12.5px;">🔄 পারমিশন ও স্ট্যাটাস রিফ্রেশ করুন</button>
                 `;
                 return;
             }
@@ -4086,16 +4126,23 @@
             }
 
             const panelEntries = [
-                { id: 'ALL_APPROVED_PANEL', label: '🌐 ALL APPROVED PANEL (Videos & Notes)', icon: '📚' },
+                ...(assignedIds.includes('ALL_APPROVED_PANEL') ? [{ id: 'ALL_APPROVED_PANEL', label: '🌐 GENERAL APPROVED PANEL', icon: '📚' }] : []),
                 ...OFFICIAL_COURSES
-            ].filter(c => assignedIds.includes(c.id));
+            ];
 
             const gridEl = document.getElementById('dashMyCoursesGrid');
             gridEl.innerHTML = panelEntries.map(c => {
+                const isPermitted = assignedIds.includes(c.id);
                 const cnt = dashCourseMaterialsCache.filter(m => m.courseId === c.id).length;
-                const isAct = dashSelectedCourseId === c.id;
-                return `<button type="button" onclick="selectDashCourse('${c.id}')" style="padding:12px 14px; border-radius:12px; border:1.5px solid ${isAct ? '#34d399' : 'rgba(255,255,255,0.16)'}; background:${isAct ? 'linear-gradient(135deg, rgba(16,185,129,0.28), rgba(2,132,199,0.32))' : 'rgba(30,41,59,0.65)'}; color:#fff; text-align:left; cursor:pointer; font-weight:800;">
-                    <div style="font-size:11px; color:#7dd3fc;">${c.icon} ${cnt} Video / Note / Doc</div>
+                const isAct = isPermitted && dashSelectedCourseId === c.id;
+                if (!isPermitted) {
+                    return `<button type="button" onclick="denyLockedCourseOpen()" title="No Admin Permission" style="padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.1); background:rgba(15,23,42,0.55); color:#64748b; text-align:left; cursor:not-allowed; opacity:0.65; font-weight:700;">
+                        <div style="font-size:11px; color:#f87171;">🔒 LOCKED • NO PERMISSION</div>
+                        <div style="font-size:13px; margin-top:2px;">${escapeHtml(c.label)}</div>
+                    </button>`;
+                }
+                return `<button type="button" onclick="selectDashCourse('${c.id}')" style="padding:12px 14px; border-radius:12px; border:1.5px solid ${isAct ? '#34d399' : 'rgba(56,189,248,0.4)'}; background:${isAct ? 'linear-gradient(135deg, rgba(16,185,129,0.28), rgba(2,132,199,0.32))' : 'rgba(30,41,59,0.75)'}; color:#fff; text-align:left; cursor:pointer; font-weight:800;">
+                    <div style="font-size:11px; color:#6ee7b7;">🔓 UNLOCKED • ${cnt} Video / Note / Doc</div>
                     <div style="font-size:13px; margin-top:2px;">${escapeHtml(c.label)}</div>
                 </button>`;
             }).join('');
@@ -4103,11 +4150,11 @@
             const playlistEl = document.getElementById('dashCourseMatPlaylist');
             const items = dashCourseMaterialsCache
                 .map((m, trueIdx) => ({ m, trueIdx }))
-                .filter(({ m }) => m.courseId === dashSelectedCourseId);
+                .filter(({ m }) => m.courseId === dashSelectedCourseId && assignedIds.includes(m.courseId));
             if (items.length === 0) {
-                playlistEl.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:18px; font-size:12.5px;">এই প্যানেলে এখনও কোনো Video, Note বা Document আপলোড করা হয়নি।</div>`;
+                playlistEl.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:18px; font-size:12.5px;">আপনার অনুমোদিত এই কোর্সে এখনও কোনো Video, Note বা Document আপলোড করা হয়নি।</div>`;
                 document.getElementById('dashCourseMatTitle').innerText = 'তালিকা থেকে একটি Video, Note বা Document নির্বাচন করুন';
-                document.getElementById('dashCourseMatViewer').innerHTML = '<div style="padding:28px 14px; text-align:center; color:#94a3b8; font-size:13px; border:1px dashed rgba(255,255,255,0.15); border-radius:12px;">অ্যাডমিন কনটেন্ট আপলোড করলে এখানে দেখতে পাবেন।</div>';
+                document.getElementById('dashCourseMatViewer').innerHTML = '<div style="padding:28px 14px; text-align:center; color:#94a3b8; font-size:13px; border:1px dashed rgba(255,255,255,0.15); border-radius:12px;">অ্যাডমিন এই কোর্সে কনটেন্ট আপলোড করলে এখানে দেখতে পাবেন।</div>';
                 dashSelectedMaterialIdx = -1;
             } else {
                 const validIdxSet = new Set(items.map(it => it.trueIdx));
@@ -4133,6 +4180,11 @@
         }
 
         function selectDashCourse(courseId) {
+            const assignedIds = getActiveUserAssignedCourseIds(getActiveUser());
+            if (!assignedIds.includes(courseId)) {
+                denyLockedCourseOpen();
+                return;
+            }
             dashSelectedCourseId = courseId;
             dashSelectedMaterialIdx = -1;
             renderUserMyCoursesTab();
@@ -4262,7 +4314,12 @@
 
         function openDashCourseMaterial(trueIdx, skipPlaylistHighlight = false) {
             const item = dashCourseMaterialsCache[trueIdx];
-            if (!item) return;
+            const active = getActiveUser();
+            const assignedIds = getActiveUserAssignedCourseIds(active);
+            if (!item || !assignedIds.includes(item.courseId)) {
+                if (!skipPlaylistHighlight) denyLockedCourseOpen();
+                return;
+            }
             dashSelectedMaterialIdx = trueIdx;
             if (!skipPlaylistHighlight) {
                 const btns = document.querySelectorAll('#dashCourseMatPlaylist .hub-lecture-btn');
@@ -4345,18 +4402,24 @@
         async function renderUserClassScheduleTab() {
             const active = getActiveUser();
             if (!active) return;
+            const isAdmin = Boolean(active.isAdminSession || isAdminFreeAccess());
             const assignedIds = getActiveUserAssignedCourseIds(active);
             const tbody = document.getElementById('dashClassScheduleBody');
+
+            if (!isAdmin && (active.status !== 'VERIFIED' || assignedIds.length === 0)) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#fde047; padding:22px; font-weight:700;">🔒 অ্যাডমিন অনুমোদন ও নির্দিষ্ট কোর্সের পারমিশন পেলেই শুধুমাত্র সেই কোর্সের ক্লাস শিডিউল এখানে ওপেন হবে।</td></tr>`;
+                return;
+            }
+
             const schedules = await fetchCloudCollection(CLASS_SCHEDULES_CLOUD_ENDPOINT, CLASS_SCHEDULES_STORAGE_KEY);
             const visible = schedules.filter(s =>
-                s.courseId === 'ALL' ||
+                isAdmin ||
                 assignedIds.includes(s.courseId) ||
-                active.isAdminSession ||
-                isAdminFreeAccess()
+                (s.courseId === 'ALL' && assignedIds.includes('ALL_APPROVED_PANEL'))
             ).reverse();
 
             if (visible.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#94a3b8; padding:20px;">আপনার কোর্সের জন্য এখনও কোনো Online Class Schedule যুক্ত হয়নি।</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#94a3b8; padding:20px;">আপনার অনুমোদিত কোর্সের জন্য এখনও কোনো Online Class Schedule যুক্ত হয়নি।</td></tr>`;
                 return;
             }
             tbody.innerHTML = visible.map((s, idx) => {
@@ -4380,34 +4443,42 @@
         async function renderUserExamPanelTab() {
             const active = getActiveUser();
             if (!active) return;
+            const isAdmin = Boolean(active.isAdminSession || isAdminFreeAccess());
             const assignedIds = getActiveUserAssignedCourseIds(active);
-            const exams = await fetchCloudCollection(EXAMS_CLOUD_ENDPOINT, EXAMS_STORAGE_KEY);
-            const visibleExams = exams
-                .map((ex, trueIdx) => ({ ex, trueIdx }))
-                .filter(({ ex }) => assignedIds.includes(ex.courseId) || active.isAdminSession || isAdminFreeAccess())
-                .reverse();
-
             const examsBody = document.getElementById('dashAvailableExamsBody');
             const selectEl = document.getElementById('dashExamSelect');
-            if (visibleExams.length === 0) {
-                examsBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8; padding:18px;">আপনার কোর্সের জন্য এখনও কোনো পরীক্ষা প্রকাশ করা হয়নি।</td></tr>`;
-                selectEl.innerHTML = `<option value="">-- কোনো পরীক্ষা পাওয়া যায়নি --</option>`;
-            } else {
-                examsBody.innerHTML = visibleExams.map(({ ex, trueIdx }, idx) => `<tr>
-                    <td>${idx + 1}</td>
-                    <td style="font-size:12px; color:#fde047; font-weight:700;">${escapeHtml(getDashboardCourseLabel(ex.courseId))}</td>
-                    <td>
-                        <div><strong>${escapeHtml(ex.title || '')}</strong></div>
-                        <div style="font-size:11px; color:#94a3b8;">${escapeHtml(ex.schedule || 'Open')}</div>
-                    </td>
-                    <td style="font-size:12px;">${escapeHtml(ex.prompt || '')}</td>
-                    <td style="font-weight:800; color:#34d399;">${escapeHtml(ex.maxMarks || 100)}</td>
-                    <td><button type="button" onclick="selectDashExam(${trueIdx})" class="btn-tbl-sm" style="background:#d97706;">📝 Attempt</button></td>
-                </tr>`).join('');
 
-                selectEl.innerHTML = visibleExams.map(({ ex, trueIdx }) =>
-                    `<option value="${trueIdx}">${escapeHtml(getDashboardCourseLabel(ex.courseId))} — ${escapeHtml(ex.title || '')}</option>`
-                ).join('');
+            let visibleExams = [];
+            if (!isAdmin && (active.status !== 'VERIFIED' || assignedIds.length === 0)) {
+                examsBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#fde047; padding:20px; font-weight:700;">🔒 শুধুমাত্র অ্যাডমিন পারমিশন দেওয়া কোর্সের পরীক্ষাই এখানে ওপেন হবে।</td></tr>`;
+                selectEl.innerHTML = `<option value="">-- কোনো অনুমোদিত কোর্স নেই --</option>`;
+            } else {
+                const exams = await fetchCloudCollection(EXAMS_CLOUD_ENDPOINT, EXAMS_STORAGE_KEY);
+                visibleExams = exams
+                    .map((ex, trueIdx) => ({ ex, trueIdx }))
+                    .filter(({ ex }) => isAdmin || assignedIds.includes(ex.courseId))
+                    .reverse();
+
+                if (visibleExams.length === 0) {
+                    examsBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8; padding:18px;">আপনার অনুমোদিত কোর্সের জন্য এখনও কোনো পরীক্ষা প্রকাশ করা হয়নি।</td></tr>`;
+                    selectEl.innerHTML = `<option value="">-- কোনো পরীক্ষা পাওয়া যায়নি --</option>`;
+                } else {
+                    examsBody.innerHTML = visibleExams.map(({ ex, trueIdx }, idx) => `<tr>
+                        <td>${idx + 1}</td>
+                        <td style="font-size:12px; color:#fde047; font-weight:700;">${escapeHtml(getDashboardCourseLabel(ex.courseId))}</td>
+                        <td>
+                            <div><strong>${escapeHtml(ex.title || '')}</strong></div>
+                            <div style="font-size:11px; color:#94a3b8;">${escapeHtml(ex.schedule || 'Open')}</div>
+                        </td>
+                        <td style="font-size:12px;">${escapeHtml(ex.prompt || '')}</td>
+                        <td style="font-weight:800; color:#34d399;">${escapeHtml(ex.maxMarks || 100)}</td>
+                        <td><button type="button" onclick="selectDashExam(${trueIdx})" class="btn-tbl-sm" style="background:#d97706;">📝 Attempt</button></td>
+                    </tr>`).join('');
+
+                    selectEl.innerHTML = visibleExams.map(({ ex, trueIdx }) =>
+                        `<option value="${trueIdx}">${escapeHtml(getDashboardCourseLabel(ex.courseId))} — ${escapeHtml(ex.title || '')}</option>`
+                    ).join('');
+                }
             }
 
             const subs = await fetchCloudCollection(EXAM_SUBMISSIONS_CLOUD_ENDPOINT, EXAM_SUBMISSIONS_STORAGE_KEY);
@@ -4447,6 +4518,12 @@
             const exams = await fetchCloudCollection(EXAMS_CLOUD_ENDPOINT, EXAMS_STORAGE_KEY);
             const exam = exams[examIdx];
             if (!exam) { alert('অনুগ্রহ করে একটি বৈধ পরীক্ষা নির্বাচন করুন।'); return; }
+            const isAdmin = Boolean(active.isAdminSession || isAdminFreeAccess());
+            const assignedIds = getActiveUserAssignedCourseIds(active);
+            if (!isAdmin && (active.status !== 'VERIFIED' || !assignedIds.includes(exam.courseId))) {
+                alert('⛔ এই কোর্সের পরীক্ষায় অংশগ্রহণের পারমিশন আপনার নেই!');
+                return;
+            }
 
             const answer = document.getElementById('dashExamAnswer').value.trim();
             const workLink = document.getElementById('dashExamWorkLink').value.trim();
