@@ -18,7 +18,7 @@ if not exist ".git" (
 )
 
 echo [2/4] Staging updated files...
-git add index.html admin.html deploy.bat
+git add index.html admin.html bdt-content-writing.html deploy.bat
 
 echo [3/4] Committing updates with timestamp...
 for /f "tokens=2 delims==" %%I in ('wmic os get localdatetime /value') do set datetime=%%I
