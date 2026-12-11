@@ -169,6 +169,68 @@
             box-shadow: 0 5px 0 #075985, 0 10px 20px rgba(56, 189, 248, 0.3);
         }
 
+        .btn-amber {
+            background: linear-gradient(180deg, #f59e0b, #d97706);
+            color: #0f172a;
+            box-shadow: 0 5px 0 #78350f, 0 10px 20px rgba(245, 158, 11, 0.35);
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .welcome-video-stage {
+            display: none;
+            margin-top: 26px;
+            background: rgba(9, 13, 22, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 18px;
+            padding: 16px;
+            text-align: left;
+        }
+
+        .welcome-video-stage.active {
+            display: block;
+        }
+
+        .protected-video-frame {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000000;
+            margin-top: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .protected-video-frame iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-top-shield {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 54px;
+            z-index: 5;
+            background: transparent;
+        }
+
+        .video-corner-shield {
+            position: absolute;
+            bottom: 0;
+            right: 46px;
+            width: 118px;
+            height: 46px;
+            z-index: 5;
+            background: transparent;
+        }
+
         @media (max-width: 640px) {
             .welcome-card {
                 padding: 30px 18px;
@@ -198,12 +260,53 @@
                 বাংলা ও ইংরেজি কন্টেন্ট রাইটিং জব, প্র্যাকটিক্যাল প্রজেক্ট এবং অনলাইন আয়ের অফিসিয়াল ওয়ার্কস্পেসে আপনাকে স্বাগতম।
             </p>
             <div class="action-row">
+                <button type="button" onclick="openWelcomeSpeechVideo()" class="btn-action btn-amber">🎬 WELCOME SPEECH ➔</button>
                 <a href="index.html" class="btn-action btn-cyan">🏠 মূল পোর্টালে যান ➔</a>
                 <a href="https://wa.me/8801758871568" target="_blank" rel="noopener noreferrer" class="btn-action btn-green">💬 যোগাযোগ: +8801758871568</a>
+            </div>
+
+            <div class="welcome-video-stage" id="welcomeVideoStage" oncontextmenu="return false;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                    <div style="font-size:15px; font-weight:900; color:#fde047;">🎬 WELCOME SPEECH (Watch Only • No Download)</div>
+                    <button type="button" onclick="closeWelcomeSpeechVideo()" style="background:rgba(239,68,68,0.2); color:#fca5a5; border:1px solid rgba(239,68,68,0.45); padding:5px 11px; border-radius:8px; font-weight:800; font-size:12px; cursor:pointer;">✕ Close</button>
+                </div>
+                <div id="welcomeVideoFrameWrap"></div>
             </div>
         </section>
     </main>
     <script>
+        const WELCOME_SPEECH_URL = "https://youtu.be/LVkgpZRI3B0";
+
+        function getWelcomeEmbedUrl(rawUrl) {
+            const m = String(rawUrl || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+            if (m) {
+                return `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1`;
+            }
+            return rawUrl;
+        }
+
+        function openWelcomeSpeechVideo() {
+            const stage = document.getElementById('welcomeVideoStage');
+            const wrap = document.getElementById('welcomeVideoFrameWrap');
+            const embedSrc = getWelcomeEmbedUrl(WELCOME_SPEECH_URL);
+            wrap.innerHTML = `
+                <div class="protected-video-frame" oncontextmenu="return false;">
+                    <div class="video-top-shield" oncontextmenu="return false;"></div>
+                    <div class="video-corner-shield" oncontextmenu="return false;"></div>
+                    <iframe src="${embedSrc}" title="WELCOME SPEECH" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+            `;
+            stage.classList.add('active');
+            stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function closeWelcomeSpeechVideo() {
+            const stage = document.getElementById('welcomeVideoStage');
+            const wrap = document.getElementById('welcomeVideoFrameWrap');
+            if (wrap) wrap.innerHTML = '';
+            if (stage) stage.classList.remove('active');
+        }
+
         document.addEventListener('contextmenu', e => e.preventDefault());
         document.addEventListener('copy', e => e.preventDefault());
         document.addEventListener('cut', e => e.preventDefault());
