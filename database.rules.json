@@ -11,6 +11,10 @@
         ".read": true,
         ".write": true
       },
+      "course_materials": {
+        ".read": true,
+        ".write": true
+      },
       "payment_history": {
         ".read": true,
         ".write": true
