@@ -554,6 +554,9 @@
                 <button type="button" class="admin-tab-btn" id="tabBtnCourses" onclick="switchAdminTab('courses')">
                     🎓 4 Courses (Videos, Docs &amp; Learners)
                 </button>
+                <button type="button" class="admin-tab-btn" id="tabBtnExamsSchedule" onclick="switchAdminTab('exams')">
+                    📅 Online Class &amp; Exam Panel
+                </button>
                 <button type="button" class="admin-tab-btn" id="tabBtnMdMessages" onclick="switchAdminTab('messages')">
                     ✉️ MD &amp; CEO Messages
                 </button>
@@ -1206,6 +1209,149 @@
                     </table>
                 </div>
             </div>
+
+            <!-- TAB 8: ONLINE CLASS SCHEDULE & EXAM PANEL -->
+            <div id="adminTabExamsSchedule" style="display: none;">
+                <!-- Card 1: Online Class & Schedule -->
+                <div class="admin-video-post-card" style="border-color: rgba(56, 189, 248, 0.4);">
+                    <div class="admin-editor-header">
+                        <div class="admin-editor-title" style="color: #7dd3fc;">
+                            📅 Online Class &amp; Live Schedule (অনলাইন ক্লাস রুটিন ও লাইভ লিংক যোগ করুন)
+                        </div>
+                    </div>
+                    <form onsubmit="saveAdminClassSchedule(event)">
+                        <div class="admin-editor-grid">
+                            <div class="admin-editor-field">
+                                <label>Course (কোর্স নির্বাচন)</label>
+                                <select id="schedCourseId" required>
+                                    <option value="ALL">🌐 All Assigned Learners (সকল কোর্স)</option>
+                                    <option value="USD_POUND_INCOME">1&gt; USD AND POUND INCOME</option>
+                                    <option value="BDT_WRITING_INCOME">2&gt; BDT INCOME BY WRITING CONTENT</option>
+                                    <option value="TRAINING_OTHERS">3&gt; TRAINING OTHERS</option>
+                                    <option value="ONLINE_BUSINESS">4&gt; ONLINE BUSINESS</option>
+                                </select>
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>Class Topic / Title</label>
+                                <input type="text" id="schedTopic" placeholder="e.g. Live Class 01: Client Hunting" required>
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>Date &amp; Time Schedule</label>
+                                <input type="text" id="schedDateTime" placeholder="e.g. Fri &amp; Sun at 8:30 PM" required>
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>Live Class Link (Zoom / Meet URL)</label>
+                                <input type="url" id="schedLiveLink" placeholder="https://meet.google.com/...">
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>Instructor / Note (ঐচ্ছিক)</label>
+                                <input type="text" id="schedNote" placeholder="e.g. Bring laptop &amp; assignment">
+                            </div>
+                        </div>
+                        <div class="admin-editor-actions">
+                            <button type="submit" style="padding: 9px 20px; border-radius: 9px; border: none; background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; font-weight: 800; cursor: pointer;">
+                                ➕ Add Class Schedule
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="admin-table-container" style="margin-bottom: 24px;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Course</th>
+                                <th>Class Topic &amp; Note</th>
+                                <th>Schedule (Date &amp; Time)</th>
+                                <th>Live Class Link</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminScheduleTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Card 2: Publish Exam Question / Test -->
+                <div class="admin-video-post-card" style="border-color: rgba(251, 191, 36, 0.4);">
+                    <div class="admin-editor-header">
+                        <div class="admin-editor-title" style="color: #fde047;">
+                            📝 Exam Panel — কোর্স ভিত্তিক পরীক্ষা তৈরি করুন (Publish Exam)
+                        </div>
+                    </div>
+                    <form onsubmit="saveAdminExam(event)">
+                        <div class="admin-editor-grid">
+                            <div class="admin-editor-field">
+                                <label>Course (কোর্স)</label>
+                                <select id="examCourseId" required>
+                                    <option value="USD_POUND_INCOME">1&gt; USD AND POUND INCOME</option>
+                                    <option value="BDT_WRITING_INCOME">2&gt; BDT INCOME BY WRITING CONTENT</option>
+                                    <option value="TRAINING_OTHERS">3&gt; TRAINING OTHERS</option>
+                                    <option value="ONLINE_BUSINESS">4&gt; ONLINE BUSINESS</option>
+                                </select>
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>Exam Title</label>
+                                <input type="text" id="examTitle" placeholder="e.g. Final Online Exam &amp; Viva" required>
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>Exam Date / Duration</label>
+                                <input type="text" id="examSchedule" placeholder="e.g. Open Now • 45 Mins">
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>Max Marks</label>
+                                <input type="number" id="examMaxMarks" min="1" value="100" required>
+                            </div>
+                            <div class="admin-editor-field" style="grid-column: 1 / -1;">
+                                <label>Exam Question / Assignment Prompt (প্রশ্ন ও নির্দেশনা)</label>
+                                <input type="text" id="examPrompt" placeholder="Write a 500-word SEO article &amp; explain client outreach steps..." required>
+                            </div>
+                        </div>
+                        <div class="admin-editor-actions">
+                            <button type="submit" style="padding: 9px 20px; border-radius: 9px; border: none; background: linear-gradient(135deg, #d97706, #b45309); color: #fff; font-weight: 800; cursor: pointer;">
+                                ➕ Publish Exam
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="admin-table-container" style="margin-bottom: 24px;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Course</th>
+                                <th>Exam Title &amp; Schedule</th>
+                                <th>Question Prompt</th>
+                                <th>Marks</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminExamsTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Card 3: Student Exam Submissions & Grading -->
+                <div style="font-size:14.5px; font-weight:800; color:#6ee7b7; margin-bottom:10px;">
+                    🏆 Submitted Exams &amp; Marks Grading (শিক্ষার্থীদের উত্তরপত্র ও নম্বর প্রদান)
+                </div>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>তারিখ</th>
+                                <th>Learner</th>
+                                <th>Course &amp; Exam</th>
+                                <th>Answer &amp; Link</th>
+                                <th>Score &amp; Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminExamSubmissionsBody"></tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </main>
 
@@ -1218,6 +1364,9 @@
         const WORK_RECEIVED_CLOUD_ENDPOINT = "https://post-facto-approval-default-rtdb.firebaseio.com/massbd_portal/work_received.json";
         const WITHDRAWALS_CLOUD_ENDPOINT = "https://post-facto-approval-default-rtdb.firebaseio.com/massbd_portal/withdrawals.json";
         const COURSE_MATERIALS_CLOUD_ENDPOINT = "https://post-facto-approval-default-rtdb.firebaseio.com/massbd_portal/course_materials.json";
+        const CLASS_SCHEDULES_CLOUD_ENDPOINT = "https://post-facto-approval-default-rtdb.firebaseio.com/massbd_portal/class_schedules.json";
+        const EXAMS_CLOUD_ENDPOINT = "https://post-facto-approval-default-rtdb.firebaseio.com/massbd_portal/exams.json";
+        const EXAM_SUBMISSIONS_CLOUD_ENDPOINT = "https://post-facto-approval-default-rtdb.firebaseio.com/massbd_portal/exam_submissions.json";
         const STUDENT_STORAGE_KEY = "MASSBD_LOGIN_SPREADSHEET";
         const VIDEO_LECTURES_STORAGE_KEY = "MASSBD_VIDEO_LECTURE_BUTTONS";
         const PAYMENT_HISTORY_STORAGE_KEY = "MASSBD_PAYMENT_HISTORY";
@@ -1226,6 +1375,9 @@
         const WORK_RECEIVED_STORAGE_KEY = "MASSBD_WORK_RECEIVED";
         const WITHDRAWALS_STORAGE_KEY = "MASSBD_WITHDRAWALS";
         const COURSE_MATERIALS_STORAGE_KEY = "MASSBD_COURSE_MATERIALS";
+        const CLASS_SCHEDULES_STORAGE_KEY = "MASSBD_CLASS_SCHEDULES";
+        const EXAMS_STORAGE_KEY = "MASSBD_EXAMS";
+        const EXAM_SUBMISSIONS_STORAGE_KEY = "MASSBD_EXAM_SUBMISSIONS";
         const OFFICIAL_COURSES = [
             { id: "USD_POUND_INCOME", label: "1> USD AND POUND INCOME" },
             { id: "BDT_WRITING_INCOME", label: "2> BDT INCOME BY WRITING CONTENT" },
@@ -1293,6 +1445,7 @@
             const withdrawalsPanel = document.getElementById('adminTabWithdrawals');
             const videosPanel = document.getElementById('adminTabVideos');
             const coursesPanel = document.getElementById('adminTabCourses');
+            const examsSchedPanel = document.getElementById('adminTabExamsSchedule');
             const msgPanel = document.getElementById('adminTabMdMessages');
             const tabBtnUsers = document.getElementById('tabBtnUsers');
             const tabBtnPayments = document.getElementById('tabBtnPayments');
@@ -1300,11 +1453,12 @@
             const tabBtnWithdrawals = document.getElementById('tabBtnWithdrawals');
             const tabBtnVideos = document.getElementById('tabBtnVideos');
             const tabBtnCourses = document.getElementById('tabBtnCourses');
+            const tabBtnExamsSchedule = document.getElementById('tabBtnExamsSchedule');
             const tabBtnMsg = document.getElementById('tabBtnMdMessages');
             const addUserBtn = document.getElementById('btnAdminAddUser');
 
-            [usersPanel, paymentsPanel, jobsPanel, withdrawalsPanel, videosPanel, coursesPanel, msgPanel].forEach(p => { if (p) p.style.display = 'none'; });
-            [tabBtnUsers, tabBtnPayments, tabBtnJobs, tabBtnWithdrawals, tabBtnVideos, tabBtnCourses, tabBtnMsg].forEach(b => { if (b) b.classList.remove('active'); });
+            [usersPanel, paymentsPanel, jobsPanel, withdrawalsPanel, videosPanel, coursesPanel, examsSchedPanel, msgPanel].forEach(p => { if (p) p.style.display = 'none'; });
+            [tabBtnUsers, tabBtnPayments, tabBtnJobs, tabBtnWithdrawals, tabBtnVideos, tabBtnCourses, tabBtnExamsSchedule, tabBtnMsg].forEach(b => { if (b) b.classList.remove('active'); });
 
             if (tab === 'videos') {
                 videosPanel.style.display = 'block';
@@ -1316,6 +1470,11 @@
                 tabBtnCourses.classList.add('active');
                 if (addUserBtn) addUserBtn.style.display = 'none';
                 await loadAdminCoursesTab();
+            } else if (tab === 'exams') {
+                examsSchedPanel.style.display = 'block';
+                tabBtnExamsSchedule.classList.add('active');
+                if (addUserBtn) addUserBtn.style.display = 'none';
+                await loadAdminExamsAndScheduleTab();
             } else if (tab === 'payments') {
                 paymentsPanel.style.display = 'block';
                 tabBtnPayments.classList.add('active');
@@ -2685,6 +2844,185 @@
             records[trueIndex].updatedAt = new Date().toLocaleString();
             await syncToCloud(records);
             await loadAdminCoursesTab();
+        }
+
+        // ==========================================
+        // ADMIN: ONLINE CLASS SCHEDULE & EXAM PANEL
+        // ==========================================
+        function fetchCloudClassSchedules() {
+            return fetchCloudCollection(CLASS_SCHEDULES_CLOUD_ENDPOINT, CLASS_SCHEDULES_STORAGE_KEY);
+        }
+        function syncClassSchedulesToCloud(items) {
+            return syncCloudCollection(CLASS_SCHEDULES_CLOUD_ENDPOINT, CLASS_SCHEDULES_STORAGE_KEY, items);
+        }
+        function fetchCloudExams() {
+            return fetchCloudCollection(EXAMS_CLOUD_ENDPOINT, EXAMS_STORAGE_KEY);
+        }
+        function syncExamsToCloud(items) {
+            return syncCloudCollection(EXAMS_CLOUD_ENDPOINT, EXAMS_STORAGE_KEY, items);
+        }
+        function fetchCloudExamSubmissions() {
+            return fetchCloudCollection(EXAM_SUBMISSIONS_CLOUD_ENDPOINT, EXAM_SUBMISSIONS_STORAGE_KEY);
+        }
+        function syncExamSubmissionsToCloud(items) {
+            return syncCloudCollection(EXAM_SUBMISSIONS_CLOUD_ENDPOINT, EXAM_SUBMISSIONS_STORAGE_KEY, items);
+        }
+
+        async function loadAdminExamsAndScheduleTab() {
+            if (!isAdminLoggedIn) return;
+            const schedBody = document.getElementById('adminScheduleTableBody');
+            const schedules = await fetchCloudClassSchedules();
+            if (schedules.length === 0) {
+                schedBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8; padding:18px;">এখনও কোনো Online Class Schedule যোগ করা হয়নি।</td></tr>`;
+            } else {
+                schedBody.innerHTML = schedules.map((s, trueIdx) => ({ s, trueIdx })).reverse().map(({ s, trueIdx }, idx) => {
+                    const courseName = s.courseId === 'ALL' ? '🌐 All Courses' : getCourseLabelById(s.courseId);
+                    const linkHtml = s.liveLink && s.liveLink !== '#'
+                        ? `<a href="${escapeHtml(normalizeExternalUrl(s.liveLink))}" target="_blank" rel="noopener noreferrer" class="btn-tbl-sm" style="background:#0284c7; text-decoration:none;">🔗 Join Link</a>`
+                        : '<span style="color:#94a3b8; font-size:11.5px;">No URL</span>';
+                    return `<tr>
+                        <td>${idx + 1}</td>
+                        <td style="font-size:12px; color:#7dd3fc; font-weight:700;">${escapeHtml(courseName)}</td>
+                        <td>
+                            <div><strong>${escapeHtml(s.topic || '')}</strong></div>
+                            ${s.note ? `<div style="font-size:11.5px; color:#cbd5e1;">${escapeHtml(s.note)}</div>` : ''}
+                        </td>
+                        <td style="font-weight:700; color:#fde047;">${escapeHtml(s.schedule || '')}</td>
+                        <td>${linkHtml}</td>
+                        <td><button type="button" onclick="deleteAdminClassSchedule(${trueIdx})" class="btn-tbl-sm" style="background:#ef4444;">🗑️ Delete</button></td>
+                    </tr>`;
+                }).join('');
+            }
+
+            const examsBody = document.getElementById('adminExamsTableBody');
+            const exams = await fetchCloudExams();
+            if (exams.length === 0) {
+                examsBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8; padding:18px;">এখনও কোনো Exam তৈরি করা হয়নি।</td></tr>`;
+            } else {
+                examsBody.innerHTML = exams.map((ex, trueIdx) => ({ ex, trueIdx })).reverse().map(({ ex, trueIdx }, idx) => `<tr>
+                    <td>${idx + 1}</td>
+                    <td style="font-size:12px; color:#fde047; font-weight:700;">${escapeHtml(getCourseLabelById(ex.courseId))}</td>
+                    <td>
+                        <div><strong>${escapeHtml(ex.title || '')}</strong></div>
+                        <div style="font-size:11px; color:#94a3b8;">${escapeHtml(ex.schedule || 'Open')}</div>
+                    </td>
+                    <td style="max-width:280px; font-size:12px;">${escapeHtml(ex.prompt || '')}</td>
+                    <td style="font-weight:800; color:#34d399;">${escapeHtml(ex.maxMarks || 100)}</td>
+                    <td><button type="button" onclick="deleteAdminExam(${trueIdx})" class="btn-tbl-sm" style="background:#ef4444;">🗑️ Delete</button></td>
+                </tr>`).join('');
+            }
+
+            const subBody = document.getElementById('adminExamSubmissionsBody');
+            const subs = await fetchCloudExamSubmissions();
+            if (subs.length === 0) {
+                subBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#94a3b8; padding:18px;">কোনো শিক্ষার্থীর Exam Submission পাওয়া যায়নি।</td></tr>`;
+            } else {
+                subBody.innerHTML = subs.map((sub, trueIdx) => ({ sub, trueIdx })).reverse().map(({ sub, trueIdx }, idx) => {
+                    const ok = sub.status === 'PASSED' || sub.status === 'GRADED';
+                    return `<tr>
+                        <td>${idx + 1}</td>
+                        <td style="font-size:11px; color:#94a3b8;">${escapeHtml(sub.timestamp || 'N/A')}</td>
+                        <td>
+                            <div><strong>${escapeHtml(sub.userName || 'N/A')}</strong></div>
+                            <div style="font-size:11px; color:#94a3b8;">${escapeHtml(sub.userEmail || '')}</div>
+                        </td>
+                        <td>
+                            <div style="font-size:11px; color:#fde047;">${escapeHtml(getCourseLabelById(sub.courseId))}</div>
+                            <strong>${escapeHtml(sub.examTitle || '')}</strong>
+                        </td>
+                        <td style="max-width:260px;">
+                            <div style="font-size:12px; white-space:pre-wrap;">${escapeHtml(sub.answer || '')}</div>
+                            ${sub.workLink ? `<div style="font-size:11px; color:#38bdf8; word-break:break-all;">🔗 ${escapeHtml(sub.workLink)}</div>` : ''}
+                        </td>
+                        <td>
+                            <input type="text" id="gradeInput_${trueIdx}" class="admin-edit-input" value="${escapeHtml(sub.score || '')}" placeholder="e.g. 85/100" style="width:95px; margin-bottom:4px;">
+                            <div><span class="badge-status ${ok ? 'badge-verified' : 'badge-pending'}">${escapeHtml(sub.status || 'SUBMITTED')}</span></div>
+                        </td>
+                        <td>
+                            <div class="btn-admin-action-group">
+                                <button type="button" onclick="gradeAdminExamSubmission(${trueIdx}, 'PASSED')" class="btn-tbl-sm" style="background:#10b981;">✅ Pass/Save</button>
+                                <button type="button" onclick="deleteAdminExamSubmission(${trueIdx})" class="btn-tbl-sm" style="background:#ef4444;">🗑️ Delete</button>
+                            </div>
+                        </td>
+                    </tr>`;
+                }).join('');
+            }
+        }
+
+        async function saveAdminClassSchedule(e) {
+            e.preventDefault();
+            if (!isAdminLoggedIn) return;
+            const courseId = document.getElementById('schedCourseId').value;
+            const topic = document.getElementById('schedTopic').value.trim();
+            const schedule = document.getElementById('schedDateTime').value.trim();
+            const rawUrl = document.getElementById('schedLiveLink').value.trim();
+            const liveLink = rawUrl ? normalizeExternalUrl(rawUrl) : '#';
+            const note = document.getElementById('schedNote').value.trim();
+
+            const items = await fetchCloudClassSchedules();
+            items.push({ courseId, topic, schedule, liveLink, note, timestamp: new Date().toLocaleString() });
+            await syncClassSchedulesToCloud(items);
+            document.getElementById('schedTopic').value = '';
+            document.getElementById('schedDateTime').value = '';
+            document.getElementById('schedLiveLink').value = '';
+            document.getElementById('schedNote').value = '';
+            await loadAdminExamsAndScheduleTab();
+        }
+
+        async function deleteAdminClassSchedule(trueIndex) {
+            if (!isAdminLoggedIn) return;
+            const items = await fetchCloudClassSchedules();
+            if (!items[trueIndex] || !confirm('ক্লাস শিডিউলটি মুছে ফেলবেন?')) return;
+            items.splice(trueIndex, 1);
+            await syncClassSchedulesToCloud(items);
+            await loadAdminExamsAndScheduleTab();
+        }
+
+        async function saveAdminExam(e) {
+            e.preventDefault();
+            if (!isAdminLoggedIn) return;
+            const courseId = document.getElementById('examCourseId').value;
+            const title = document.getElementById('examTitle').value.trim();
+            const schedule = document.getElementById('examSchedule').value.trim() || 'Open';
+            const maxMarks = Math.max(1, parseInt(document.getElementById('examMaxMarks').value, 10) || 100);
+            const prompt = document.getElementById('examPrompt').value.trim();
+
+            const items = await fetchCloudExams();
+            items.push({ courseId, title, schedule, maxMarks, prompt, timestamp: new Date().toLocaleString() });
+            await syncExamsToCloud(items);
+            document.getElementById('examTitle').value = '';
+            document.getElementById('examSchedule').value = '';
+            document.getElementById('examPrompt').value = '';
+            await loadAdminExamsAndScheduleTab();
+        }
+
+        async function deleteAdminExam(trueIndex) {
+            if (!isAdminLoggedIn) return;
+            const items = await fetchCloudExams();
+            if (!items[trueIndex] || !confirm('পরীক্ষাটি মুছে ফেলবেন?')) return;
+            items.splice(trueIndex, 1);
+            await syncExamsToCloud(items);
+            await loadAdminExamsAndScheduleTab();
+        }
+
+        async function gradeAdminExamSubmission(trueIndex, status) {
+            if (!isAdminLoggedIn) return;
+            const items = await fetchCloudExamSubmissions();
+            if (!items[trueIndex]) return;
+            const scoreVal = document.getElementById(`gradeInput_${trueIndex}`)?.value.trim() || 'Graded';
+            items[trueIndex].score = scoreVal;
+            items[trueIndex].status = status;
+            await syncExamSubmissionsToCloud(items);
+            await loadAdminExamsAndScheduleTab();
+        }
+
+        async function deleteAdminExamSubmission(trueIndex) {
+            if (!isAdminLoggedIn) return;
+            const items = await fetchCloudExamSubmissions();
+            if (!items[trueIndex] || !confirm('এই Exam Submission মুছে ফেলবেন?')) return;
+            items.splice(trueIndex, 1);
+            await syncExamSubmissionsToCloud(items);
+            await loadAdminExamsAndScheduleTab();
         }
 
         // Auto-unlock Admin Panel when Admin Free Access is already active

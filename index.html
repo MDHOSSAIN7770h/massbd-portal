@@ -2375,6 +2375,9 @@
             <!-- Dashboard Action Buttons -->
             <div class="dash-action-bar">
                 <button type="button" class="dash-nav-btn active" id="dashNavProfile" onclick="switchUserDashboardTab('profile')">👤 PROFILE</button>
+                <button type="button" class="dash-nav-btn" id="dashNavMyCourses" onclick="switchUserDashboardTab('mycourses')" style="border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7;">🎓 MY COURSES</button>
+                <button type="button" class="dash-nav-btn" id="dashNavClassSchedule" onclick="switchUserDashboardTab('classschedule')" style="border-color: rgba(56, 189, 248, 0.55); color: #7dd3fc;">📅 ONLINE CLASS &amp; SCHEDULE</button>
+                <button type="button" class="dash-nav-btn" id="dashNavExamPanel" onclick="switchUserDashboardTab('exampanel')" style="border-color: rgba(251, 191, 36, 0.55); color: #fde047;">📝 EXAM PANEL</button>
                 <button type="button" class="dash-nav-btn" id="dashNavJobs" onclick="switchUserDashboardTab('jobs')">📋 JOBS DESCRIPTION</button>
                 <button type="button" class="dash-nav-btn" id="dashNavReceived" onclick="switchUserDashboardTab('received')">💰 PAYMENT RECEIVED &amp; WITHDRAWAL</button>
                 <button type="button" class="dash-nav-btn" id="dashNavHistory" onclick="switchUserDashboardTab('history')">📜 HISTORY (PAYMENT &amp; RECEIVED)</button>
@@ -2934,6 +2937,108 @@
                     </div>
                 </div>
             </div>
+
+            <!-- TAB 6: MY ASSIGNED COURSES (VIDEOS & DOC FILES - WATCH/READ ONLY) -->
+            <div id="dashTabMyCourses" class="dash-section-card" style="display:none;">
+                <div style="font-size: 17px; font-weight: 800; color: #6ee7b7; margin-bottom: 6px;">🎓 MY ASSIGNED COURSES (আমার কোর্স, ভিডিও ও ডকুমেন্ট)</div>
+                <div style="font-size: 12.5px; color: #94a3b8; margin-bottom: 14px;">অ্যাডমিন শুধুমাত্র আপনার জন্য যে কোর্সগুলো বরাদ্দ করেছেন, সেগুলোর Video Lecture ও Doc File এখানে দেখতে পারবেন।</div>
+                <div id="dashMyCoursesLockNotice" style="display:none; padding:16px; border-radius:12px; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.45); color:#fde047; font-size:13.5px; font-weight:700;"></div>
+                <div id="dashMyCoursesContent" style="display:none;">
+                    <div id="dashMyCoursesGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-bottom:16px;"></div>
+                    <div class="learning-hub-grid">
+                        <div class="learning-hub-stage" oncontextmenu="return false;">
+                            <div id="dashCourseMatTitle" style="font-size:15px; font-weight:900; color:#ffffff;">তালিকা থেকে একটি Video বা Doc নির্বাচন করুন</div>
+                            <div id="dashCourseMatViewer" style="margin-top:8px;">
+                                <div style="padding:28px 14px; text-align:center; color:#94a3b8; font-size:13px; border:1px dashed rgba(255,255,255,0.15); border-radius:12px;">ডান পাশের তালিকা থেকে লেকচার বা ডকুমেন্ট সিলেক্ট করুন।</div>
+                            </div>
+                        </div>
+                        <div class="learning-hub-playlist" id="dashCourseMatPlaylist"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 7: ONLINE CLASS & SCHEDULE -->
+            <div id="dashTabClassSchedule" class="dash-section-card" style="display:none;">
+                <div style="font-size: 17px; font-weight: 800; color: #7dd3fc; margin-bottom: 6px;">📅 ONLINE CLASS &amp; LIVE SCHEDULE (অনলাইন ক্লাস রুটিন)</div>
+                <div style="font-size: 12.5px; color: #94a3b8; margin-bottom: 14px;">আপনার নির্ধারিত কোর্সের লাইভ ক্লাসের সময়সূচি ও ক্লাস জয়েন লিংক।</div>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Course</th>
+                                <th>Class Topic &amp; Note</th>
+                                <th>Date &amp; Time Schedule</th>
+                                <th>Live Class</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashClassScheduleBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 8: EXAM PANEL -->
+            <div id="dashTabExamPanel" class="dash-section-card" style="display:none;">
+                <div style="font-size: 17px; font-weight: 800; color: #fde047; margin-bottom: 6px;">📝 EXAM PANEL (অনলাইন পরীক্ষা ও রেজাল্ট)</div>
+                <div style="font-size: 12.5px; color: #94a3b8; margin-bottom: 14px;">আপনার কোর্সের চলমান পরীক্ষাগুলোতে উত্তর সাবমিট করুন এবং ফলাফল দেখুন।</div>
+
+                <div class="admin-table-container" style="margin-bottom: 16px;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Course</th>
+                                <th>Exam Title &amp; Duration</th>
+                                <th>Question / Task</th>
+                                <th>Marks</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashAvailableExamsBody"></tbody>
+                    </table>
+                </div>
+
+                <div style="background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 14px; padding: 16px; margin-bottom: 18px;">
+                    <div style="font-size: 14.5px; font-weight: 800; color: #fde047; margin-bottom: 10px;">📤 Submit Exam Answer (পরীক্ষার উত্তর জমা দিন)</div>
+                    <form onsubmit="submitUserExamAnswer(event)">
+                        <div class="form-grid-two">
+                            <div class="portal-form-group">
+                                <label class="portal-label">পরীক্ষা নির্বাচন করুন (SELECT EXAM)</label>
+                                <select id="dashExamSelect" class="portal-input" style="background:#0f172a;" required></select>
+                            </div>
+                            <div class="portal-form-group">
+                                <label class="portal-label">প্রজেক্ট / ডকুমেন্ট লিংক (ঐচ্ছিক)</label>
+                                <input type="url" id="dashExamWorkLink" class="portal-input" placeholder="https://docs.google.com/...">
+                            </div>
+                            <div class="portal-form-group form-grid-full">
+                                <label class="portal-label">আপনার উত্তর / বিস্তারিত (YOUR EXAM ANSWER)</label>
+                                <textarea id="dashExamAnswer" class="portal-input" rows="3" placeholder="এখানে আপনার পরীক্ষার উত্তর লিখুন..." required></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="portal-btn-primary" style="background: linear-gradient(135deg, #d97706, #b45309);">📤 Submit Exam Answer</button>
+                    </form>
+                    <div class="status-notice-box status-notice-approved" id="dashExamSubmitNotice" style="display:none; margin-top:12px;">
+                        <div class="status-notice-title" style="color:#34d399;">✅ আপনার পরীক্ষার উত্তর সফলভাবে জমা হয়েছে!</div>
+                    </div>
+                </div>
+
+                <div style="font-size: 14px; font-weight: 800; color: #6ee7b7; margin-bottom: 8px;">🏆 My Exam Results &amp; History (শুধুমাত্র আপনার রেজাল্ট)</div>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>তারিখ</th>
+                                <th>Course &amp; Exam</th>
+                                <th>Answer</th>
+                                <th>Score</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashMyExamResultsBody"></tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -2946,6 +3051,10 @@
         const USER_JOBS_CLOUD_ENDPOINT = "https://post-facto-approval-default-rtdb.firebaseio.com/massbd_portal/user_jobs.json";
         const WORK_RECEIVED_CLOUD_ENDPOINT = "https://post-facto-approval-default-rtdb.firebaseio.com/massbd_portal/work_received.json";
         const WITHDRAWALS_CLOUD_ENDPOINT = "https://post-facto-approval-default-rtdb.firebaseio.com/massbd_portal/withdrawals.json";
+        const COURSE_MATERIALS_CLOUD_ENDPOINT = "https://post-facto-approval-default-rtdb.firebaseio.com/massbd_portal/course_materials.json";
+        const CLASS_SCHEDULES_CLOUD_ENDPOINT = "https://post-facto-approval-default-rtdb.firebaseio.com/massbd_portal/class_schedules.json";
+        const EXAMS_CLOUD_ENDPOINT = "https://post-facto-approval-default-rtdb.firebaseio.com/massbd_portal/exams.json";
+        const EXAM_SUBMISSIONS_CLOUD_ENDPOINT = "https://post-facto-approval-default-rtdb.firebaseio.com/massbd_portal/exam_submissions.json";
         const STUDENT_STORAGE_KEY = "MASSBD_LOGIN_SPREADSHEET";
         const VIDEO_LECTURES_STORAGE_KEY = "MASSBD_VIDEO_LECTURE_BUTTONS";
         const PAYMENT_HISTORY_STORAGE_KEY = "MASSBD_PAYMENT_HISTORY";
@@ -2953,6 +3062,16 @@
         const USER_JOBS_STORAGE_KEY = "MASSBD_USER_JOBS";
         const WORK_RECEIVED_STORAGE_KEY = "MASSBD_WORK_RECEIVED";
         const WITHDRAWALS_STORAGE_KEY = "MASSBD_WITHDRAWALS";
+        const COURSE_MATERIALS_STORAGE_KEY = "MASSBD_COURSE_MATERIALS";
+        const CLASS_SCHEDULES_STORAGE_KEY = "MASSBD_CLASS_SCHEDULES";
+        const EXAMS_STORAGE_KEY = "MASSBD_EXAMS";
+        const EXAM_SUBMISSIONS_STORAGE_KEY = "MASSBD_EXAM_SUBMISSIONS";
+        const OFFICIAL_COURSES = [
+            { id: "USD_POUND_INCOME", label: "1> USD AND POUND INCOME", icon: "💵" },
+            { id: "BDT_WRITING_INCOME", label: "2> BDT INCOME BY WRITING CONTENT", icon: "✍️" },
+            { id: "TRAINING_OTHERS", label: "3> TRAINING OTHERS", icon: "🎓" },
+            { id: "ONLINE_BUSINESS", label: "4> ONLINE BUSINESS", icon: "🌐" }
+        ];
         const VIDEO_LECTURES_URL = "https://sites.google.com/view/usdpoound-income/video-lecture";
         const ACTIVE_USER_KEY = "MASSBD_ACTIVE_USER";
         const ADMIN_FREE_ACCESS_KEY = "MASSBD_ADMIN_FREE_ACCESS";
@@ -3839,15 +3958,23 @@
             document.getElementById('dashJobSubmitNotice').style.display = 'none';
             document.getElementById('dashRecvNotice').style.display = 'none';
             document.getElementById('dashWithdrawNotice').style.display = 'none';
+            const examNoticeEl = document.getElementById('dashExamSubmitNotice');
+            if (examNoticeEl) examNoticeEl.style.display = 'none';
             renderUserSentMdMessages();
             renderUserJobsTab();
             renderUserReceivedAndWithdrawalsTab();
             renderUserHistoryTab();
+            renderUserMyCoursesTab();
+            renderUserClassScheduleTab();
+            renderUserExamPanelTab();
         }
 
         function switchUserDashboardTab(tab) {
             const tabs = {
                 profile: { panel: 'dashTabProfile', btn: 'dashNavProfile' },
+                mycourses: { panel: 'dashTabMyCourses', btn: 'dashNavMyCourses' },
+                classschedule: { panel: 'dashTabClassSchedule', btn: 'dashNavClassSchedule' },
+                exampanel: { panel: 'dashTabExamPanel', btn: 'dashNavExamPanel' },
                 jobs: { panel: 'dashTabJobs', btn: 'dashNavJobs' },
                 received: { panel: 'dashTabReceived', btn: 'dashNavReceived' },
                 history: { panel: 'dashTabHistory', btn: 'dashNavHistory' },
@@ -3868,6 +3995,240 @@
             if (tab === 'jobs') renderUserJobsTab();
             if (tab === 'received') renderUserReceivedAndWithdrawalsTab();
             if (tab === 'history') renderUserHistoryTab();
+            if (tab === 'mycourses') renderUserMyCoursesTab();
+            if (tab === 'classschedule') renderUserClassScheduleTab();
+            if (tab === 'exampanel') renderUserExamPanelTab();
+        }
+
+        // ==========================================
+        // DASHBOARD: MY COURSES, ONLINE CLASS SCHEDULE & EXAM PANEL (PER USER)
+        // ==========================================
+        let dashCourseMaterialsCache = [];
+        let dashSelectedCourseId = '';
+
+        function getDashboardCourseLabel(courseId) {
+            const found = OFFICIAL_COURSES.find(c => c.id === courseId);
+            return found ? found.label : courseId;
+        }
+
+        function getActiveUserAssignedCourseIds(user) {
+            if (!user) return [];
+            if (user.isAdminSession || isAdminFreeAccess()) return OFFICIAL_COURSES.map(c => c.id);
+            return Array.isArray(user.assignedCourses) ? user.assignedCourses : [];
+        }
+
+        async function renderUserMyCoursesTab() {
+            const active = getActiveUser();
+            if (!active) return;
+            const assignedIds = getActiveUserAssignedCourseIds(active);
+            const lockEl = document.getElementById('dashMyCoursesLockNotice');
+            const contentEl = document.getElementById('dashMyCoursesContent');
+
+            if (assignedIds.length === 0) {
+                contentEl.style.display = 'none';
+                lockEl.style.display = 'block';
+                lockEl.innerHTML = '🔒 অ্যাডমিন এখনও আপনার অ্যাকাউন্টে কোনো কোর্স অ্যাসাইন করেননি। কোর্স এক্সেস পেতে অনুগ্রহ করে অপেক্ষা করুন অথবা কল করুন: <strong>01758871568</strong>।';
+                return;
+            }
+
+            lockEl.style.display = 'none';
+            contentEl.style.display = 'block';
+            dashCourseMaterialsCache = await fetchCloudCollection(COURSE_MATERIALS_CLOUD_ENDPOINT, COURSE_MATERIALS_STORAGE_KEY);
+            if (!dashSelectedCourseId || !assignedIds.includes(dashSelectedCourseId)) {
+                dashSelectedCourseId = assignedIds[0];
+            }
+
+            const gridEl = document.getElementById('dashMyCoursesGrid');
+            gridEl.innerHTML = OFFICIAL_COURSES
+                .filter(c => assignedIds.includes(c.id))
+                .map(c => {
+                    const cnt = dashCourseMaterialsCache.filter(m => m.courseId === c.id).length;
+                    const isAct = dashSelectedCourseId === c.id;
+                    return `<button type="button" onclick="selectDashCourse('${c.id}')" style="padding:12px 14px; border-radius:12px; border:1.5px solid ${isAct ? '#34d399' : 'rgba(255,255,255,0.16)'}; background:${isAct ? 'linear-gradient(135deg, rgba(16,185,129,0.28), rgba(2,132,199,0.32))' : 'rgba(30,41,59,0.65)'}; color:#fff; text-align:left; cursor:pointer; font-weight:800;">
+                        <div style="font-size:11px; color:#7dd3fc;">${c.icon} ${cnt} Video / Doc</div>
+                        <div style="font-size:13px; margin-top:2px;">${escapeHtml(c.label)}</div>
+                    </button>`;
+                }).join('');
+
+            const playlistEl = document.getElementById('dashCourseMatPlaylist');
+            const items = dashCourseMaterialsCache
+                .map((m, trueIdx) => ({ m, trueIdx }))
+                .filter(({ m }) => m.courseId === dashSelectedCourseId);
+            if (items.length === 0) {
+                playlistEl.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:18px; font-size:12.5px;">এই কোর্সে এখনও কোনো Video বা Doc File যুক্ত হয়নি।</div>`;
+            } else {
+                playlistEl.innerHTML = items.map(({ m, trueIdx }, idx) => {
+                    const isDoc = m.materialType === 'DOC';
+                    return `<button type="button" class="hub-lecture-btn" onclick="openDashCourseMaterial(${trueIdx})">
+                        <div>
+                            <div style="font-size:10.5px; color:${isDoc ? '#fde047' : '#7dd3fc'}; font-weight:800;">#${idx + 1} • ${isDoc ? '📄 DOC FILE' : '🎬 VIDEO'}</div>
+                            <div style="font-size:13px; font-weight:800;">${escapeHtml(m.title || 'Lesson')}</div>
+                        </div>
+                        <span class="hub-watch-badge play">${isDoc ? 'READ' : 'WATCH'}</span>
+                    </button>`;
+                }).join('');
+            }
+        }
+
+        function selectDashCourse(courseId) {
+            dashSelectedCourseId = courseId;
+            renderUserMyCoursesTab();
+        }
+
+        function openDashCourseMaterial(trueIdx) {
+            const item = dashCourseMaterialsCache[trueIdx];
+            if (!item) return;
+            const titleEl = document.getElementById('dashCourseMatTitle');
+            const viewerEl = document.getElementById('dashCourseMatViewer');
+            const isDoc = item.materialType === 'DOC';
+            titleEl.innerText = `${isDoc ? '📄' : '🎬'} ${item.title || 'Material'}`;
+
+            let html = '';
+            if (isDoc) {
+                if (item.fileDataUrl && item.fileDataUrl.startsWith('data:image/')) {
+                    html += `<img src="${escapeHtml(item.fileDataUrl)}" alt="Document" style="width:100%; border-radius:12px; pointer-events:none;">`;
+                } else if (item.fileDataUrl) {
+                    html += `<iframe src="${escapeHtml(item.fileDataUrl)}#toolbar=0&navpanes=0" style="width:100%; height:360px; border:none; border-radius:12px; background:#fff;" title="Document"></iframe>`;
+                } else if (item.url && item.url !== '#') {
+                    const docSrc = item.url.replace(/\/edit.*$/i, '/preview').replace(/\/view.*$/i, '/preview');
+                    html += `<iframe src="${escapeHtml(docSrc)}" style="width:100%; height:360px; border:none; border-radius:12px; background:#fff;" title="Document"></iframe>`;
+                }
+            } else if (item.url && item.url !== '#') {
+                html += buildWatchOnlyPlayerHtml(item.url);
+            }
+            if (item.note) {
+                html += `<div style="margin-top:10px; padding:12px; border-radius:10px; background:rgba(15,23,42,0.9); border:1px solid rgba(251,191,36,0.3); font-size:13.5px; color:#e2e8f0; white-space:pre-wrap;">${escapeHtml(item.note)}</div>`;
+            }
+            viewerEl.innerHTML = html || '<div style="padding:20px; color:#94a3b8;">কোনো প্রিভিউ পাওয়া যায়নি।</div>';
+        }
+
+        async function renderUserClassScheduleTab() {
+            const active = getActiveUser();
+            if (!active) return;
+            const assignedIds = getActiveUserAssignedCourseIds(active);
+            const tbody = document.getElementById('dashClassScheduleBody');
+            const schedules = await fetchCloudCollection(CLASS_SCHEDULES_CLOUD_ENDPOINT, CLASS_SCHEDULES_STORAGE_KEY);
+            const visible = schedules.filter(s =>
+                s.courseId === 'ALL' ||
+                assignedIds.includes(s.courseId) ||
+                active.isAdminSession ||
+                isAdminFreeAccess()
+            ).reverse();
+
+            if (visible.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#94a3b8; padding:20px;">আপনার কোর্সের জন্য এখনও কোনো Online Class Schedule যুক্ত হয়নি।</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = visible.map((s, idx) => {
+                const courseLabel = s.courseId === 'ALL' ? '🌐 All Courses' : getDashboardCourseLabel(s.courseId);
+                const btnHtml = s.liveLink && s.liveLink !== '#'
+                    ? `<a href="${escapeHtml(normalizeExternalUrl(s.liveLink))}" target="_blank" rel="noopener noreferrer" class="btn-tbl-sm" style="background:#0284c7; text-decoration:none;">🔗 Join Live Class</a>`
+                    : '<span style="color:#94a3b8; font-size:11.5px;">Schedule Only</span>';
+                return `<tr>
+                    <td>${idx + 1}</td>
+                    <td style="font-size:12px; color:#7dd3fc; font-weight:700;">${escapeHtml(courseLabel)}</td>
+                    <td>
+                        <div><strong>${escapeHtml(s.topic || '')}</strong></div>
+                        ${s.note ? `<div style="font-size:11.5px; color:#cbd5e1;">${escapeHtml(s.note)}</div>` : ''}
+                    </td>
+                    <td style="font-weight:700; color:#fde047;">${escapeHtml(s.schedule || '')}</td>
+                    <td>${btnHtml}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        async function renderUserExamPanelTab() {
+            const active = getActiveUser();
+            if (!active) return;
+            const assignedIds = getActiveUserAssignedCourseIds(active);
+            const exams = await fetchCloudCollection(EXAMS_CLOUD_ENDPOINT, EXAMS_STORAGE_KEY);
+            const visibleExams = exams
+                .map((ex, trueIdx) => ({ ex, trueIdx }))
+                .filter(({ ex }) => assignedIds.includes(ex.courseId) || active.isAdminSession || isAdminFreeAccess())
+                .reverse();
+
+            const examsBody = document.getElementById('dashAvailableExamsBody');
+            const selectEl = document.getElementById('dashExamSelect');
+            if (visibleExams.length === 0) {
+                examsBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8; padding:18px;">আপনার কোর্সের জন্য এখনও কোনো পরীক্ষা প্রকাশ করা হয়নি।</td></tr>`;
+                selectEl.innerHTML = `<option value="">-- কোনো পরীক্ষা পাওয়া যায়নি --</option>`;
+            } else {
+                examsBody.innerHTML = visibleExams.map(({ ex, trueIdx }, idx) => `<tr>
+                    <td>${idx + 1}</td>
+                    <td style="font-size:12px; color:#fde047; font-weight:700;">${escapeHtml(getDashboardCourseLabel(ex.courseId))}</td>
+                    <td>
+                        <div><strong>${escapeHtml(ex.title || '')}</strong></div>
+                        <div style="font-size:11px; color:#94a3b8;">${escapeHtml(ex.schedule || 'Open')}</div>
+                    </td>
+                    <td style="font-size:12px;">${escapeHtml(ex.prompt || '')}</td>
+                    <td style="font-weight:800; color:#34d399;">${escapeHtml(ex.maxMarks || 100)}</td>
+                    <td><button type="button" onclick="selectDashExam(${trueIdx})" class="btn-tbl-sm" style="background:#d97706;">📝 Attempt</button></td>
+                </tr>`).join('');
+
+                selectEl.innerHTML = visibleExams.map(({ ex, trueIdx }) =>
+                    `<option value="${trueIdx}">${escapeHtml(getDashboardCourseLabel(ex.courseId))} — ${escapeHtml(ex.title || '')}</option>`
+                ).join('');
+            }
+
+            const subs = await fetchCloudCollection(EXAM_SUBMISSIONS_CLOUD_ENDPOINT, EXAM_SUBMISSIONS_STORAGE_KEY);
+            const mySubs = subs.filter(s => doesRecordBelongToUser(s, active)).reverse();
+            const resBody = document.getElementById('dashMyExamResultsBody');
+            if (mySubs.length === 0) {
+                resBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8; padding:18px;">আপনি এখনও কোনো পরীক্ষা সাবমিট করেননি।</td></tr>`;
+            } else {
+                resBody.innerHTML = mySubs.map((s, idx) => {
+                    const ok = s.status === 'PASSED' || s.status === 'GRADED';
+                    return `<tr>
+                        <td>${idx + 1}</td>
+                        <td style="font-size:11px; color:#94a3b8;">${escapeHtml(s.timestamp || 'N/A')}</td>
+                        <td>
+                            <div style="font-size:11px; color:#fde047;">${escapeHtml(getDashboardCourseLabel(s.courseId))}</div>
+                            <strong>${escapeHtml(s.examTitle || '')}</strong>
+                        </td>
+                        <td style="font-size:12px; max-width:240px;">${escapeHtml(s.answer || '')}</td>
+                        <td style="font-weight:800; color:#34d399;">${escapeHtml(s.score || 'Pending')}</td>
+                        <td><span class="badge-status ${ok ? 'badge-verified' : 'badge-pending'}">${escapeHtml(s.status || 'SUBMITTED')}</span></td>
+                    </tr>`;
+                }).join('');
+            }
+        }
+
+        function selectDashExam(trueIdx) {
+            const selectEl = document.getElementById('dashExamSelect');
+            if (selectEl) selectEl.value = String(trueIdx);
+            document.getElementById('dashExamAnswer')?.focus();
+        }
+
+        async function submitUserExamAnswer(e) {
+            e.preventDefault();
+            const active = getActiveUser();
+            if (!active) return;
+            const examIdx = parseInt(document.getElementById('dashExamSelect').value, 10);
+            const exams = await fetchCloudCollection(EXAMS_CLOUD_ENDPOINT, EXAMS_STORAGE_KEY);
+            const exam = exams[examIdx];
+            if (!exam) { alert('অনুগ্রহ করে একটি বৈধ পরীক্ষা নির্বাচন করুন।'); return; }
+
+            const answer = document.getElementById('dashExamAnswer').value.trim();
+            const workLink = document.getElementById('dashExamWorkLink').value.trim();
+
+            const subs = await fetchCloudCollection(EXAM_SUBMISSIONS_CLOUD_ENDPOINT, EXAM_SUBMISSIONS_STORAGE_KEY);
+            subs.push({
+                userName: getDisplayName(active),
+                userEmail: active.email || '',
+                userPhone: active.phone || '',
+                courseId: exam.courseId,
+                examTitle: exam.title || '',
+                answer,
+                workLink,
+                score: 'Pending Review',
+                status: 'SUBMITTED',
+                timestamp: new Date().toLocaleString()
+            });
+            await syncCloudCollection(EXAM_SUBMISSIONS_CLOUD_ENDPOINT, EXAM_SUBMISSIONS_STORAGE_KEY, subs);
+            document.getElementById('dashExamAnswer').value = '';
+            document.getElementById('dashExamWorkLink').value = '';
+            document.getElementById('dashExamSubmitNotice').style.display = 'block';
+            await renderUserExamPanelTab();
         }
 
         function resizeImageToStampDataUrl(file) {
