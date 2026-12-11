@@ -414,11 +414,36 @@
                 padding: 11px 14px;
                 font-size: 14px;
             }
-            .doc-protected-frame {
-                height: 280px;
+            .materials-viewer-box {
+                padding: 12px;
+            }
+            .doc-protected-frame,
+            #viewerMaterialBody iframe {
+                height: 280px !important;
             }
             .materials-list-box {
                 max-height: 300px;
+            }
+            .portal-input {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand {
+                font-size: 19px;
+            }
+            .course-tabs-grid {
+                grid-template-columns: 1fr;
+            }
+            .topbar-inner > div {
+                width: 100%;
+            }
+            .course-hub-header h2 {
+                font-size: 17px;
+            }
+            .welcome-video-stage {
+                padding: 12px;
             }
         }
     </style>

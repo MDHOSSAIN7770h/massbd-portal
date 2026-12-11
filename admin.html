@@ -36,6 +36,8 @@
             background: var(--bg-gradient);
             color: var(--text-primary);
             min-height: 100vh;
+            width: 100%;
+            overflow-x: hidden;
             display: flex;
             flex-direction: column;
         }
@@ -354,7 +356,10 @@
         }
 
         .admin-table-container {
+            width: 100%;
+            max-width: 100%;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
             border-radius: 14px;
             border: 1px solid rgba(255, 255, 255, 0.12);
             background: rgba(9, 13, 22, 0.65);
@@ -362,6 +367,7 @@
 
         .admin-table {
             width: 100%;
+            min-width: 680px;
             border-collapse: collapse;
             text-align: left;
             font-size: 13px;
@@ -444,15 +450,80 @@
 
         @media (max-width: 768px) {
             .admin-topbar {
-                padding: 12px 16px;
+                padding: 12px 14px;
+                gap: 10px;
+            }
+            .admin-brand-title {
+                font-size: 15px;
+            }
+            .admin-brand-sub {
+                font-size: 11px;
             }
             .admin-main-shell {
-                padding: 0 12px 32px;
-                margin: 16px auto;
+                padding: 0 10px 30px;
+                margin: 14px auto;
             }
             .admin-card-container {
-                padding: 18px 14px;
+                padding: 16px 12px;
+                border-radius: 16px;
+            }
+            .admin-auth-box {
+                margin: 20px auto;
+                padding: 24px 18px;
                 border-radius: 18px;
+            }
+            .admin-subnav {
+                gap: 8px;
+            }
+            .admin-tab-btn {
+                flex: 1 1 calc(50% - 8px);
+                text-align: center;
+                padding: 9px 10px;
+                font-size: 12px;
+            }
+            .admin-editor-grid {
+                grid-template-columns: 1fr;
+            }
+            .admin-video-post-card, .admin-user-editor {
+                padding: 14px 12px;
+            }
+            .admin-editor-actions {
+                flex-wrap: wrap;
+                justify-content: stretch;
+            }
+            .admin-editor-actions > button {
+                flex: 1 1 auto;
+            }
+            .portal-input,
+            .admin-search-input,
+            .admin-editor-field input,
+            .admin-editor-field select,
+            .admin-editor-field textarea {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .btn-back-home {
+                width: 100%;
+                justify-content: center;
+            }
+            .admin-stat-row {
+                grid-template-columns: 1fr;
+            }
+            .admin-tab-btn {
+                flex: 1 1 100%;
+            }
+            #adminPortalsPanel > div:nth-child(2) {
+                grid-template-columns: 1fr !important;
+            }
+            .admin-toolbar-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .admin-search-input {
+                min-width: 0;
+                width: 100%;
             }
         }
     </style>

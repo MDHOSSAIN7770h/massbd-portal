@@ -1363,8 +1363,12 @@
         }
 
         .admin-table-container {
+            width: 100%;
+            max-width: 100%;
             max-height: 420px;
+            overflow-x: auto;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
             margin-top: 14px;
             border: 1px solid var(--border-panel);
             border-radius: 14px;
@@ -1898,8 +1902,108 @@
             .form-grid-two {
                 grid-template-columns: 1fr;
             }
+            .portal-modal-overlay {
+                padding: 12px 10px;
+                align-items: flex-start;
+            }
             .portal-modal-box {
                 padding: 20px 14px;
+                border-radius: 18px;
+                margin: 0 auto 20px;
+            }
+            .modal-close-cross {
+                top: 12px;
+                right: 12px;
+                width: 34px;
+                height: 34px;
+                font-size: 16px;
+            }
+            .modal-heading {
+                font-size: 19px;
+                padding-right: 38px;
+            }
+            .dash-header-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                padding: 16px;
+            }
+            .stamp-photo-box {
+                width: 64px;
+                height: 78px;
+            }
+            .dash-action-bar {
+                gap: 8px;
+            }
+            .dash-nav-btn {
+                flex: 1 1 calc(50% - 8px);
+                justify-content: center;
+                text-align: center;
+                padding: 9px 10px;
+                font-size: 11.5px;
+            }
+            .dash-section-card {
+                padding: 15px 12px;
+                border-radius: 14px;
+            }
+            .user-screen-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                padding: 14px 16px;
+            }
+            .user-screen-name {
+                font-size: 18px;
+            }
+            .learning-hub-topbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .learning-hub-stage {
+                padding: 10px;
+            }
+            #dashCourseMatViewer iframe {
+                height: 280px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-program-tagline {
+                font-size: 12px;
+                letter-spacing: 0.4px;
+            }
+            .btn-header-pay, .btn-header-login, .btn-header-admin {
+                flex: 1 1 auto;
+                justify-content: center;
+            }
+            .dash-nav-btn {
+                flex: 1 1 100%;
+            }
+            .admin-stat-row, .dash-reading-grid {
+                grid-template-columns: 1fr;
+            }
+            #dashMyCoursesGrid {
+                grid-template-columns: 1fr !important;
+            }
+            .btn-stack-action {
+                padding: 12px 14px;
+                font-size: 14px;
+            }
+            .btn-3d-pill {
+                width: 100%;
+                justify-content: center;
+                font-size: 14.5px;
+                padding: 11px 14px;
+            }
+            .course-index-wrap {
+                padding: 16px 12px;
+            }
+            .status-notice-box {
+                padding: 14px;
+            }
+            .portal-input {
+                font-size: 16px;
+                padding: 11px 13px;
             }
         }
 
