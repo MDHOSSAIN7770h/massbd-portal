@@ -4,10 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MASSBD.ORG | Student Portal & Financial Cloud Suite</title>
-    <!-- Google Fonts -->
+    <!-- Google Fonts (Non-Blocking for Instant First Paint) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="dns-prefetch" href="https://www.youtube-nocookie.com">
+    <link rel="dns-prefetch" href="https://massbd-portal-9f88d-default-rtdb.asia-southeast1.firebasedatabase.app">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
     
     <style>
         :root {
@@ -74,7 +77,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
+            flex-wrap: wrap;
+            gap: 12px 16px;
         }
 
         .brand-area {
@@ -137,8 +141,23 @@
         .header-right-tools {
             display: flex;
             align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
             gap: 10px;
+            max-width: 100%;
             position: relative;
+        }
+        @media (max-width: 1240px) {
+            .header-inner {
+                justify-content: center;
+            }
+            .header-title-box {
+                order: 3;
+                flex: 1 0 100%;
+            }
+            .header-right-tools {
+                justify-content: center;
+            }
         }
 
         .notif-bell-btn {
@@ -2555,6 +2574,32 @@
             }
             .stage-title { font-size: 24px !important; }
         }
+
+        /* Speed, Smooth Scrolling & Touch Comfort Across All Devices */
+        a, button, input, select, textarea, .btn-stack-action, .dash-nav-btn, .btn-3d-pill {
+            touch-action: manipulation;
+        }
+        .left-command-sidebar,
+        .dash-action-bar,
+        .stage-main-card,
+        .bottom-3d-card,
+        .demo-video-home-card,
+        .dash-header-card,
+        .dash-section-card,
+        .fee-icon-box,
+        .portal-modal-box {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+        .portal-modal-overlay {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -2816,7 +2861,7 @@
                     কোর্স, কাজ এবং অনলাইন ইনকাম গাইডলাইন সম্পর্কে বিস্তারিত জানতে নিচের ডেমো ভিডিওটি দেখুন অথবা সরাসরি আমাদের YouTube চ্যানেল ভিজিট করুন।
                 </p>
                 <div class="demo-video-frame-wrap">
-                    <iframe src="https://www.youtube-nocookie.com/embed/pWpqZ9Ccbmw?rel=0&modestbranding=1" title="MASSBD Demo Video - Content Writing & USD / Pound Income" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/pWpqZ9Ccbmw?rel=0&modestbranding=1" title="MASSBD Demo Video - Content Writing & USD / Pound Income" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
                 </div>
                 <div class="demo-video-actions-bar">
                     <div class="demo-channel-url-text">
@@ -4540,22 +4585,14 @@
             }
         }
 
-        // Sync active student status on load
-        document.addEventListener('DOMContentLoaded', async () => {
+        // Sync active student status on load (non-blocking so UI & deep-links open instantly)
+        document.addEventListener('DOMContentLoaded', () => {
             window.addEventListener('storage', (ev) => {
                 if (ev.key === ADMIN_FREE_ACCESS_KEY || ev.key === ACTIVE_USER_KEY) {
                     updateUserSessionUI();
                 }
             });
             updateUserSessionUI();
-            const active = getActiveUser();
-            if (active && !active.isAdminSession) {
-                const records = await fetchCloudRecords();
-                const updated = findMatchingApprovedStudent(records, active.email, active.phone);
-                if (updated) {
-                    setActiveUser(updated);
-                }
-            }
             const openParam = new URLSearchParams(window.location.search).get('open');
             if (openParam === 'videos') {
                 handleVideoLecturesClick();
@@ -4565,6 +4602,15 @@
                 openUserDashboard('mycourses');
             } else if (openParam === 'cert') {
                 openCertModal();
+            }
+            const active = getActiveUser();
+            if (active && !active.isAdminSession) {
+                fetchCloudRecords().then((records) => {
+                    const updated = findMatchingApprovedStudent(records, active.email, active.phone);
+                    if (updated) {
+                        setActiveUser(updated);
+                    }
+                }).catch(() => {});
             }
         });
 
@@ -4585,7 +4631,10 @@
         async function fetchCloudCollection(endpoint, storageKey) {
             try {
                 const sep = endpoint.includes('?') ? '&' : '?';
-                const res = await fetch(`${endpoint}${sep}t=${Date.now()}`);
+                const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timer = ctrl ? setTimeout(() => ctrl.abort(), 6000) : null;
+                const res = await fetch(`${endpoint}${sep}t=${Date.now()}`, ctrl ? { signal: ctrl.signal } : undefined);
+                if (timer) clearTimeout(timer);
                 if (res.ok) {
                     const data = await res.json();
                     if (data === null) {

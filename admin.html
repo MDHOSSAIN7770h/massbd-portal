@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MASSBD Admin Control Panel — Verification & Financial Suite</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://massbd-portal-9f88d-default-rtdb.asia-southeast1.firebasedatabase.app">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
     <style>
         :root {
             --bg-gradient: radial-gradient(circle at top left, #0b1120, #111827, #090d16);
@@ -818,6 +822,20 @@
         }
         .badge-verified { background: #dcfce7 !important; color: #166534 !important; border-color: #86efac !important; }
         .badge-pending { background: #fef3c7 !important; color: #92400e !important; border-color: #fcd34d !important; }
+        a, button, input, select, textarea, .admin-side-btn, .admin-tab-btn, .btn-tbl-sm {
+            touch-action: manipulation;
+        }
+        .admin-left-sidebar,
+        .admin-card-container,
+        .admin-auth-card,
+        .stat-card {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+        .admin-table-wrap {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+        }
     </style>
 </head>
 <body>
