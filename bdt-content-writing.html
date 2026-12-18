@@ -95,6 +95,79 @@
             margin: 0;
             padding: 20px clamp(12px, 2.5vw, 32px) 44px;
             flex: 1;
+            display: grid;
+            grid-template-columns: 295px minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        .left-command-sidebar {
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 20px;
+            padding: 18px 14px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: sticky;
+            top: 20px;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+        }
+
+        .dock-header-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            margin-bottom: 2px;
+        }
+
+        .dock-title {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+
+        .dock-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
+        }
+
+        .btn-stack-action {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-decoration: none;
+            color: #e2e8f0;
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.04);
+            transition: all 0.22s ease;
+        }
+
+        .btn-stack-action:hover,
+        .btn-stack-action.active-page {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            border-color: #60a5fa;
+            color: #ffffff;
+            transform: translateX(3px);
+        }
+
+        .bdt-right-stage {
+            min-width: 0;
+            width: 100%;
             display: flex;
             flex-direction: column;
             gap: 22px;
@@ -390,6 +463,17 @@
             white-space: pre-wrap;
         }
 
+        @media (max-width: 900px) {
+            .page-main {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .left-command-sidebar {
+                position: static;
+                max-height: none;
+            }
+        }
+
         @media (max-width: 820px) {
             .materials-split {
                 grid-template-columns: 1fr;
@@ -460,6 +544,63 @@
     </header>
 
     <main class="page-main">
+        <!-- LEFT SIDE BUTTON CARD (VISIBLE ACROSS ALL PAGES) -->
+        <aside class="left-command-sidebar">
+            <div class="dock-header-label">
+                <span class="dock-title">⚡ QUICK ACCESS DOCK</span>
+                <span class="dock-indicator" title="সিস্টেম অনলাইন"></span>
+            </div>
+            <a href="index.html" class="btn-stack-action">
+                <span>🏠 HOME PORTAL</span><span>➔</span>
+            </a>
+            <a href="bdt-content-writing.html" class="btn-stack-action active-page">
+                <span>✍️ BDT WRITING &amp; 4 COURSES</span><span>✓</span>
+            </a>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSc1JtMUwLybLrOja9NM0TeZpWbrHduJCoQqYQdY0Clbu7yYtw/viewform" target="_blank" rel="noopener noreferrer" class="btn-stack-action">
+                <span>✍️ REGISTRATION</span><span>➔</span>
+            </a>
+            <a href="https://sites.google.com/view/news-protal/home" target="_blank" rel="noopener noreferrer" class="btn-stack-action">
+                <span>📖 READ MAGAZINE</span><span>➔</span>
+            </a>
+            <a href="index.html?open=videos" class="btn-stack-action" style="border-color:rgba(244,63,94,0.5); color:#fecdd3;">
+                <span>🎬 VIDEO LECTURES 🔒</span><span>➔</span>
+            </a>
+            <a href="index.html?open=dashboard" class="btn-stack-action">
+                <span>💻 DASHBOARD</span><span>➔</span>
+            </a>
+            <a href="index.html?open=mycourses" class="btn-stack-action" style="border-color:rgba(16,185,129,0.5); color:#a7f3d0;">
+                <span>📚 VIDEO, NOTE &amp; DOCS PANEL 🔒</span><span>➔</span>
+            </a>
+            <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" class="btn-stack-action">
+                <span>✍️ WRITING AND USD INCOME</span><span>➔</span>
+            </a>
+            <a href="https://ais-pre-3343xe6d2b3bnhpgphmm44-81456094261.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" class="btn-stack-action">
+                <span>📝 BANGLA CONTENT WRITING</span><span>➔</span>
+            </a>
+            <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" class="btn-stack-action">
+                <span>📱 FOR MOBILE</span><span>➔</span>
+            </a>
+            <a href="https://sites.google.com/view/dgdgdfgdgdfg/home" target="_blank" rel="noopener noreferrer" class="btn-stack-action">
+                <span>💼 MARKET PLACE</span><span>➔</span>
+            </a>
+            <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" rel="noopener noreferrer" class="btn-stack-action">
+                <span>💳 MAKE PAYMENT (পেমেন্ট পেজ)</span><span>➔</span>
+            </a>
+            <a href="https://sites.google.com/view/ai-based-marketing-/training-list?authuser=2" target="_blank" rel="noopener noreferrer" class="btn-stack-action">
+                <span>🎓 OTHER TRAINING</span><span>➔</span>
+            </a>
+            <a href="https://sites.google.com/view/aibased-trainign-program/ai-automation" target="_blank" rel="noopener noreferrer" class="btn-stack-action">
+                <span>🤖 AI TRAINING</span><span>➔</span>
+            </a>
+            <a href="https://www.youtube.com/@CONTENTWRITINGPOUNDINCOME" target="_blank" rel="noopener noreferrer" class="btn-stack-action" style="border-color:rgba(239,68,68,0.55); color:#fecaca;">
+                <span>▶️ YOUTUBE CHANNEL</span><span>➔</span>
+            </a>
+            <a href="admin.html" target="_blank" rel="noopener noreferrer" class="btn-stack-action" style="border-color:rgba(129,140,248,0.55); color:#c7d2fe;">
+                <span>🛡️ DIRECT ADMIN LOGIN</span><span>➔</span>
+            </a>
+        </aside>
+
+        <div class="bdt-right-stage">
         <!-- Welcome Hero -->
         <section class="welcome-card">
             <div class="welcome-pill">MASSBD OFFICIAL WRITING &amp; INCOME PORTAL</div>
@@ -560,6 +701,7 @@
                 </div>
             </div>
         </section>
+        </div>
     </main>
 
     <script>

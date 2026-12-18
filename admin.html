@@ -247,6 +247,8 @@
             gap: 8px;
             position: sticky;
             top: 82px;
+            max-height: calc(100vh - 96px);
+            overflow-y: auto;
             box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
         }
 
@@ -525,6 +527,7 @@
             }
             .admin-left-sidebar {
                 position: static;
+                max-height: none;
             }
             .admin-subnav,
             .admin-side-group {
@@ -699,6 +702,12 @@
                     <div class="admin-sidebar-divider"></div>
                     <div class="admin-sidebar-section-label" id="adminPortalsPanel">🌐 Quick Portal Links</div>
                     <div class="admin-side-group" style="display:flex; flex-direction:column; gap:8px;">
+                        <a href="index.html" target="_blank" rel="noopener noreferrer" class="admin-side-btn" style="background:rgba(56,189,248,0.16); border-color:rgba(56,189,248,0.45);">
+                            <span>🏠 HOME PORTAL</span><span>➔</span>
+                        </a>
+                        <a href="bdt-content-writing.html" target="_blank" rel="noopener noreferrer" class="admin-side-btn" style="background:linear-gradient(135deg, rgba(168,85,247,0.18), rgba(126,34,206,0.24)); border-color:rgba(192,132,252,0.42);">
+                            <span>✍️ BDT WRITING &amp; 4 COURSES</span><span>➔</span>
+                        </a>
                         <a href="https://sites.google.com/view/dgdgdfgdgdfg/job-portal-training" target="_blank" rel="noopener noreferrer" class="admin-side-btn" style="background:linear-gradient(135deg, rgba(16,185,129,0.18), rgba(5,150,105,0.24)); border-color:rgba(52,211,153,0.42);">
                             <span>✍️ BD CONTENT WRITING TRAINING</span><span>➔</span>
                         </a>

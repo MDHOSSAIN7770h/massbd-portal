@@ -1113,10 +1113,48 @@
             display: block;
         }
 
+        @media (min-width: 861px) {
+            .left-command-sidebar {
+                max-height: calc(100vh - 105px);
+                overflow-y: auto;
+            }
+            .dash-workspace-grid {
+                display: grid;
+                grid-template-columns: 245px minmax(0, 1fr);
+                gap: 18px;
+                align-items: start;
+            }
+            .dash-action-bar {
+                flex-direction: column;
+                flex-wrap: nowrap;
+                margin-bottom: 0;
+                padding-bottom: 0;
+                padding: 14px 12px;
+                border-bottom: none;
+                border-radius: 16px;
+                background: rgba(15, 23, 42, 0.72);
+                border: 1px solid rgba(56, 189, 248, 0.24);
+                position: sticky;
+                top: 12px;
+                max-height: 75vh;
+                overflow-y: auto;
+            }
+            .dash-nav-btn {
+                width: 100%;
+                justify-content: flex-start;
+                text-align: left;
+            }
+        }
+
+        .dash-stage-content {
+            min-width: 0;
+            width: 100%;
+        }
+
         .dash-action-bar {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
             margin-bottom: 18px;
             padding-bottom: 14px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -2187,6 +2225,12 @@
                 <span class="arrow-symbol">➔</span>
             </a>
 
+            <!-- 10C. BDT CONTENT WRITING & 4 COURSES CLASSROOM -->
+            <a href="bdt-content-writing.html" class="btn-stack-action btn-writing-income-stack">
+                <span class="icon-label">✍️ BDT WRITING &amp; 4 COURSES</span>
+                <span class="arrow-symbol">➔</span>
+            </a>
+
             <!-- 11. DIRECT ADMIN LOGIN BUTTON ON DOCK -->
             <a href="admin.html" target="_blank" rel="noopener noreferrer" class="btn-stack-action btn-admin-direct-dock">
                 <span class="icon-label">🛡️ DIRECT ADMIN LOGIN</span>
@@ -2526,7 +2570,8 @@
                 </div>
             </div>
 
-            <!-- Dashboard Action Buttons -->
+            <!-- Dashboard Workspace: Left Button Card + Right Content Stage -->
+            <div class="dash-workspace-grid">
             <div class="dash-action-bar">
                 <button type="button" class="dash-nav-btn active" id="dashNavProfile" onclick="switchUserDashboardTab('profile')">👤 PROFILE</button>
                 <button type="button" class="dash-nav-btn" id="dashNavMyCourses" onclick="switchUserDashboardTab('mycourses')" style="border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7;">🎬 VIDEO, NOTE &amp; DOCS PANEL</button>
@@ -2543,6 +2588,7 @@
                 <a href="https://ais-pre-3343xe6d2b3bnhpgphmm44-81456094261.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" class="dash-nav-btn" style="border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc;">📝 BANGLA CONTENT WRITING ➔</a>
                 <a href="https://www.massbd.org" target="_blank" rel="noopener noreferrer" class="dash-nav-btn dash-website-btn">🌐 WWW.MASSBD.ORG ➔</a>
             </div>
+            <div class="dash-stage-content">
 
             <!-- TAB 1: PROFILE -->
             <div id="dashTabProfile" class="dash-section-card">
@@ -3198,6 +3244,8 @@
                         <tbody id="dashMyExamResultsBody"></tbody>
                     </table>
                 </div>
+            </div>
+            </div>
             </div>
         </div>
     </div>
@@ -3976,6 +4024,14 @@
                 if (updated) {
                     setActiveUser(updated);
                 }
+            }
+            const openParam = new URLSearchParams(window.location.search).get('open');
+            if (openParam === 'videos') {
+                handleVideoLecturesClick();
+            } else if (openParam === 'dashboard') {
+                openUserDashboard('profile');
+            } else if (openParam === 'mycourses') {
+                openUserDashboard('mycourses');
             }
         });
 
