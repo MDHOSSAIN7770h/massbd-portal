@@ -3995,7 +3995,8 @@
         // Shared Cloud & Local Sync Helpers
         async function fetchCloudCollection(endpoint, storageKey) {
             try {
-                const res = await fetch(endpoint);
+                const sep = endpoint.includes('?') ? '&' : '?';
+                const res = await fetch(`${endpoint}${sep}t=${Date.now()}`);
                 if (res.ok) {
                     const data = await res.json();
                     if (data === null) {
@@ -4018,13 +4019,15 @@
         async function syncCloudCollection(endpoint, storageKey, items) {
             localStorage.setItem(storageKey, JSON.stringify(items));
             try {
-                await fetch(endpoint, {
+                const res = await fetch(endpoint, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(items)
                 });
+                return res.ok;
             } catch (err) {
                 console.warn("Saved locally, cloud sync pending:", err);
+                return false;
             }
         }
 

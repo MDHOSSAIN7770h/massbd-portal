@@ -612,7 +612,8 @@
 
         async function fetchCloudArray(endpoint, storageKey) {
             try {
-                const res = await fetch(endpoint);
+                const sep = endpoint.includes('?') ? '&' : '?';
+                const res = await fetch(`${endpoint}${sep}t=${Date.now()}`);
                 if (res.ok) {
                     const data = await res.json();
                     if (data === null) {

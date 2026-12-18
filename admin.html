@@ -230,25 +230,78 @@
             color: #ffffff;
         }
 
-        .admin-subnav {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 18px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        .admin-workspace-grid {
+            display: grid;
+            grid-template-columns: 285px minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
         }
 
-        .admin-tab-btn {
-            padding: 9px 16px;
+        .admin-left-sidebar {
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(129, 140, 248, 0.3);
+            border-radius: 18px;
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: sticky;
+            top: 82px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+        }
+
+        .admin-sidebar-section-label {
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: #7dd3fc;
+            margin: 6px 2px 2px;
+        }
+
+        .admin-sidebar-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.12);
+            margin: 6px 0;
+        }
+
+        .admin-right-stage {
+            min-width: 0;
+            width: 100%;
+        }
+
+        .admin-subnav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .admin-tab-btn,
+        .admin-side-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 13px;
             border-radius: 11px;
             border: 1px solid rgba(255, 255, 255, 0.16);
             background: rgba(255, 255, 255, 0.05);
-            color: #cbd5e1;
-            font-size: 13px;
+            color: #e2e8f0;
+            font-size: 12.5px;
             font-weight: 700;
+            text-align: left;
+            text-decoration: none;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: all 0.22s ease;
+        }
+
+        .admin-tab-btn:hover,
+        .admin-side-btn:hover {
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.14);
+            color: #ffffff;
+            transform: translateX(3px);
         }
 
         .admin-tab-btn.active {
@@ -256,6 +309,23 @@
             border-color: transparent;
             color: #ffffff;
             box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+        }
+
+        .cloud-sync-pill {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 9px;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #6ee7b7;
+            text-align: center;
+        }
+
+        .cloud-sync-pill.error {
+            background: rgba(239, 68, 68, 0.18);
+            border-color: rgba(239, 68, 68, 0.45);
+            color: #fca5a5;
         }
 
         .admin-toolbar-row {
@@ -448,6 +518,27 @@
             gap: 4px;
         }
 
+        @media (max-width: 920px) {
+            .admin-workspace-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .admin-left-sidebar {
+                position: static;
+            }
+            .admin-subnav,
+            .admin-side-group {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+            .admin-tab-btn,
+            .admin-side-btn {
+                padding: 9px 10px;
+                font-size: 12px;
+            }
+        }
+
         @media (max-width: 768px) {
             .admin-topbar {
                 padding: 12px 14px;
@@ -471,15 +562,6 @@
                 margin: 20px auto;
                 padding: 24px 18px;
                 border-radius: 18px;
-            }
-            .admin-subnav {
-                gap: 8px;
-            }
-            .admin-tab-btn {
-                flex: 1 1 calc(50% - 8px);
-                text-align: center;
-                padding: 9px 10px;
-                font-size: 12px;
             }
             .admin-editor-grid {
                 grid-template-columns: 1fr;
@@ -511,11 +593,9 @@
             .admin-stat-row {
                 grid-template-columns: 1fr;
             }
-            .admin-tab-btn {
-                flex: 1 1 100%;
-            }
-            #adminPortalsPanel > div:nth-child(2) {
-                grid-template-columns: 1fr !important;
+            .admin-subnav,
+            .admin-side-group {
+                grid-template-columns: 1fr;
             }
             .admin-toolbar-row {
                 flex-direction: column;
@@ -562,76 +642,85 @@
 
         <!-- Protected Data View -->
         <div id="adminDataSection" class="admin-card-container" style="display: none;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
-                <div>
-                    <div class="modal-heading" style="color: #818cf8;">
-                        🛡️ ADMIN APPROVAL &amp; FINANCIAL SUITE
+            <div class="admin-workspace-grid">
+                <!-- LEFT SIDE: ALL ADMIN PANEL BUTTONS -->
+                <aside class="admin-left-sidebar">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                        <span style="font-size:12px; font-weight:900; color:#c7d2fe; letter-spacing:0.8px;">⚡ ADMIN PANEL MENU</span>
                     </div>
-                    <div class="modal-subline" style="margin-bottom:0;">
-                        যেকোনো ইউজার ডেটা এডিট, ডিলিট এবং পেমেন্ট অনুমোদন (Approve) এখান থেকে করুন
+                    <div id="adminCloudSyncStatus" class="cloud-sync-pill">☁️ Cloud DB Sync Active</div>
+
+                    <div class="admin-sidebar-divider"></div>
+                    <div class="admin-sidebar-section-label">📋 Management Panels</div>
+                    <div class="admin-subnav">
+                        <button type="button" class="admin-tab-btn active" id="tabBtnUsers" onclick="switchAdminTab('users')">
+                            <span>👥 Users &amp; Payment Panel</span><span>➔</span>
+                        </button>
+                        <button type="button" class="admin-tab-btn" id="tabBtnPayments" onclick="switchAdminTab('payments')">
+                            <span>💳 Payment History (All Users)</span><span>➔</span>
+                        </button>
+                        <button type="button" class="admin-tab-btn" id="tabBtnJobs" onclick="switchAdminTab('jobs')">
+                            <span>📋 Jobs (Assign &amp; Submitted)</span><span>➔</span>
+                        </button>
+                        <button type="button" class="admin-tab-btn" id="tabBtnWithdrawals" onclick="switchAdminTab('withdrawals')">
+                            <span>🏦 Work Received &amp; Withdrawals</span><span>➔</span>
+                        </button>
+                        <button type="button" class="admin-tab-btn" id="tabBtnVideos" onclick="switchAdminTab('videos')">
+                            <span>🎬 Video Lecture Page</span><span>➔</span>
+                        </button>
+                        <button type="button" class="admin-tab-btn" id="tabBtnCourses" onclick="switchAdminTab('courses')">
+                            <span>📚 Video, Note &amp; Docs Panel</span><span>➔</span>
+                        </button>
+                        <button type="button" class="admin-tab-btn" id="tabBtnExamsSchedule" onclick="switchAdminTab('exams')">
+                            <span>📅 Online Class &amp; Exam Panel</span><span>➔</span>
+                        </button>
+                        <button type="button" class="admin-tab-btn" id="tabBtnMdMessages" onclick="switchAdminTab('messages')">
+                            <span>✉️ MD &amp; CEO Messages</span><span>➔</span>
+                        </button>
                     </div>
-                </div>
-                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <button type="button" id="btnAdminAddUser" onclick="openAddUserPanel()" style="background: #10b981; color: #fff; border:none; padding: 9px 15px; border-radius: 10px; font-weight:700; cursor:pointer;">
-                        ➕ Add User
-                    </button>
-                    <button type="button" onclick="exportStudentCSV()" style="background: #0284c7; color: #fff; border:none; padding: 9px 15px; border-radius: 10px; font-weight:700; cursor:pointer;">
-                        📥 Export CSV
-                    </button>
-                    <button type="button" onclick="logoutAdmin()" style="background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; padding: 9px 14px; border-radius: 10px; font-weight:700; cursor:pointer;">
-                        🚪 লগআউট
-                    </button>
-                </div>
-            </div>
 
-            <!-- Admin Portals Quick Panel -->
-            <div id="adminPortalsPanel" style="margin-bottom: 18px; padding: 14px 16px; border-radius: 16px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(56, 189, 248, 0.28);">
-                <div style="font-size: 12px; font-weight: 900; color: #7dd3fc; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 10px;">
-                    🌐 ADMIN QUICK PORTAL PANEL
-                </div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px;">
-                    <a href="https://sites.google.com/view/dgdgdfgdgdfg/job-portal-training" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 15px; border-radius:12px; background:linear-gradient(135deg, rgba(16,185,129,0.22), rgba(5,150,105,0.28)); border:1.5px solid rgba(52,211,153,0.45); color:#ffffff; text-decoration:none; font-size:13.5px; font-weight:800;">
-                        <span>✍️ BD CONTENT WRITING TRAINING</span>
-                        <span>➔</span>
-                    </a>
-                    <a href="https://mdhossain7770h.github.io/massbd-portal/" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 15px; border-radius:12px; background:linear-gradient(135deg, rgba(2,132,199,0.25), rgba(79,70,229,0.3)); border:1.5px solid rgba(56,189,248,0.45); color:#ffffff; text-decoration:none; font-size:13.5px; font-weight:800;">
-                        <span>💵 USD AND POUND</span>
-                        <span>➔</span>
-                    </a>
-                    <a href="https://jobs.massbd.org/job-login/" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 15px; border-radius:12px; background:linear-gradient(135deg, rgba(245,158,11,0.24), rgba(234,88,12,0.28)); border:1.5px solid rgba(251,191,36,0.45); color:#ffffff; text-decoration:none; font-size:13.5px; font-weight:800;">
-                        <span>💼 MASSBD MARKET PLACE</span>
-                        <span>➔</span>
-                    </a>
-                </div>
-            </div>
+                    <div class="admin-sidebar-divider"></div>
+                    <div class="admin-sidebar-section-label">⚙️ Quick Actions</div>
+                    <div class="admin-side-group" style="display:flex; flex-direction:column; gap:8px;">
+                        <button type="button" id="btnAdminAddUser" onclick="openAddUserFromSidebar()" class="admin-side-btn" style="background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(5,150,105,0.28)); border-color: rgba(52,211,153,0.5); color: #6ee7b7;">
+                            <span>➕ Add New User</span><span>➔</span>
+                        </button>
+                        <button type="button" onclick="refreshAdminCloudSync()" class="admin-side-btn" style="background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.4); color: #7dd3fc;">
+                            <span>🔄 Refresh Cloud Users</span><span>➔</span>
+                        </button>
+                        <button type="button" onclick="exportStudentCSV()" class="admin-side-btn" style="background: rgba(2,132,199,0.2); border-color: rgba(56,189,248,0.45); color: #e0f2fe;">
+                            <span>📥 Export Users CSV</span><span>➔</span>
+                        </button>
+                        <button type="button" onclick="logoutAdmin()" class="admin-side-btn" style="background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.5); color: #fca5a5;">
+                            <span>🚪 লগআউট (Logout)</span><span>➔</span>
+                        </button>
+                    </div>
 
-            <!-- Admin Navigation Tabs -->
-            <div class="admin-subnav">
-                <button type="button" class="admin-tab-btn active" id="tabBtnUsers" onclick="switchAdminTab('users')">
-                    👥 Users &amp; Payment Panel
-                </button>
-                <button type="button" class="admin-tab-btn" id="tabBtnPayments" onclick="switchAdminTab('payments')">
-                    💳 Payment History (All Users)
-                </button>
-                <button type="button" class="admin-tab-btn" id="tabBtnJobs" onclick="switchAdminTab('jobs')">
-                    📋 Jobs (Assign &amp; Submitted)
-                </button>
-                <button type="button" class="admin-tab-btn" id="tabBtnWithdrawals" onclick="switchAdminTab('withdrawals')">
-                    🏦 Work Received &amp; Withdrawals
-                </button>
-                <button type="button" class="admin-tab-btn" id="tabBtnVideos" onclick="switchAdminTab('videos')">
-                    🎬 Video Lecture Page (Admin Post)
-                </button>
-                <button type="button" class="admin-tab-btn" id="tabBtnCourses" onclick="switchAdminTab('courses')">
-                    🎬 Video, Note &amp; Docs Panel (Upload &amp; Approve)
-                </button>
-                <button type="button" class="admin-tab-btn" id="tabBtnExamsSchedule" onclick="switchAdminTab('exams')">
-                    📅 Online Class &amp; Exam Panel
-                </button>
-                <button type="button" class="admin-tab-btn" id="tabBtnMdMessages" onclick="switchAdminTab('messages')">
-                    ✉️ MD &amp; CEO Messages
-                </button>
-            </div>
+                    <div class="admin-sidebar-divider"></div>
+                    <div class="admin-sidebar-section-label" id="adminPortalsPanel">🌐 Quick Portal Links</div>
+                    <div class="admin-side-group" style="display:flex; flex-direction:column; gap:8px;">
+                        <a href="https://sites.google.com/view/dgdgdfgdgdfg/job-portal-training" target="_blank" rel="noopener noreferrer" class="admin-side-btn" style="background:linear-gradient(135deg, rgba(16,185,129,0.18), rgba(5,150,105,0.24)); border-color:rgba(52,211,153,0.42);">
+                            <span>✍️ BD CONTENT WRITING TRAINING</span><span>➔</span>
+                        </a>
+                        <a href="https://mdhossain7770h.github.io/massbd-portal/" target="_blank" rel="noopener noreferrer" class="admin-side-btn" style="background:linear-gradient(135deg, rgba(2,132,199,0.2), rgba(79,70,229,0.25)); border-color:rgba(56,189,248,0.42);">
+                            <span>💵 USD AND POUND</span><span>➔</span>
+                        </a>
+                        <a href="https://jobs.massbd.org/job-login/" target="_blank" rel="noopener noreferrer" class="admin-side-btn" style="background:linear-gradient(135deg, rgba(245,158,11,0.2), rgba(234,88,12,0.24)); border-color:rgba(251,191,36,0.42);">
+                            <span>💼 MASSBD MARKET PLACE</span><span>➔</span>
+                        </a>
+                    </div>
+                </aside>
+
+                <!-- RIGHT SIDE: ACTIVE ADMIN WORKSPACE -->
+                <section class="admin-right-stage">
+                    <div style="margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                        <div class="modal-heading" style="color: #818cf8;">
+                            🛡️ ADMIN APPROVAL &amp; FINANCIAL SUITE
+                        </div>
+                        <div class="modal-subline" style="margin-bottom:0;">
+                            সকল ইউজারের তালিকা, অনুমোদন (Approve), পেমেন্ট, ভিডিও, নোট, ডকুমেন্ট এবং পারমিশন ক্লাউড ডেটাবেসে অটো-সেভ হয়
+                        </div>
+                    </div>
 
             <!-- TAB 1: USERS & FINANCIAL AUDIT -->
             <div id="adminTabUsers">
@@ -1447,6 +1536,8 @@
                     </table>
                 </div>
             </div>
+                </section>
+            </div>
         </div>
     </main>
 
@@ -1558,63 +1649,80 @@
             if (tab === 'videos') {
                 videosPanel.style.display = 'block';
                 tabBtnVideos.classList.add('active');
-                if (addUserBtn) addUserBtn.style.display = 'none';
                 await loadAdminVideoTable();
             } else if (tab === 'courses') {
                 coursesPanel.style.display = 'block';
                 tabBtnCourses.classList.add('active');
-                if (addUserBtn) addUserBtn.style.display = 'none';
                 await loadAdminCoursesTab();
             } else if (tab === 'exams') {
                 examsSchedPanel.style.display = 'block';
                 tabBtnExamsSchedule.classList.add('active');
-                if (addUserBtn) addUserBtn.style.display = 'none';
                 await loadAdminExamsAndScheduleTab();
             } else if (tab === 'payments') {
                 paymentsPanel.style.display = 'block';
                 tabBtnPayments.classList.add('active');
-                if (addUserBtn) addUserBtn.style.display = 'none';
                 await loadAdminPaymentHistoryTable();
             } else if (tab === 'jobs') {
                 jobsPanel.style.display = 'block';
                 tabBtnJobs.classList.add('active');
-                if (addUserBtn) addUserBtn.style.display = 'none';
                 await loadAdminJobsTable();
             } else if (tab === 'withdrawals') {
                 withdrawalsPanel.style.display = 'block';
                 tabBtnWithdrawals.classList.add('active');
-                if (addUserBtn) addUserBtn.style.display = 'none';
                 await loadAdminWithdrawalsAndWorkTable();
             } else if (tab === 'messages') {
                 msgPanel.style.display = 'block';
                 tabBtnMsg.classList.add('active');
-                if (addUserBtn) addUserBtn.style.display = 'none';
                 await loadAdminMdMessagesTable();
             } else {
                 usersPanel.style.display = 'block';
                 tabBtnUsers.classList.add('active');
-                if (addUserBtn) addUserBtn.style.display = 'inline-block';
                 await loadAdminTable();
             }
         }
 
+        function setAdminCloudSyncBadge(ok, labelText) {
+            const el = document.getElementById('adminCloudSyncStatus');
+            if (!el) return;
+            el.className = 'cloud-sync-pill' + (ok ? '' : ' error');
+            el.innerText = labelText || (ok ? '☁️ Cloud DB Synced' : '⚠️ Cloud Sync Offline');
+        }
+
+        async function openAddUserFromSidebar() {
+            await switchAdminTab('users');
+            openAddUserPanel();
+            document.getElementById('adminUserEditor')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        async function refreshAdminCloudSync() {
+            setAdminCloudSyncBadge(true, '⏳ Syncing Cloud DB...');
+            await loadAdminTable();
+            const records = await fetchCloudRecords();
+            setAdminCloudSyncBadge(true, `☁️ Synced (${records.length} Users)`);
+        }
+
         async function fetchCloudCollection(endpoint, storageKey) {
             try {
-                const res = await fetch(endpoint);
+                const sep = endpoint.includes('?') ? '&' : '?';
+                const res = await fetch(`${endpoint}${sep}t=${Date.now()}`);
                 if (res.ok) {
                     const data = await res.json();
                     if (data === null) {
                         localStorage.setItem(storageKey, '[]');
+                        setAdminCloudSyncBadge(true, '☁️ Cloud DB Connected');
                         return [];
                     }
                     const normalized = Array.isArray(data)
                         ? data.filter(Boolean)
                         : (typeof data === 'object' ? Object.values(data).filter(Boolean) : []);
                     localStorage.setItem(storageKey, JSON.stringify(normalized));
+                    setAdminCloudSyncBadge(true, '☁️ Cloud DB Synced');
                     return normalized;
                 }
+                setAdminCloudSyncBadge(false, `⚠️ Cloud Error (${res.status})`);
             } catch (err) {
                 console.warn("Cloud sync offline fallback:", err);
+                setAdminCloudSyncBadge(false, '⚠️ Offline (Local Backup)');
             }
             const local = JSON.parse(localStorage.getItem(storageKey) || '[]');
             return Array.isArray(local) ? local.filter(Boolean) : [];
@@ -1623,13 +1731,23 @@
         async function syncCloudCollection(endpoint, storageKey, items) {
             localStorage.setItem(storageKey, JSON.stringify(items));
             try {
-                await fetch(endpoint, {
+                const res = await fetch(endpoint, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(items)
                 });
+                if (!res.ok) {
+                    setAdminCloudSyncBadge(false, `⚠️ Cloud Save Failed (${res.status})`);
+                    alert('সতর্কতা: ক্লাউড ডেটাবেসে সেভ করতে সমস্যা হয়েছে (HTTP ' + res.status + ')। ইন্টারনেট সংযোগ চেক করুন।');
+                    return false;
+                }
+                setAdminCloudSyncBadge(true, `☁️ Saved to Cloud (${new Date().toLocaleTimeString()})`);
+                return true;
             } catch (err) {
                 console.warn("Saved locally, cloud sync pending:", err);
+                setAdminCloudSyncBadge(false, '⚠️ Network Error (Saved Local Only)');
+                alert('ইন্টারনেট সংযোগ না থাকায় আপাতত ব্রাউজারে সেভ হয়েছে—ক্লাউডে সেভ হয়নি!');
+                return false;
             }
         }
 
