@@ -783,33 +783,40 @@
     </header>
 
     <main class="admin-main-shell">
-        <!-- Auth Guard -->
-        <div id="adminAuthSection" class="admin-auth-box">
-            <div class="modal-heading" style="justify-content: center;">🛡️ ADMIN DIRECT LOGIN PANEL</div>
-            <div class="modal-subline" style="text-align: center;">স্টুডেন্ট অনুমোদন ও ফিন্যান্সিয়াল ভেরিফিকেশনে মাস্টার পাসওয়ার্ড দিন</div>
-            <div class="portal-form-group">
-                <label class="portal-label">মাস্টার পাসওয়ার্ড (ADMIN PASSWORD)</label>
-                <input type="password" id="adminPassInput" class="portal-input" placeholder="পাসওয়ার্ড লিখুন..." autofocus onkeydown="if(event.key==='Enter') checkAdminPassword()">
-            </div>
-            <button type="button" onclick="checkAdminPassword()" class="portal-btn-primary">
-                লগইন করুন (ADMIN ACCESS)
-            </button>
-            <div id="adminAuthErr" style="color: #ef4444; font-size: 13.5px; font-weight:700; margin-top: 12px; display: none; text-align: center;">
-                ❌ ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিয়ে আবার চেষ্টা করুন।
-            </div>
-        </div>
+        <div class="admin-workspace-grid">
+            <!-- PERMANENT LEFT SIDE BUTTON CARD (IDENTICAL HOME DOCK + ADMIN PANEL BUTTONS) -->
+            <aside class="admin-left-sidebar">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                    <span style="font-size:20px; font-weight:900; color:#0f172a; letter-spacing:0.6px;">⚡ QUICK ACCESS DOCK</span>
+                </div>
 
-        <!-- Protected Data View -->
-        <div id="adminDataSection" class="admin-card-container" style="display: none;">
-            <div class="admin-workspace-grid">
-                <!-- LEFT SIDE: ALL ADMIN PANEL BUTTONS -->
-                <aside class="admin-left-sidebar">
-                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-                        <span style="font-size:12px; font-weight:900; color:#c7d2fe; letter-spacing:0.8px;">⚡ ADMIN PANEL MENU</span>
-                    </div>
+                <!-- Always-visible Home Page Left Side Button Card -->
+                <div class="admin-side-group" style="display:flex; flex-direction:column; gap:8px;">
+                    <a href="index.html" class="admin-side-btn"><span>🏠 HOME PORTAL</span><span>➔</span></a>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSc1JtMUwLybLrOja9NM0TeZpWbrHduJCoQqYQdY0Clbu7yYtw/viewform" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>✍️ REGISTRATION</span><span>➔</span></a>
+                    <a href="https://sites.google.com/view/news-protal/home" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>📖 READ MAGAZINE</span><span>➔</span></a>
+                    <a href="index.html?open=cert" class="admin-side-btn"><span>📜 CERTIFICATE VERIFICATION</span><span>➔</span></a>
+                    <a href="index.html?open=videos" class="admin-side-btn"><span>🎬 VIDEO LECTURES 🔒</span><span>➔</span></a>
+                    <a href="index.html?open=dashboard" class="admin-side-btn"><span>💻 DASHBOARD</span><span>➔</span></a>
+                    <a href="index.html?open=mycourses" class="admin-side-btn"><span>📚 VIDEO, NOTE &amp; DOCS PANEL 🔒</span><span>➔</span></a>
+                    <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>✍️ WRITING AND USD INCOME</span><span>➔</span></a>
+                    <a href="https://ais-pre-3343xe6d2b3bnhpgphmm44-81456094261.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>📝 BANGLA CONTENT WRITING</span><span>➔</span></a>
+                    <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>📱 FOR MOBILE</span><span>➔</span></a>
+                    <a href="https://sites.google.com/view/dgdgdfgdgdfg/home" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>💼 MARKET PLACE</span><span>➔</span></a>
+                    <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>💳 MAKE PAYMENT (পেমেন্ট পেজ)</span><span>➔</span></a>
+                    <a href="https://sites.google.com/view/ai-based-marketing-/training-list?authuser=2" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>🎓 OTHER TRAINING</span><span>➔</span></a>
+                    <a href="https://sites.google.com/view/aibased-trainign-program/ai-automation" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>🤖 AI TRAINING</span><span>➔</span></a>
+                    <a href="https://www.youtube.com/@CONTENTWRITINGPOUNDINCOME" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>▶️ YOUTUBE CHANNEL</span><span>➔</span></a>
+                    <a href="bdt-content-writing.html" class="admin-side-btn"><span>✍️ BDT WRITING &amp; 4 COURSES</span><span>➔</span></a>
+                    <a href="admin.html" class="admin-side-btn" style="background:#dbeafe !important; border-color:#2563eb !important;"><span>🛡️ DIRECT ADMIN LOGIN</span><span>✓</span></a>
+                </div>
+
+                <!-- Admin Controls (Visible once Admin logs in) -->
+                <div id="adminControlsSidebarBlock" style="display: none; flex-direction: column; gap: 8px;">
+                    <div class="admin-sidebar-divider"></div>
+                    <div class="admin-sidebar-section-label">🛡️ ADMIN PANEL MENU</div>
                     <div id="adminCloudSyncStatus" class="cloud-sync-pill">☁️ Cloud DB Sync Active</div>
 
-                    <div class="admin-sidebar-divider"></div>
                     <div class="admin-sidebar-section-label">📋 Management Panels</div>
                     <div class="admin-subnav">
                         <button type="button" class="admin-tab-btn active" id="tabBtnUsers" onclick="switchAdminTab('users')">
@@ -841,16 +848,16 @@
                     <div class="admin-sidebar-divider"></div>
                     <div class="admin-sidebar-section-label">⚙️ Quick Actions</div>
                     <div class="admin-side-group" style="display:flex; flex-direction:column; gap:8px;">
-                        <button type="button" id="btnAdminAddUser" onclick="openAddUserFromSidebar()" class="admin-side-btn" style="background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(5,150,105,0.28)); border-color: rgba(52,211,153,0.5); color: #6ee7b7;">
+                        <button type="button" id="btnAdminAddUser" onclick="openAddUserFromSidebar()" class="admin-side-btn">
                             <span>➕ Add New User</span><span>➔</span>
                         </button>
-                        <button type="button" onclick="refreshAdminCloudSync()" class="admin-side-btn" style="background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.4); color: #7dd3fc;">
+                        <button type="button" onclick="refreshAdminCloudSync()" class="admin-side-btn">
                             <span>🔄 Refresh Cloud Users</span><span>➔</span>
                         </button>
-                        <button type="button" onclick="exportStudentCSV()" class="admin-side-btn" style="background: rgba(2,132,199,0.2); border-color: rgba(56,189,248,0.45); color: #e0f2fe;">
+                        <button type="button" onclick="exportStudentCSV()" class="admin-side-btn">
                             <span>📥 Export Users CSV</span><span>➔</span>
                         </button>
-                        <button type="button" onclick="logoutAdmin()" class="admin-side-btn" style="background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.5); color: #fca5a5;">
+                        <button type="button" onclick="logoutAdmin()" class="admin-side-btn" style="background:#fee2e2; border-color:#f87171;">
                             <span>🚪 লগআউট (Logout)</span><span>➔</span>
                         </button>
                     </div>
@@ -858,26 +865,40 @@
                     <div class="admin-sidebar-divider"></div>
                     <div class="admin-sidebar-section-label" id="adminPortalsPanel">🌐 Quick Portal Links</div>
                     <div class="admin-side-group" style="display:flex; flex-direction:column; gap:8px;">
-                        <a href="index.html" target="_blank" rel="noopener noreferrer" class="admin-side-btn" style="background:rgba(56,189,248,0.16); border-color:rgba(56,189,248,0.45);">
-                            <span>🏠 HOME PORTAL</span><span>➔</span>
-                        </a>
-                        <a href="bdt-content-writing.html" target="_blank" rel="noopener noreferrer" class="admin-side-btn" style="background:linear-gradient(135deg, rgba(168,85,247,0.18), rgba(126,34,206,0.24)); border-color:rgba(192,132,252,0.42);">
-                            <span>✍️ BDT WRITING &amp; 4 COURSES</span><span>➔</span>
-                        </a>
-                        <a href="https://sites.google.com/view/dgdgdfgdgdfg/job-portal-training" target="_blank" rel="noopener noreferrer" class="admin-side-btn" style="background:linear-gradient(135deg, rgba(16,185,129,0.18), rgba(5,150,105,0.24)); border-color:rgba(52,211,153,0.42);">
+                        <a href="https://sites.google.com/view/dgdgdfgdgdfg/job-portal-training" target="_blank" rel="noopener noreferrer" class="admin-side-btn">
                             <span>✍️ BD CONTENT WRITING TRAINING</span><span>➔</span>
                         </a>
-                        <a href="https://mdhossain7770h.github.io/massbd-portal/" target="_blank" rel="noopener noreferrer" class="admin-side-btn" style="background:linear-gradient(135deg, rgba(2,132,199,0.2), rgba(79,70,229,0.25)); border-color:rgba(56,189,248,0.42);">
+                        <a href="https://mdhossain7770h.github.io/massbd-portal/" target="_blank" rel="noopener noreferrer" class="admin-side-btn">
                             <span>💵 USD AND POUND</span><span>➔</span>
                         </a>
-                        <a href="https://jobs.massbd.org/job-login/" target="_blank" rel="noopener noreferrer" class="admin-side-btn" style="background:linear-gradient(135deg, rgba(245,158,11,0.2), rgba(234,88,12,0.24)); border-color:rgba(251,191,36,0.42);">
+                        <a href="https://jobs.massbd.org/job-login/" target="_blank" rel="noopener noreferrer" class="admin-side-btn">
                             <span>💼 MASSBD MARKET PLACE</span><span>➔</span>
                         </a>
                     </div>
-                </aside>
+                </div>
+            </aside>
 
-                <!-- RIGHT SIDE: ACTIVE ADMIN WORKSPACE -->
-                <section class="admin-right-stage">
+            <!-- RIGHT SIDE: AUTH GUARD OR ACTIVE ADMIN WORKSPACE -->
+            <div class="admin-right-stage">
+                <!-- Auth Guard -->
+                <div id="adminAuthSection" class="admin-auth-box">
+                    <div class="modal-heading" style="justify-content: center;">🛡️ ADMIN DIRECT LOGIN PANEL</div>
+                    <div class="modal-subline" style="text-align: center;">স্টুডেন্ট অনুমোদন ও ফিন্যান্সিয়াল ভেরিফিকেশনে মাস্টার পাসওয়ার্ড দিন</div>
+                    <div class="portal-form-group">
+                        <label class="portal-label">মাস্টার পাসওয়ার্ড (ADMIN PASSWORD)</label>
+                        <input type="password" id="adminPassInput" class="portal-input" placeholder="পাসওয়ার্ড লিখুন..." autofocus onkeydown="if(event.key==='Enter') checkAdminPassword()">
+                    </div>
+                    <button type="button" onclick="checkAdminPassword()" class="portal-btn-primary">
+                        লগইন করুন (ADMIN ACCESS)
+                    </button>
+                    <div id="adminAuthErr" style="color: #ef4444; font-size: 18px; font-weight:700; margin-top: 12px; display: none; text-align: center;">
+                        ❌ ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিয়ে আবার চেষ্টা করুন।
+                    </div>
+                </div>
+
+                <!-- Protected Data View -->
+                <div id="adminDataSection" class="admin-card-container" style="display: none;">
+                    <section class="admin-right-stage">
                     <div style="margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.1);">
                         <div class="modal-heading" style="color: #818cf8;">
                             🛡️ ADMIN APPROVAL &amp; FINANCIAL SUITE
@@ -1702,6 +1723,7 @@
                 </div>
             </div>
                 </section>
+                </div>
             </div>
         </div>
     </main>
@@ -1771,6 +1793,8 @@
             localStorage.removeItem(ADMIN_FREE_ACCESS_KEY);
             document.getElementById('adminAuthSection').style.display = 'block';
             document.getElementById('adminDataSection').style.display = 'none';
+            const ctrlBlock = document.getElementById('adminControlsSidebarBlock');
+            if (ctrlBlock) ctrlBlock.style.display = 'none';
             document.getElementById('adminPassInput').value = '';
             document.getElementById('adminAuthErr').style.display = 'none';
         }
@@ -1783,6 +1807,8 @@
                 document.getElementById('adminAuthErr').style.display = 'none';
                 document.getElementById('adminAuthSection').style.display = 'none';
                 document.getElementById('adminDataSection').style.display = 'block';
+                const ctrlBlock = document.getElementById('adminControlsSidebarBlock');
+                if (ctrlBlock) ctrlBlock.style.display = 'flex';
                 await switchAdminTab('users');
             } else {
                 document.getElementById('adminAuthErr').style.display = 'block';
@@ -3481,6 +3507,8 @@
                 isAdminLoggedIn = true;
                 document.getElementById('adminAuthSection').style.display = 'none';
                 document.getElementById('adminDataSection').style.display = 'block';
+                const ctrlBlock = document.getElementById('adminControlsSidebarBlock');
+                if (ctrlBlock) ctrlBlock.style.display = 'flex';
                 await switchAdminTab('users');
             }
         });

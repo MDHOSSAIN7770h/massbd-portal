@@ -2400,6 +2400,12 @@
                 <span class="dock-indicator" title="সিস্টেম অনলাইন"></span>
             </div>
 
+            <!-- 0. Home Portal -->
+            <a href="index.html" class="btn-stack-action" style="background:#dbeafe !important; border-color:#2563eb !important;">
+                <span class="icon-label">🏠 HOME PORTAL</span>
+                <span class="arrow-symbol">✓</span>
+            </a>
+
             <!-- 1. Registration -->
             <a href="https://docs.google.com/forms/d/e/1FAIpQLSc1JtMUwLybLrOja9NM0TeZpWbrHduJCoQqYQdY0Clbu7yYtw/viewform" target="_blank" class="btn-stack-action btn-reg-stack">
                 <span class="icon-label">✍️ REGISTRATION</span>
@@ -4291,6 +4297,8 @@
                 openUserDashboard('profile');
             } else if (openParam === 'mycourses') {
                 openUserDashboard('mycourses');
+            } else if (openParam === 'cert') {
+                openCertModal();
             }
         });
 
