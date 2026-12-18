@@ -618,6 +618,14 @@
             background-image: none !important;
             color: #0f172a !important;
             font-size: 18px !important;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .admin-side-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
         .admin-topbar {
             background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #facc15 100%) !important;
@@ -836,7 +844,7 @@
                 </div>
 
                 <!-- Always-visible Home Page Left Side Button Card -->
-                <div class="admin-side-group" style="display:flex; flex-direction:column; gap:8px;">
+                <div class="admin-side-group">
                     <a href="index.html" class="admin-side-btn"><span>🏠 HOME PORTAL</span><span>➔</span></a>
                     <a href="https://docs.google.com/forms/d/e/1FAIpQLSc1JtMUwLybLrOja9NM0TeZpWbrHduJCoQqYQdY0Clbu7yYtw/viewform" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>✍️ REGISTRATION</span><span>➔</span></a>
                     <a href="https://sites.google.com/view/news-protal/home" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>📖 READ MAGAZINE</span><span>➔</span></a>
@@ -892,7 +900,7 @@
 
                     <div class="admin-sidebar-divider"></div>
                     <div class="admin-sidebar-section-label">⚙️ Quick Actions</div>
-                    <div class="admin-side-group" style="display:flex; flex-direction:column; gap:8px;">
+                    <div class="admin-side-group">
                         <button type="button" id="btnAdminAddUser" onclick="openAddUserFromSidebar()" class="admin-side-btn">
                             <span>➕ Add New User</span><span>➔</span>
                         </button>
@@ -909,7 +917,7 @@
 
                     <div class="admin-sidebar-divider"></div>
                     <div class="admin-sidebar-section-label" id="adminPortalsPanel">🌐 Quick Portal Links</div>
-                    <div class="admin-side-group" style="display:flex; flex-direction:column; gap:8px;">
+                    <div class="admin-side-group">
                         <a href="https://sites.google.com/view/dgdgdfgdgdfg/job-portal-training" target="_blank" rel="noopener noreferrer" class="admin-side-btn">
                             <span>✍️ BD CONTENT WRITING TRAINING</span><span>➔</span>
                         </a>
