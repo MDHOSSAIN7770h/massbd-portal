@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="robots" content="noarchive">
     <title>WELCOME TO BDT CONTENT WRITING JOBS AND ONLINE INCOME | MASSBD.ORG</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +19,37 @@
             box-sizing: border-box;
             -webkit-user-select: none;
             -moz-user-select: none;
+            -ms-user-select: none;
             user-select: none;
+            -webkit-touch-callout: none;
+        }
+        img, video, iframe {
+            -webkit-user-drag: none;
+            user-drag: none;
+        }
+        .cyber-shield-toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: #0f172a;
+            color: #fde047;
+            border: 2px solid #f59e0b;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 16px !important;
+            font-weight: 800;
+            z-index: 99999;
+            opacity: 0;
+            pointer-events: none;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.45);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            max-width: 92vw;
+            text-align: center;
+        }
+        .cyber-shield-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
 
         input, select, textarea {
@@ -26,7 +59,7 @@
         }
 
         @media print {
-            body { display: none !important; }
+            html, body { display: none !important; visibility: hidden !important; }
         }
 
         body {
@@ -683,7 +716,7 @@
         }
     </style>
 </head>
-<body>
+<body oncontextmenu="return false;" ondragstart="return false;">
     <header class="topbar">
         <div class="topbar-inner">
             <a href="index.html" class="brand">🚀 MASSBD<span>.ORG</span></a>
@@ -1240,26 +1273,88 @@
             bodyEl.innerHTML = html || `<div class="doc-note-reader">কোনো কনটেন্ট প্রিভিউ পাওয়া যায়নি।</div>`;
         }
 
-        function isEditableTarget(el) {
-            return Boolean(el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT'));
-        }
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.addEventListener('copy', e => { if (!isEditableTarget(e.target)) e.preventDefault(); });
-        document.addEventListener('cut', e => { if (!isEditableTarget(e.target)) e.preventDefault(); });
-        document.addEventListener('dragstart', e => e.preventDefault());
-        document.addEventListener('selectstart', e => { if (!isEditableTarget(e.target)) e.preventDefault(); });
-        document.addEventListener('keydown', e => {
-            const k = String(e.key || '').toLowerCase();
-            if (
-                e.key === 'F12' ||
-                (e.ctrlKey && e.shiftKey && (k === 'i' || k === 'j' || k === 'c' || k === 'k')) ||
-                (e.ctrlKey && (k === 'u' || k === 's' || k === 'p')) ||
-                (e.ctrlKey && !isEditableTarget(e.target) && (k === 'c' || k === 'x' || k === 'a'))
-            ) {
+        // =========================================================
+        // MASSBD CYBER PROTECTION RULES: NO COPY | NO RIGHT MOUSE | NO INSPECT
+        // =========================================================
+        (function initMassbdCyberProtection() {
+            if (window.top !== window.self) {
+                try { window.top.location = window.self.location; } catch (_) {}
+            }
+            let shieldToastTimer = null;
+            function showCyberShieldAlert(msg) {
+                let toast = document.getElementById('cyberShieldToast');
+                if (!toast) {
+                    toast = document.createElement('div');
+                    toast.id = 'cyberShieldToast';
+                    toast.className = 'cyber-shield-toast';
+                    document.body.appendChild(toast);
+                }
+                toast.textContent = msg || '🔒 MASSBD Cyber Protection Active!';
+                toast.classList.add('show');
+                clearTimeout(shieldToastTimer);
+                shieldToastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+            }
+            function isEditableTarget(el) {
+                return Boolean(el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT'));
+            }
+            document.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+                showCyberShieldAlert('🔒 Right-Click Disabled (MASSBD Cyber Protection)');
+                return false;
+            });
+            document.addEventListener('copy', (e) => {
+                if (!isEditableTarget(e.target)) {
+                    e.preventDefault();
+                    showCyberShieldAlert('🔒 Copy Disabled (MASSBD Cyber Protection)');
+                }
+            });
+            document.addEventListener('cut', (e) => {
+                if (!isEditableTarget(e.target)) {
+                    e.preventDefault();
+                    showCyberShieldAlert('🔒 Cut Disabled (MASSBD Cyber Protection)');
+                }
+            });
+            document.addEventListener('dragstart', (e) => {
                 e.preventDefault();
                 return false;
-            }
-        });
+            });
+            document.addEventListener('selectstart', (e) => {
+                if (!isEditableTarget(e.target)) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            window.addEventListener('beforeprint', (e) => {
+                e.preventDefault();
+                showCyberShieldAlert('🔒 Print / Save Blocked (MASSBD Cyber Protection)');
+            });
+            document.addEventListener('keydown', (e) => {
+                const k = String(e.key || '').toLowerCase();
+                const mod = e.ctrlKey || e.metaKey;
+                const devToolsCombo =
+                    e.key === 'F12' ||
+                    (mod && e.shiftKey && ['i', 'j', 'c', 'k', 'e', 'm'].includes(k)) ||
+                    (e.metaKey && e.altKey && ['i', 'j', 'c', 'k', 'u'].includes(k)) ||
+                    (mod && ['u', 's', 'p'].includes(k));
+                const copyCombo = mod && !isEditableTarget(e.target) && ['c', 'x', 'a'].includes(k);
+                if (devToolsCombo || copyCombo) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    showCyberShieldAlert('🔒 Inspect, Source, Save & Copy Blocked!');
+                    return false;
+                }
+            }, true);
+            document.addEventListener('keyup', (e) => {
+                if (e.key === 'PrintScreen') {
+                    try {
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            navigator.clipboard.writeText('').catch(() => {});
+                        }
+                    } catch (_) {}
+                    showCyberShieldAlert('🔒 Screen Capture Protected (MASSBD Cyber Protection)');
+                }
+            });
+        })();
 
         document.addEventListener('DOMContentLoaded', () => {
             initCoursePortalState();
