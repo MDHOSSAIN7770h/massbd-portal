@@ -515,7 +515,7 @@
 
         @media (max-width: 480px) {
             .brand {
-                font-size: 19px;
+                font-size: 22px;
             }
             .course-tabs-grid {
                 grid-template-columns: 1fr;
@@ -524,12 +524,107 @@
                 width: 100%;
             }
             .course-hub-header h2 {
-                font-size: 17px;
+                font-size: 22px;
             }
             .welcome-video-stage {
                 padding: 12px;
             }
         }
+
+        /* =========================================================
+           GLOBAL OFF-WHITE THEME + 20PX TEXT SYSTEM (ALL DEVICES)
+           ========================================================= */
+        html, body {
+            background: #f5f4ef !important;
+            color: #0f172a !important;
+            font-size: 20px !important;
+        }
+        .topbar {
+            background: #faf9f5 !important;
+            border-bottom: 1.5px solid #cbd5e1 !important;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08) !important;
+        }
+        .brand { color: #0f172a !important; }
+        @media (min-width: 901px) {
+            .page-main { grid-template-columns: 335px minmax(0, 1fr) !important; }
+        }
+        .left-command-sidebar,
+        .welcome-card,
+        .course-hub-card,
+        .auth-panel,
+        .materials-viewer-box,
+        .materials-list-box,
+        .welcome-video-stage,
+        #courseScheduleBox,
+        .doc-note-reader,
+        .course-select-card,
+        .mat-item-btn {
+            background: #faf9f5 !important;
+            background-image: none !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        .course-select-card.active,
+        .mat-item-btn.active {
+            background: #dbeafe !important;
+            border-color: #2563eb !important;
+            color: #0f172a !important;
+        }
+        .btn-stack-action {
+            background: #f5f4ef !important;
+            color: #0f172a !important;
+            border: 1.5px solid #cbd5e1 !important;
+            font-size: 20px !important;
+            white-space: normal !important;
+            word-break: break-word !important;
+            line-height: 1.35 !important;
+        }
+        .btn-stack-action:hover,
+        .btn-stack-action.active-page {
+            background: linear-gradient(135deg, #0284c7, #2563eb) !important;
+            color: #ffffff !important;
+            border-color: #2563eb !important;
+        }
+        .dock-title { color: #0f172a !important; font-size: 20px !important; }
+        .welcome-title {
+            background: none !important;
+            -webkit-text-fill-color: #0f172a !important;
+            color: #0f172a !important;
+        }
+        .welcome-sub,
+        .portal-input,
+        .portal-label,
+        .doc-note-reader,
+        .mat-item-btn,
+        .course-select-card,
+        #courseAccessNotice,
+        #courseScheduleBody,
+        #courseClassroomWelcome,
+        #viewerMaterialBody,
+        .course-hub-card p,
+        .course-hub-card div,
+        .course-hub-card span {
+            font-size: 20px !important;
+            color: #0f172a !important;
+        }
+        .portal-input {
+            background: #ffffff !important;
+            border: 1.5px solid #94a3b8 !important;
+            color: #0f172a !important;
+        }
+        .course-hub-card [style*="color:#fde047"],
+        .course-hub-card [style*="color: #fde047"] { color: #b45309 !important; }
+        .course-hub-card [style*="color:#7dd3fc"],
+        .course-hub-card [style*="color: #7dd3fc"] { color: #0369a1 !important; }
+        .course-hub-card [style*="color:#6ee7b7"],
+        .course-hub-card [style*="color: #6ee7b7"] { color: #047857 !important; }
+        .course-hub-card button:not(.course-select-card):not(.mat-item-btn)[style*="background"],
+        .course-hub-card a[style*="background"],
+        .btn-home, .btn-cyan, .btn-green {
+            color: #ffffff !important;
+            font-size: 20px !important;
+        }
+        .btn-amber { color: #0f172a !important; font-size: 20px !important; }
     </style>
 </head>
 <body>

@@ -2073,6 +2073,265 @@
             from { opacity: 0; transform: scale(0.96); }
             to { opacity: 1; transform: scale(1); }
         }
+
+        /* =========================================================
+           GLOBAL OFF-WHITE THEME + 20PX TEXT SYSTEM (ALL DEVICES)
+           ========================================================= */
+        html, body {
+            background: #f5f4ef !important;
+            background-image: none !important;
+            color: #0f172a !important;
+            font-size: 20px !important;
+        }
+
+        .glass-header {
+            background: #faf9f5 !important;
+            border-bottom: 1.5px solid #cbd5e1 !important;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08) !important;
+        }
+        .brand-name { color: #0f172a !important; }
+        .brand-badge {
+            background: #e0e7ff !important;
+            color: #3730a3 !important;
+            border-color: #a5b4fc !important;
+        }
+        .header-program-tagline {
+            background: none !important;
+            -webkit-text-fill-color: #0f172a !important;
+            color: #0f172a !important;
+            font-size: 20px !important;
+        }
+        .notif-bell-btn {
+            background: #f5f4ef !important;
+            border-color: #cbd5e1 !important;
+        }
+        .notif-drawer {
+            background: #faf9f5 !important;
+            border: 1.5px solid #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        .notif-drawer div, .notif-item { color: #0f172a !important; font-size: 20px !important; }
+        .user-session-pill {
+            background: #faf9f5 !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+            font-size: 20px !important;
+        }
+        .user-session-pill span { color: #0f172a !important; }
+
+        @media (min-width: 900px) {
+            .portal-workspace { grid-template-columns: 335px minmax(0, 1fr) !important; }
+        }
+        @media (min-width: 861px) {
+            .dash-workspace-grid { grid-template-columns: 310px minmax(0, 1fr) !important; }
+        }
+
+        .left-command-sidebar,
+        .stage-main-card,
+        .benefit-box,
+        .user-screen-banner,
+        .bottom-3d-card,
+        .portal-modal-box,
+        .dash-header-card,
+        .dash-section-card,
+        .dash-action-bar,
+        .course-index-wrap,
+        .course-module-card,
+        .dash-reading-card,
+        .learning-hub-shell,
+        .learning-hub-topbar,
+        .learning-hub-stage,
+        .learning-hub-playlist,
+        .stat-card,
+        .admin-table-container {
+            background: #faf9f5 !important;
+            background-image: none !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        .support-alert-box {
+            background: #f0efe8 !important;
+            color: #0f172a !important;
+        }
+        .bottom-3d-card {
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12) !important;
+            border-bottom: 4px solid #cbd5e1 !important;
+        }
+        .bottom-3d-card::before { display: none !important; }
+        .bottom-3d-headline {
+            background: none !important;
+            -webkit-text-fill-color: #0f172a !important;
+            color: #0f172a !important;
+            filter: none !important;
+        }
+        .join-team-title { color: #1d4ed8 !important; font-size: 22px !important; }
+        .dock-title { color: #0f172a !important; font-size: 20px !important; }
+
+        .btn-stack-action {
+            background: #f5f4ef !important;
+            color: #0f172a !important;
+            border: 1.5px solid #cbd5e1 !important;
+            font-size: 20px !important;
+            white-space: normal !important;
+            word-break: break-word !important;
+            line-height: 1.35 !important;
+        }
+        .btn-stack-action:hover,
+        .btn-stack-action:hover * { color: #ffffff !important; }
+
+        .dash-nav-btn {
+            background: #f5f4ef !important;
+            color: #0f172a !important;
+            border: 1.5px solid #cbd5e1 !important;
+            font-size: 20px !important;
+            white-space: normal !important;
+            word-break: break-word !important;
+            line-height: 1.3 !important;
+        }
+        .dash-nav-btn.active,
+        .dash-website-btn {
+            background: linear-gradient(135deg, #0284c7, #2563eb) !important;
+            color: #ffffff !important;
+            border-color: #2563eb !important;
+        }
+
+        .stage-desc,
+        .benefit-title,
+        .support-h,
+        .support-sub,
+        .bottom-3d-subline,
+        .modal-subline,
+        .portal-label,
+        .portal-input,
+        .user-screen-meta,
+        .user-screen-designation,
+        .course-module-title,
+        .course-index-header p,
+        .course-index-footer,
+        .dash-reading-card,
+        .status-notice-msg,
+        .stat-card-title,
+        .admin-table,
+        .admin-table th,
+        .admin-table td,
+        .hub-lecture-btn,
+        .hub-filter-btn,
+        #dashTabCourseIndex,
+        #dashMyCoursesLockNotice,
+        #dashMyCoursesApprovedBanner {
+            font-size: 20px !important;
+        }
+
+        .modal-heading,
+        .user-screen-name,
+        .stat-card-val,
+        .status-notice-title {
+            color: #0f172a !important;
+        }
+        .course-index-header h2 {
+            background: none !important;
+            -webkit-text-fill-color: #0f172a !important;
+            color: #0f172a !important;
+        }
+        .modal-subline,
+        .portal-label,
+        .user-screen-meta,
+        .stat-card-title,
+        .course-index-header p,
+        .course-index-footer {
+            color: #334155 !important;
+        }
+        .portal-input,
+        .portal-input option,
+        select.portal-input {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border: 1.5px solid #94a3b8 !important;
+        }
+        .modal-close-cross {
+            background: #e2e8f0 !important;
+            color: #0f172a !important;
+        }
+        .admin-table th {
+            background: #e7e5dc !important;
+            color: #0f172a !important;
+        }
+        .admin-table td {
+            color: #0f172a !important;
+            border-bottom: 1px solid #cbd5e1 !important;
+        }
+        .hub-lecture-btn {
+            background: #f5f4ef !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        .hub-lecture-btn.active {
+            background: #dbeafe !important;
+            border-color: #2563eb !important;
+            color: #0f172a !important;
+        }
+        .hub-filter-btn {
+            background: #f5f4ef !important;
+            color: #0f172a !important;
+            border: 1.5px solid #cbd5e1 !important;
+        }
+        .hub-filter-btn.active {
+            background: #2563eb !important;
+            color: #ffffff !important;
+        }
+
+        /* Guarantee dark readable ink inside off-white cards while preserving button text */
+        .dash-section-card [style*="color:#ffffff"],
+        .dash-section-card [style*="color: #ffffff"],
+        .dash-section-card [style*="color:#fff"],
+        .dash-section-card [style*="color: #fff"],
+        .dash-section-card [style*="color:#e2e8f0"],
+        .dash-section-card [style*="color:#f1f5f9"],
+        .dash-section-card [style*="color:#cbd5e1"],
+        .dash-section-card [style*="color:#94a3b8"],
+        .dash-header-card [style*="color:#ffffff"],
+        .dash-header-card [style*="color: #ffffff"],
+        .dash-header-card [style*="color:#94a3b8"],
+        #videoAccessModal [style*="color:#ffffff"],
+        #videoAccessModal [style*="color:#94a3b8"] {
+            color: #0f172a !important;
+        }
+        #dashCourseMatViewer > div[style*="background:#0f172a"],
+        #dashCourseMatViewer > div[style*="background:rgba(15,23,42"],
+        .dash-section-card div[style*="background: rgba(15, 23, 42"],
+        .dash-section-card div[style*="background: rgba(15,23,42"] {
+            background: #f5f4ef !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+            font-size: 20px !important;
+        }
+        .dash-section-card [style*="color:#fde047"],
+        .dash-section-card [style*="color: #fde047"] { color: #b45309 !important; }
+        .dash-section-card [style*="color:#7dd3fc"],
+        .dash-section-card [style*="color: #7dd3fc"] { color: #0369a1 !important; }
+        .dash-section-card [style*="color:#6ee7b7"],
+        .dash-section-card [style*="color: #6ee7b7"],
+        .dash-section-card [style*="color:#a7f3d0"],
+        .dash-section-card [style*="color:#34d399"] { color: #047857 !important; }
+        .dash-section-card button:not(.hub-lecture-btn):not(.course-select-card)[style*="background"],
+        .dash-section-card a[style*="background"] {
+            color: #ffffff !important;
+            font-size: 20px !important;
+        }
+        #dashMyCoursesGrid button {
+            background: #f5f4ef !important;
+            color: #0f172a !important;
+        }
+        #dashMyCoursesGrid button div { color: #0f172a !important; font-size: 20px !important; }
+
+        @media (max-width: 640px) {
+            body, .stage-desc, .welcome-sub, .benefit-title, .support-h, .support-sub,
+            .bottom-3d-subline, .portal-input, .btn-stack-action, .dash-nav-btn,
+            .admin-table th, .admin-table td {
+                font-size: 20px !important;
+            }
+            .stage-title { font-size: 26px !important; }
+        }
     </style>
 </head>
 <body>
