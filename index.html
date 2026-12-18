@@ -2192,6 +2192,98 @@
             color: #0f172a !important;
             filter: none !important;
         }
+        .bottom-3d-subline {
+            color: #1e293b !important;
+            text-shadow: none !important;
+            font-size: 18px !important;
+        }
+        .join-team-divider {
+            border-top-color: #cbd5e1 !important;
+        }
+        .demo-video-home-card {
+            background: #faf9f5 !important;
+            border: 1.5px solid #cbd5e1 !important;
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .demo-video-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .demo-video-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: #ffffff;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+        .demo-video-title {
+            font-family: 'Outfit', 'Hind Siliguri', sans-serif;
+            font-size: 24px;
+            font-weight: 900;
+            color: #0f172a;
+            line-height: 1.35;
+        }
+        .demo-video-desc {
+            font-size: 18px !important;
+            color: #334155 !important;
+            line-height: 1.65;
+        }
+        .demo-video-frame-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #0f172a;
+            border: 2px solid #94a3b8;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+        }
+        .demo-video-frame-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+        .demo-video-actions-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            background: #f0efe8;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 14px 18px;
+        }
+        .demo-channel-url-text {
+            font-size: 18px !important;
+            font-weight: 700;
+            color: #0f172a;
+            word-break: break-word;
+        }
+        .demo-channel-url-text a {
+            color: #1d4ed8;
+            text-decoration: underline;
+            font-weight: 800;
+        }
+        @media (max-width: 640px) {
+            .demo-video-home-card { padding: 18px 16px; }
+            .demo-video-title { font-size: 20px; }
+            .demo-video-actions-bar { flex-direction: column; align-items: stretch; text-align: center; }
+        }
         .join-team-title { color: #1d4ed8 !important; font-size: 20px !important; }
         .dock-title { color: #ffffff !important; font-size: 18px !important; }
         .left-command-sidebar .dock-header-label {
@@ -2635,6 +2727,31 @@
                 </div>
             </article>
 
+            <!-- Home Page Demo Video Showcase -->
+            <section class="demo-video-home-card" id="homeDemoVideoSection">
+                <div class="demo-video-header-row">
+                    <span class="demo-video-badge">🎬 DEMO VIDEO • FREE PREVIEW</span>
+                    <a href="https://www.youtube.com/@CONTENTWRITINGPOUNDINCOME" target="_blank" rel="noopener noreferrer" class="btn-3d-pill btn-3d-youtube" style="font-size: 16px; padding: 10px 18px;">
+                        ▶️ YOUTUBE CHANNEL ➔
+                    </a>
+                </div>
+                <h2 class="demo-video-title">DEMO VIDEO: CONTENT WRITING &amp; USD / POUND INCOME</h2>
+                <p class="demo-video-desc">
+                    কোর্স, কাজ এবং অনলাইন ইনকাম গাইডলাইন সম্পর্কে বিস্তারিত জানতে নিচের ডেমো ভিডিওটি দেখুন অথবা সরাসরি আমাদের YouTube চ্যানেল ভিজিট করুন।
+                </p>
+                <div class="demo-video-frame-wrap">
+                    <iframe src="https://www.youtube-nocookie.com/embed/LVkgpZRI3B0?rel=0&modestbranding=1" title="MASSBD Demo Video - Welcome Speech" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+                <div class="demo-video-actions-bar">
+                    <div class="demo-channel-url-text">
+                        📺 YouTube Channel URL: <a href="https://www.youtube.com/@CONTENTWRITINGPOUNDINCOME" target="_blank" rel="noopener noreferrer">https://www.youtube.com/@CONTENTWRITINGPOUNDINCOME</a>
+                    </div>
+                    <a href="https://www.youtube.com/@CONTENTWRITINGPOUNDINCOME" target="_blank" rel="noopener noreferrer" class="btn-3d-pill btn-3d-youtube" style="font-size: 16px; justify-content: center;">
+                        🎬 সব ডেমো ভিডিও দেখুন ➔
+                    </a>
+                </div>
+            </section>
+
             <!-- Bottom Training Fee Banner -->
             <div class="fee-card-banner">
                 <div class="fee-info-group">
@@ -2667,9 +2784,12 @@
                 <a href="https://wa.me/8801758871568" target="_blank" rel="noopener noreferrer" class="btn-3d-pill btn-3d-whatsapp">
                     💬 হোয়াটসঅ্যাপ: +8801758871568
                 </a>
-                <button type="button" onclick="handleVideoLecturesClick()" class="btn-3d-pill btn-3d-video">
-                    🎬 চ্যানেলে ভিডিও দেখুন
-                </button>
+                <a href="#homeDemoVideoSection" class="btn-3d-pill btn-3d-video">
+                    🎬 ডেমো ভিডিও দেখুন
+                </a>
+                <a href="https://www.youtube.com/@CONTENTWRITINGPOUNDINCOME" target="_blank" rel="noopener noreferrer" class="btn-3d-pill btn-3d-youtube">
+                    ▶️ চ্যানেলে ভিডিও দেখুন ➔
+                </a>
                 <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" rel="noopener noreferrer" class="btn-3d-pill btn-3d-training">
                     🚀 পেইড ট্রেনিং শুরু করুন
                 </a>
