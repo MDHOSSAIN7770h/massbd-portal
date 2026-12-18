@@ -676,6 +676,10 @@
                                 <input type="tel" id="editUserPhone" placeholder="01XXXXXXXXX" required>
                             </div>
                             <div class="admin-editor-field">
+                                <label>লগইন পাসওয়ার্ড (Password - ঐচ্ছিক)</label>
+                                <input type="text" id="editUserPassword" placeholder="Login Password">
+                            </div>
+                            <div class="admin-editor-field">
                                 <label>পদবী (Designation - Set By Admin)</label>
                                 <input type="text" id="editUserDesignation" placeholder="e.g. Content Writer">
                             </div>
@@ -2016,6 +2020,7 @@
             document.getElementById('editUserName').value = '';
             document.getElementById('editUserEmail').value = '';
             document.getElementById('editUserPhone').value = '';
+            if (document.getElementById('editUserPassword')) document.getElementById('editUserPassword').value = '';
             document.getElementById('editUserDesignation').value = '';
             document.getElementById('editUserPayoutMethod').value = 'Bkash';
             document.getElementById('editUserPayoutAccount').value = '';
@@ -2037,6 +2042,7 @@
             document.getElementById('editUserName').value = rec.name || rec.fullName || '';
             document.getElementById('editUserEmail').value = rec.email || '';
             document.getElementById('editUserPhone').value = rec.phone || '';
+            if (document.getElementById('editUserPassword')) document.getElementById('editUserPassword').value = rec.password || '';
             document.getElementById('editUserDesignation').value = rec.designation || '';
             document.getElementById('editUserPayoutMethod').value = rec.payoutMethod || 'Bkash';
             document.getElementById('editUserPayoutAccount').value = rec.payoutAccount || '';
@@ -2061,6 +2067,7 @@
             const name = document.getElementById('editUserName').value.trim();
             const email = document.getElementById('editUserEmail').value.trim().toLowerCase();
             const phone = document.getElementById('editUserPhone').value.trim();
+            const password = (document.getElementById('editUserPassword')?.value || '').trim();
             const designation = document.getElementById('editUserDesignation').value.trim();
             const payoutMethod = document.getElementById('editUserPayoutMethod').value;
             const payoutAccount = document.getElementById('editUserPayoutAccount').value.trim();
@@ -2079,6 +2086,7 @@
                     name,
                     email,
                     phone,
+                    password,
                     designation,
                     payoutMethod,
                     payoutAccount,
@@ -2095,6 +2103,7 @@
                     name,
                     email,
                     phone,
+                    password,
                     designation,
                     payoutMethod,
                     payoutAccount,
@@ -2969,6 +2978,7 @@
                     name,
                     email,
                     phone,
+                    password,
                     designation,
                     trxId: 'ADMIN_ENROLLED',
                     claimedPaid: 0,

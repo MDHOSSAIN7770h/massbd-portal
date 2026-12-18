@@ -2079,11 +2079,11 @@
                 </div>
 
                 <button class="btn-header-login" id="headerLoginBtn" onclick="openLoginModal()">
-                    🔑 সাইন আপ / লগইন
+                    ✍️ সাইন আপ (SIGN UP)
                 </button>
 
-                <button type="button" class="btn-header-login" id="emailMobileLoginBtn" onclick="openEmailMobileLoginModal()">
-                    📧 LOGIN
+                <button type="button" class="btn-header-login" id="emailMobileLoginBtn" onclick="openEmailMobileLoginModal()" style="background: linear-gradient(135deg, #059669, #10b981);">
+                    🔐 লগইন (LOGIN)
                 </button>
 
                 <a href="admin.html" target="_blank" rel="noopener noreferrer" class="btn-header-admin" title="নতুন পেজে এডমিন ডিরেক্ট কন্ট্রোল প্যানেল খুলুন">
@@ -2110,13 +2110,13 @@
             </a>
 
             <!-- 2. Read Magazine -->
-            <a href="https://sites.google.com/view/news-protal/home" target="_blank" class="btn-stack-action btn-magazine-stack" onclick="return requireStudentLogin(event)">
+            <a href="https://sites.google.com/view/news-protal/home" target="_blank" rel="noopener noreferrer" class="btn-stack-action btn-magazine-stack">
                 <span class="icon-label">📖 READ MAGAZINE</span>
                 <span class="arrow-symbol">➔</span>
             </a>
 
             <!-- 3. Certificate Verification -->
-            <button type="button" onclick="if(requireStudentLogin(event)) openCertModal()" class="btn-stack-action btn-cert-stack">
+            <button type="button" onclick="openCertModal()" class="btn-stack-action btn-cert-stack">
                 <span class="icon-label">📜 CERTIFICATE VERIFICATION</span>
                 <span class="arrow-symbol">➔</span>
             </button>
@@ -2140,7 +2140,7 @@
             </button>
 
             <!-- 6. WRITING AND USD INCOME -->
-            <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" class="btn-stack-action btn-writing-income-stack" onclick="return requireStudentLogin(event)">
+            <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" class="btn-stack-action btn-writing-income-stack">
                 <span class="icon-label">✍️ WRITING AND USD INCOME</span>
                 <span class="arrow-symbol">➔</span>
             </a>
@@ -2170,13 +2170,13 @@
             </a>
 
             <!-- 9. Other Training -->
-            <a href="https://sites.google.com/view/ai-based-marketing-/training-list?authuser=2" target="_blank" class="btn-stack-action btn-other-stack" onclick="return requireStudentLogin(event)">
+            <a href="https://sites.google.com/view/ai-based-marketing-/training-list?authuser=2" target="_blank" rel="noopener noreferrer" class="btn-stack-action btn-other-stack">
                 <span class="icon-label">🎓 OTHER TRAINING</span>
                 <span class="arrow-symbol">➔</span>
             </a>
 
             <!-- 10. AI Training -->
-            <a href="https://sites.google.com/view/aibased-trainign-program/ai-automation" target="_blank" class="btn-stack-action btn-ai-stack" onclick="return requireStudentLogin(event)">
+            <a href="https://sites.google.com/view/aibased-trainign-program/ai-automation" target="_blank" rel="noopener noreferrer" class="btn-stack-action btn-ai-stack">
                 <span class="icon-label">🤖 AI TRAINING</span>
                 <span class="arrow-symbol">➔</span>
             </a>
@@ -2347,12 +2347,12 @@
         </div>
     </div>
 
-    <!-- 2. WIDENED STUDENT SIGN UP / LOGIN MODAL (OFF-WHITE) -->
+    <!-- 2. STUDENT SIGN UP MODAL (OFF-WHITE) -->
     <div class="portal-modal-overlay" id="loginModal">
         <div class="portal-modal-box modal-offwhite">
             <button class="modal-close-cross" onclick="closeLoginModal()">✕</button>
-            <div class="modal-heading">🔑 স্টুডেন্ট সাইন আপ / লগইন</div>
-            <div class="modal-subline" id="loginModalSubline">সাইন আপ ও লগইন করলেই সব পেজ ভিজিট করতে পারবেন (Video Lectures-এর জন্য অ্যাডমিন অনুমোদন প্রয়োজন হবে)</div>
+            <div class="modal-heading">✍️ স্টুডেন্ট সাইন আপ (SIGN UP)</div>
+            <div class="modal-subline" id="loginModalSubline">নতুন একাউন্ট তৈরি করুন — এরপর আপনার ইমেইল এবং মোবাইল নম্বর অথবা পাসওয়ার্ড দিয়ে লগইন করুন। (Video Lecture ও Admin Panel বাদে সব পেজ উন্মুক্ত)</div>
 
             <form onsubmit="handleStudentLogin(event)">
                 <div class="form-grid-two">
@@ -2364,30 +2364,41 @@
 
                     <!-- Column 2: Registered Email -->
                     <div class="portal-form-group">
-                        <label class="portal-label">ইমেইল এড্রেস (REGISTERED EMAIL)</label>
+                        <label class="portal-label">ইমেইল এড্রেস (EMAIL)</label>
                         <input type="email" id="stuEmail" class="portal-input" placeholder="name@example.com" required>
                     </div>
 
                     <!-- Column 1: Mobile -->
                     <div class="portal-form-group">
-                        <label class="portal-label">মোবাইল নম্বর (PHONE / BKASH / NAGAD)</label>
+                        <label class="portal-label">মোবাইল নম্বর (MOBILE NO / BKASH / NAGAD)</label>
                         <input type="tel" id="stuPhone" class="portal-input" placeholder="017XXXXXXXX" required>
                     </div>
 
-                    <!-- Column 2: TrxID -->
+                    <!-- Column 2: Password -->
+                    <div class="portal-form-group">
+                        <label class="portal-label">পাসওয়ার্ড সেট করুন (PASSWORD - লগইন-এর জন্য)</label>
+                        <input type="password" id="stuPassword" class="portal-input" placeholder="আপনার পাসওয়ার্ড লিখুন" required>
+                    </div>
+
+                    <!-- Column 1: TrxID -->
                     <div class="portal-form-group">
                         <label class="portal-label">ট্রানজেকশন আইডি (TRXID - ঐচ্ছিক)</label>
                         <input type="text" id="stuTrxId" class="portal-input" placeholder="e.g. Bkash TrxID (পেমেন্ট করে থাকলে)">
                     </div>
 
-                    <!-- Full Width: Paid Amount -->
-                    <div class="portal-form-group form-grid-full">
+                    <!-- Column 2: Paid Amount -->
+                    <div class="portal-form-group">
                         <label class="portal-label">পরিশোধিত টাকার পরিমাণ (PAID AMOUNT - BDT, ঐচ্ছিক)</label>
-                        <input type="number" id="stuPaidAmount" class="portal-input" placeholder="e.g. 18500 অথবা 0 (এখনও পেমেন্ট না করলে)" min="0">
+                        <input type="number" id="stuPaidAmount" class="portal-input" placeholder="e.g. 18500 অথবা 0" min="0">
                     </div>
                 </div>
 
-                <button type="submit" class="portal-btn-primary">সাইন আপ / লগইন করুন</button>
+                <button type="submit" class="portal-btn-primary">✍️ সাইন আপ সম্পন্ন করুন (SIGN UP)</button>
+                <div style="text-align:center; margin-top:12px;">
+                    <button type="button" onclick="closeLoginModal(); openEmailMobileLoginModal();" style="background:transparent; border:1px solid #94a3b8; color:#1e293b; padding:7px 14px; border-radius:9px; font-size:12.5px; font-weight:800; cursor:pointer;">
+                        🔐 ইতিমধ্যে সাইন আপ করা আছে? লগইন করুন (Login Only)
+                    </button>
+                </div>
             </form>
 
             <!-- User Approval Status Notice Box -->
@@ -2415,12 +2426,12 @@
         </div>
     </div>
 
-    <!-- Login Modal: Email & Mobile No Only -->
+    <!-- Login Modal: Email AND (Mobile No OR Password) Only -->
     <div class="portal-modal-overlay" id="emailMobileLoginModal">
         <div class="portal-modal-box modal-offwhite" style="max-width: 560px;">
             <button type="button" class="modal-close-cross" onclick="closeEmailMobileLoginModal()">✕</button>
-            <div class="modal-heading">📧 লগইন (EMAIL &amp; MOBILE NO)</div>
-            <div class="modal-subline">শুধুমাত্র আপনার রেজিস্টার্ড ইমেইল ও মোবাইল নম্বর দিয়ে লগইন করুন</div>
+            <div class="modal-heading">🔐 স্টুডেন্ট লগইন (LOGIN ONLY)</div>
+            <div class="modal-subline">আপনার রেজিস্টার্ড ইমেইল এবং (মোবাইল নম্বর অথবা পাসওয়ার্ড) দিয়ে লগইন করুন</div>
 
             <form onsubmit="handleEmailMobileOnlyLogin(event)">
                 <div class="portal-form-group">
@@ -2429,11 +2440,16 @@
                 </div>
 
                 <div class="portal-form-group">
-                    <label class="portal-label">মোবাইল নম্বর (MOBILE NO)</label>
-                    <input type="tel" id="onlyLoginPhone" class="portal-input" placeholder="017XXXXXXXX" required>
+                    <label class="portal-label">মোবাইল নম্বর অথবা পাসওয়ার্ড (MOBILE NO OR PASSWORD)</label>
+                    <input type="text" id="onlyLoginPhone" class="portal-input" placeholder="017XXXXXXXX অথবা আপনার Password লিখুন" required>
                 </div>
 
-                <button type="submit" class="portal-btn-primary">লগইন করুন (LOGIN)</button>
+                <button type="submit" class="portal-btn-primary">🔓 লগইন করুন (LOGIN)</button>
+                <div style="text-align:center; margin-top:12px;">
+                    <button type="button" onclick="closeEmailMobileLoginModal(); openLoginModal();" style="background:transparent; border:1px solid #94a3b8; color:#1e293b; padding:7px 14px; border-radius:9px; font-size:12.5px; font-weight:800; cursor:pointer;">
+                        ✍️ নতুন স্টুডেন্ট? আগে Sign Up করুন
+                    </button>
+                </div>
             </form>
 
             <div class="status-notice-box" id="onlyLoginStatusBox" style="display: none; margin-top: 14px;">
@@ -2457,8 +2473,8 @@
                         <input type="email" id="videoVerifyEmail" class="portal-input" placeholder="name@example.com" required>
                     </div>
                     <div class="portal-form-group">
-                        <label class="portal-label">মোবাইল নম্বর (MOBILE NO)</label>
-                        <input type="tel" id="videoVerifyPhone" class="portal-input" placeholder="017XXXXXXXX" required>
+                        <label class="portal-label">মোবাইল নম্বর অথবা পাসওয়ার্ড (MOBILE NO OR PASSWORD)</label>
+                        <input type="text" id="videoVerifyPhone" class="portal-input" placeholder="017XXXXXXXX অথবা Password" required>
                     </div>
                 </div>
                 <button type="submit" class="portal-btn-primary" style="background: linear-gradient(135deg, #e11d48, #f97316);">
@@ -3429,7 +3445,8 @@
         async function handleEmailMobileOnlyLogin(e) {
             e.preventDefault();
             const email = normalizeEmailValue(document.getElementById('onlyLoginEmail').value);
-            const phone = normalizePhoneValue(document.getElementById('onlyLoginPhone').value);
+            const rawCredential = document.getElementById('onlyLoginPhone').value.trim();
+            const normPhone = normalizePhoneValue(rawCredential);
             const box = document.getElementById('onlyLoginStatusBox');
             const titleEl = document.getElementById('onlyLoginStatusTitle');
             const msgEl = document.getElementById('onlyLoginStatusMsg');
@@ -3438,13 +3455,16 @@
             titleEl.innerText = '⏳ যাচাই করা হচ্ছে...';
             titleEl.style.color = '#b45309';
             msgEl.style.color = '#92400e';
-            msgEl.innerText = 'আপনার ইমেইল ও মোবাইল নম্বর যাচাই করা হচ্ছে...';
+            msgEl.innerText = 'আপনার ইমেইল এবং মোবাইল নম্বর / পাসওয়ার্ড যাচাই করা হচ্ছে...';
             box.style.display = 'block';
 
             const records = await fetchCloudRecords();
             const matched = records.find(r =>
                 normalizeEmailValue(r.email) === email &&
-                normalizePhoneValue(r.phone) === phone
+                (
+                    (normPhone && normalizePhoneValue(r.phone) === normPhone) ||
+                    (r.password && String(r.password).trim() === rawCredential)
+                )
             );
 
             if (matched) {
@@ -3462,17 +3482,21 @@
                 titleEl.innerText = '❌ লগইন ব্যর্থ হয়েছে';
                 titleEl.style.color = '#b45309';
                 msgEl.style.color = '#92400e';
-                msgEl.innerHTML = 'এই ইমেইল ও মোবাইল নম্বরের সাথে কোনো অ্যাকাউন্ট পাওয়া যায়নি।';
+                msgEl.innerHTML = 'সঠিক ইমেইল এবং মোবাইল নম্বর অথবা পাসওয়ার্ড দিন (অথবা আগে Sign Up করুন)।';
             }
         }
 
-        function findMatchingApprovedStudent(records, email, phone) {
+        function findMatchingApprovedStudent(records, email, credential) {
             const normEmail = normalizeEmailValue(email);
-            const normPhone = normalizePhoneValue(phone);
-            if (!normEmail || !normPhone) return null;
+            const rawCred = String(credential || '').trim();
+            const normPhone = normalizePhoneValue(rawCred);
+            if (!normEmail || !rawCred) return null;
             return records.find(r =>
                 normalizeEmailValue(r.email) === normEmail &&
-                normalizePhoneValue(r.phone) === normPhone
+                (
+                    (normPhone && normalizePhoneValue(r.phone) === normPhone) ||
+                    (r.password && String(r.password).trim() === rawCred)
+                )
             ) || null;
         }
 
@@ -3843,13 +3867,14 @@
         }
 
         // ==========================================
-        // SIGN UP & LOGIN (ACCESS ALL GENERAL PAGES)
+        // SIGN UP & REDIRECT TO LOGIN FORM
         // ==========================================
         async function handleStudentLogin(e) {
             e.preventDefault();
             const name = document.getElementById('stuName').value.trim();
             const email = normalizeEmailValue(document.getElementById('stuEmail').value);
             const phone = document.getElementById('stuPhone').value.trim();
+            const password = (document.getElementById('stuPassword')?.value || '').trim();
             const trxId = document.getElementById('stuTrxId').value.trim() || 'N/A';
             const paidRaw = document.getElementById('stuPaidAmount').value;
             const paidAmount = paidRaw !== '' ? Math.max(0, parseFloat(paidRaw) || 0) : 0;
@@ -3869,6 +3894,7 @@
                 record.name = name || getDisplayName(record);
                 record.email = email;
                 record.phone = phone;
+                if (password) record.password = password;
                 if (trxId !== 'N/A') record.trxId = trxId;
                 if (paidAmount > 0 && !record.receivedAmount) record.receivedAmount = paidAmount;
                 const fee = (record.courseFee !== undefined && record.courseFee !== null && record.courseFee !== '') ? parseFloat(record.courseFee) : STANDARD_COURSE_FEE;
@@ -3881,6 +3907,7 @@
                     name,
                     email,
                     phone,
+                    password,
                     trxId,
                     claimedPaid: paidAmount,
                     receivedAmount: paidAmount,
@@ -3902,39 +3929,36 @@
                     trxId,
                     amount: paidAmount,
                     status: record.status === 'VERIFIED' ? 'VERIFIED' : 'PENDING',
-                    note: 'Submitted via Sign Up / Login',
+                    note: 'Submitted via Sign Up',
                     timestamp
                 });
             }
-            setActiveUser(record);
 
             noticeBox.className = 'status-notice-box status-notice-approved';
-            noticeTitle.innerHTML = '✅ সাইন আপ ও লগইন সফল হয়েছে!';
+            noticeTitle.innerHTML = '✅ সাইন আপ সফল হয়েছে!';
             noticeTitle.style.color = '#047857';
             noticeMsg.style.color = '#065f46';
-
-            if (record.status === 'VERIFIED') {
-                noticeMsg.innerHTML = `স্বাগতম <strong>${escapeHtml(getDisplayName(record))}</strong>! আপনার অ্যাকাউন্ট অ্যাডমিন অনুমোদিত। আপনি এখন সব পেজ এবং <strong>VIDEO LECTURES</strong> ভিজিট করতে পারবেন।`;
-                noticeActions.innerHTML = `
-                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                        <button type="button" onclick="closeLoginModal()" class="btn-action-pill" style="background:#3b82f6; color:#fff; border:none; cursor:pointer;">সব পেজ দেখুন</button>
-                        <button type="button" onclick="closeLoginModal(); handleVideoLecturesClick();" class="btn-action-pill" style="background:#10b981; color:#fff; border:none; cursor:pointer;">🎬 VIDEO LECTURES ➔</button>
-                    </div>
-                `;
-            } else {
-                noticeMsg.innerHTML = `
-                    স্বাগতম <strong>${escapeHtml(getDisplayName(record))}</strong>! আপনি এখন পোর্টালের <strong>সব পেজ ভিজিট করতে পারবেন</strong>।<br>
-                    <strong>দ্রষ্টব্য:</strong> শুধুমাত্র <strong>VIDEO LECTURES</strong>-এ প্রবেশের জন্য অ্যাডমিন অনুমোদন প্রয়োজন (অ্যাপ্রুভালের জন্য অপেক্ষা করুন বা কল করুন: 01758871568)।
-                `;
-                noticeActions.innerHTML = `
-                    <button type="button" onclick="closeLoginModal()" class="btn-action-pill" style="background:#10b981; color:#fff; border:none; cursor:pointer;">✓ সব পেজ ভিজিট করুন</button>
-                `;
-            }
+            noticeMsg.innerHTML = `স্বাগতম <strong>${escapeHtml(getDisplayName(record))}</strong>! এখন আপনার <strong>ইমেইল</strong> এবং <strong>মোবাইল নম্বর অথবা পাসওয়ার্ড</strong> দিয়ে Login করুন।`;
+            noticeActions.innerHTML = `
+                <button type="button" onclick="proceedFromSignUpToLogin('${escapeHtml(email)}')" class="btn-action-pill" style="background:#059669; color:#fff; border:none; cursor:pointer;">🔐 Login ফর্মে যান ➔</button>
+            `;
             noticeBox.style.display = 'block';
 
             setTimeout(() => {
-                closeLoginModal();
-            }, 1500);
+                proceedFromSignUpToLogin(email);
+            }, 1100);
+        }
+
+        function proceedFromSignUpToLogin(prefillEmail) {
+            closeLoginModal();
+            openEmailMobileLoginModal();
+            const emailInput = document.getElementById('onlyLoginEmail');
+            const credInput = document.getElementById('onlyLoginPhone');
+            if (emailInput && prefillEmail) emailInput.value = prefillEmail;
+            if (credInput) {
+                credInput.value = '';
+                credInput.focus();
+            }
         }
 
         // Sync active student status on load
@@ -4059,10 +4083,26 @@
         let pendingStampPhotoDataUrl = null;
 
         async function openUserDashboard(initialTab = 'profile') {
-            if (!requireStudentLogin()) return;
+            if (initialTab === 'mycourses' || initialTab === 'classschedule' || initialTab === 'exampanel') {
+                if (!getActiveUser() && !isAdminFreeAccess()) {
+                    openEmailMobileLoginModal();
+                    return;
+                }
+            }
 
             let active = getActiveUser();
-            if (!active.isAdminSession) {
+            if (!active) {
+                active = {
+                    name: 'GUEST VISITOR',
+                    email: '',
+                    phone: '',
+                    designation: 'Guest Mode (সাইন আপ বা লগইন করলে আপনার ব্যক্তিগত ডেটা দেখাবে)',
+                    status: 'PENDING',
+                    courseFee: STANDARD_COURSE_FEE,
+                    receivedAmount: 0,
+                    isGuestSession: true
+                };
+            } else if (!active.isAdminSession) {
                 const records = await fetchCloudRecords();
                 const latest = findMatchingApprovedStudent(records, active.email, active.phone);
                 if (latest) {
@@ -4907,9 +4947,18 @@
             }
         }
 
+        function requireLoginForDashboardSubmit() {
+            const active = getActiveUser();
+            if (active) return active;
+            alert('এই তথ্য সাবমিট করতে প্রথমে আপনার ইমেইল এবং (মোবাইল নম্বর অথবা পাসওয়ার্ড) দিয়ে Login করুন।');
+            closeUserDashboard();
+            openEmailMobileLoginModal();
+            return null;
+        }
+
         async function addUserPaymentReceived(e) {
             e.preventDefault();
-            const active = getActiveUser();
+            const active = requireLoginForDashboardSubmit();
             if (!active) return;
             const description = document.getElementById('dashRecvJobDesc').value.trim();
             const amount = Math.max(1, parseFloat(document.getElementById('dashRecvAmount').value) || 0);
@@ -4934,7 +4983,7 @@
 
         async function submitUserWithdrawalRequest(e) {
             e.preventDefault();
-            const active = getActiveUser();
+            const active = requireLoginForDashboardSubmit();
             if (!active) return;
             const method = document.getElementById('dashWithdrawMethod').value;
             const account = document.getElementById('dashWithdrawAccount').value.trim();
@@ -5029,7 +5078,7 @@
 
         async function saveUserProfile(e) {
             e.preventDefault();
-            const active = getActiveUser();
+            const active = requireLoginForDashboardSubmit();
             if (!active) return;
 
             const name = document.getElementById('dashProfileName').value.trim();
@@ -5101,7 +5150,7 @@
 
         async function submitUserPaymentRequest(e) {
             e.preventDefault();
-            const active = getActiveUser();
+            const active = requireLoginForDashboardSubmit();
             if (!active) return;
 
             const method = document.getElementById('dashPayReqMethod').value;
@@ -5154,7 +5203,7 @@
 
         async function submitMessageToMdCeo(e) {
             e.preventDefault();
-            const active = getActiveUser();
+            const active = requireLoginForDashboardSubmit();
             if (!active) return;
 
             const subject = document.getElementById('dashMdSubject').value.trim();
