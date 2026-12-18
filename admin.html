@@ -611,13 +611,13 @@
         }
 
         /* =========================================================
-           GLOBAL OFF-WHITE THEME + 20PX TEXT SYSTEM (ALL DEVICES)
+           GLOBAL OFF-WHITE THEME + 18PX TEXT SYSTEM (ALL DEVICES)
            ========================================================= */
         html, body {
             background: #f5f4ef !important;
             background-image: none !important;
             color: #0f172a !important;
-            font-size: 20px !important;
+            font-size: 18px !important;
         }
         .admin-topbar {
             background: #faf9f5 !important;
@@ -633,7 +633,12 @@
             font-size: 18px !important;
         }
         @media (min-width: 921px) {
-            .admin-workspace-grid { grid-template-columns: 325px minmax(0, 1fr) !important; }
+            .admin-workspace-grid { grid-template-columns: 330px minmax(0, 1fr) !important; }
+            .admin-left-sidebar {
+                position: static !important;
+                max-height: none !important;
+                overflow: visible !important;
+            }
         }
         .admin-card-container,
         .admin-auth-box,
@@ -652,7 +657,12 @@
             background: #f5f4ef !important;
             color: #0f172a !important;
             border: 1.5px solid #cbd5e1 !important;
-            font-size: 20px !important;
+            font-size: 18px !important;
+            padding: 11px 13px !important;
+            flex-shrink: 0 !important;
+            height: auto !important;
+            min-height: 46px !important;
+            overflow: visible !important;
             white-space: normal !important;
             word-break: break-word !important;
             line-height: 1.35 !important;
@@ -686,7 +696,7 @@
         #adminDataSection label,
         #adminDataSection label span {
             color: #0f172a !important;
-            font-size: 20px !important;
+            font-size: 18px !important;
         }
         .modal-heading,
         .admin-editor-title,
@@ -699,7 +709,7 @@
         .stat-card-title,
         .admin-sidebar-section-label {
             color: #334155 !important;
-            font-size: 20px !important;
+            font-size: 18px !important;
         }
         .portal-input,
         .admin-search-input,
@@ -712,7 +722,7 @@
             background: #ffffff !important;
             color: #0f172a !important;
             border: 1.5px solid #94a3b8 !important;
-            font-size: 20px !important;
+            font-size: 18px !important;
         }
         .admin-editor-field select option {
             background: #ffffff !important;
@@ -721,7 +731,7 @@
         .admin-table,
         .admin-table th,
         .admin-table td {
-            font-size: 20px !important;
+            font-size: 18px !important;
             color: #0f172a !important;
         }
         .admin-table th {

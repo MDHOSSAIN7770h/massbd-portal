@@ -2075,13 +2075,13 @@
         }
 
         /* =========================================================
-           GLOBAL OFF-WHITE THEME + 20PX TEXT SYSTEM (ALL DEVICES)
+           GLOBAL OFF-WHITE THEME + 18PX TEXT SYSTEM (ALL DEVICES)
            ========================================================= */
         html, body {
             background: #f5f4ef !important;
             background-image: none !important;
             color: #0f172a !important;
-            font-size: 20px !important;
+            font-size: 18px !important;
         }
 
         .glass-header {
@@ -2099,7 +2099,7 @@
             background: none !important;
             -webkit-text-fill-color: #0f172a !important;
             color: #0f172a !important;
-            font-size: 20px !important;
+            font-size: 18px !important;
         }
         .notif-bell-btn {
             background: #f5f4ef !important;
@@ -2110,20 +2110,30 @@
             border: 1.5px solid #cbd5e1 !important;
             color: #0f172a !important;
         }
-        .notif-drawer div, .notif-item { color: #0f172a !important; font-size: 20px !important; }
+        .notif-drawer div, .notif-item { color: #0f172a !important; font-size: 18px !important; }
         .user-session-pill {
             background: #faf9f5 !important;
             border-color: #cbd5e1 !important;
             color: #0f172a !important;
-            font-size: 20px !important;
+            font-size: 18px !important;
         }
         .user-session-pill span { color: #0f172a !important; }
 
         @media (min-width: 900px) {
-            .portal-workspace { grid-template-columns: 335px minmax(0, 1fr) !important; }
+            .portal-workspace { grid-template-columns: 330px minmax(0, 1fr) !important; }
         }
         @media (min-width: 861px) {
-            .dash-workspace-grid { grid-template-columns: 310px minmax(0, 1fr) !important; }
+            .left-command-sidebar {
+                position: static !important;
+                max-height: none !important;
+                overflow: visible !important;
+            }
+            .dash-workspace-grid { grid-template-columns: 300px minmax(0, 1fr) !important; }
+            .dash-action-bar {
+                position: static !important;
+                max-height: none !important;
+                overflow: visible !important;
+            }
         }
 
         .left-command-sidebar,
@@ -2164,14 +2174,19 @@
             color: #0f172a !important;
             filter: none !important;
         }
-        .join-team-title { color: #1d4ed8 !important; font-size: 22px !important; }
-        .dock-title { color: #0f172a !important; font-size: 20px !important; }
+        .join-team-title { color: #1d4ed8 !important; font-size: 20px !important; }
+        .dock-title { color: #0f172a !important; font-size: 18px !important; }
 
         .btn-stack-action {
             background: #f5f4ef !important;
             color: #0f172a !important;
             border: 1.5px solid #cbd5e1 !important;
-            font-size: 20px !important;
+            font-size: 18px !important;
+            padding: 11px 14px !important;
+            flex-shrink: 0 !important;
+            height: auto !important;
+            min-height: 46px !important;
+            overflow: visible !important;
             white-space: normal !important;
             word-break: break-word !important;
             line-height: 1.35 !important;
@@ -2183,7 +2198,10 @@
             background: #f5f4ef !important;
             color: #0f172a !important;
             border: 1.5px solid #cbd5e1 !important;
-            font-size: 20px !important;
+            font-size: 18px !important;
+            flex-shrink: 0 !important;
+            height: auto !important;
+            min-height: 44px !important;
             white-space: normal !important;
             word-break: break-word !important;
             line-height: 1.3 !important;
@@ -2219,7 +2237,7 @@
         #dashTabCourseIndex,
         #dashMyCoursesLockNotice,
         #dashMyCoursesApprovedBanner {
-            font-size: 20px !important;
+            font-size: 18px !important;
         }
 
         .modal-heading,
@@ -2303,7 +2321,7 @@
             background: #f5f4ef !important;
             color: #0f172a !important;
             border-color: #cbd5e1 !important;
-            font-size: 20px !important;
+            font-size: 18px !important;
         }
         .dash-section-card [style*="color:#fde047"],
         .dash-section-card [style*="color: #fde047"] { color: #b45309 !important; }
@@ -2316,21 +2334,21 @@
         .dash-section-card button:not(.hub-lecture-btn):not(.course-select-card)[style*="background"],
         .dash-section-card a[style*="background"] {
             color: #ffffff !important;
-            font-size: 20px !important;
+            font-size: 18px !important;
         }
         #dashMyCoursesGrid button {
             background: #f5f4ef !important;
             color: #0f172a !important;
         }
-        #dashMyCoursesGrid button div { color: #0f172a !important; font-size: 20px !important; }
+        #dashMyCoursesGrid button div { color: #0f172a !important; font-size: 18px !important; }
 
         @media (max-width: 640px) {
             body, .stage-desc, .welcome-sub, .benefit-title, .support-h, .support-sub,
             .bottom-3d-subline, .portal-input, .btn-stack-action, .dash-nav-btn,
             .admin-table th, .admin-table td {
-                font-size: 20px !important;
+                font-size: 18px !important;
             }
-            .stage-title { font-size: 26px !important; }
+            .stage-title { font-size: 24px !important; }
         }
     </style>
 </head>

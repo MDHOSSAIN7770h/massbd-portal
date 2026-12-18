@@ -532,12 +532,12 @@
         }
 
         /* =========================================================
-           GLOBAL OFF-WHITE THEME + 20PX TEXT SYSTEM (ALL DEVICES)
+           GLOBAL OFF-WHITE THEME + 18PX TEXT SYSTEM (ALL DEVICES)
            ========================================================= */
         html, body {
             background: #f5f4ef !important;
             color: #0f172a !important;
-            font-size: 20px !important;
+            font-size: 18px !important;
         }
         .topbar {
             background: #faf9f5 !important;
@@ -546,7 +546,12 @@
         }
         .brand { color: #0f172a !important; }
         @media (min-width: 901px) {
-            .page-main { grid-template-columns: 335px minmax(0, 1fr) !important; }
+            .page-main { grid-template-columns: 330px minmax(0, 1fr) !important; }
+            .left-command-sidebar {
+                position: static !important;
+                max-height: none !important;
+                overflow: visible !important;
+            }
         }
         .left-command-sidebar,
         .welcome-card,
@@ -574,7 +579,12 @@
             background: #f5f4ef !important;
             color: #0f172a !important;
             border: 1.5px solid #cbd5e1 !important;
-            font-size: 20px !important;
+            font-size: 18px !important;
+            padding: 11px 14px !important;
+            flex-shrink: 0 !important;
+            height: auto !important;
+            min-height: 46px !important;
+            overflow: visible !important;
             white-space: normal !important;
             word-break: break-word !important;
             line-height: 1.35 !important;
@@ -585,7 +595,7 @@
             color: #ffffff !important;
             border-color: #2563eb !important;
         }
-        .dock-title { color: #0f172a !important; font-size: 20px !important; }
+        .dock-title { color: #0f172a !important; font-size: 18px !important; }
         .welcome-title {
             background: none !important;
             -webkit-text-fill-color: #0f172a !important;
@@ -604,7 +614,7 @@
         .course-hub-card p,
         .course-hub-card div,
         .course-hub-card span {
-            font-size: 20px !important;
+            font-size: 18px !important;
             color: #0f172a !important;
         }
         .portal-input {
@@ -622,9 +632,9 @@
         .course-hub-card a[style*="background"],
         .btn-home, .btn-cyan, .btn-green {
             color: #ffffff !important;
-            font-size: 20px !important;
+            font-size: 18px !important;
         }
-        .btn-amber { color: #0f172a !important; font-size: 20px !important; }
+        .btn-amber { color: #0f172a !important; font-size: 18px !important; }
     </style>
 </head>
 <body>
