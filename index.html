@@ -577,6 +577,45 @@
             box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
         }
 
+        .stage-top-badges-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .stage-top-badges-row .official-tag-pill {
+            margin-bottom: 0;
+        }
+        @keyframes multiColorBlinkBadge {
+            0%   { background-color: #2563eb; border-color: #93c5fd; box-shadow: 0 0 18px rgba(37, 99, 235, 0.55); opacity: 1; transform: scale(1); }
+            20%  { background-color: #16a34a; border-color: #86efac; box-shadow: 0 0 22px rgba(22, 163, 74, 0.65); opacity: 0.72; transform: scale(1.03); }
+            40%  { background-color: #d97706; border-color: #fde047; box-shadow: 0 0 20px rgba(217, 119, 6, 0.65); opacity: 1; transform: scale(1); }
+            60%  { background-color: #9333ea; border-color: #d8b4fe; box-shadow: 0 0 22px rgba(147, 51, 234, 0.65); opacity: 0.72; transform: scale(1.03); }
+            80%  { background-color: #dc2626; border-color: #fca5a5; box-shadow: 0 0 20px rgba(220, 38, 38, 0.65); opacity: 1; transform: scale(1); }
+            100% { background-color: #2563eb; border-color: #93c5fd; box-shadow: 0 0 18px rgba(37, 99, 235, 0.55); opacity: 1; transform: scale(1); }
+        }
+        .usd-pound-blink-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: 12px;
+            border: 2px solid #ffffff;
+            color: #ffffff !important;
+            text-decoration: none;
+            font-family: 'Outfit', 'Hind Siliguri', sans-serif;
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            animation: multiColorBlinkBadge 2.4s infinite ease-in-out;
+        }
+        .usd-pound-blink-badge .blink-currency-icon {
+            font-size: 21px;
+            line-height: 1;
+        }
         .official-tag-pill {
             display: inline-flex;
             align-items: center;
@@ -2709,7 +2748,13 @@
 
             <!-- Main Content Card -->
             <article class="stage-main-card">
-                <div class="official-tag-pill">অফিসিয়াল স্পেশাল ট্রেনিং</div>
+                <div class="stage-top-badges-row">
+                    <div class="official-tag-pill">অফিসিয়াল স্পেশাল ট্রেনিং</div>
+                    <a href="#homeDemoVideoSection" class="usd-pound-blink-badge" id="usdPoundIncomeBadge">
+                        <span class="blink-currency-icon">💵💷</span>
+                        <span>USD AND POUND INCOME</span>
+                    </a>
+                </div>
                 <h1 class="stage-title">WRITING & USD INCOME স্পেশাল ট্রেনিং প্রোগ্রাম</h1>
                 <p class="stage-desc">
                     আপনার ড্যাশবোর্ড ও ইনকাম প্রজেক্টে প্রবেশ করতে লগইন করুন, বামপাশের মেন্যু থেকে সার্টিফিকেট ভেরিফাই করুন অথবা কোর্সে নতুন হলে সরাসরি পেমেন্ট সম্পন্ন করে যুক্ত হোন।
