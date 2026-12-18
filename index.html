@@ -2085,21 +2085,23 @@
         }
 
         .glass-header {
-            background: #faf9f5 !important;
-            border-bottom: 1.5px solid #cbd5e1 !important;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08) !important;
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #facc15 100%) !important;
+            border-bottom: 2px solid #b45309 !important;
+            box-shadow: 0 6px 22px rgba(217, 119, 6, 0.3) !important;
         }
         .brand-name { color: #0f172a !important; }
+        .brand-name span { color: #7c2d12 !important; }
         .brand-badge {
-            background: #e0e7ff !important;
-            color: #3730a3 !important;
-            border-color: #a5b4fc !important;
+            background: #0f172a !important;
+            color: #fde047 !important;
+            border-color: #0f172a !important;
         }
         .header-program-tagline {
             background: none !important;
             -webkit-text-fill-color: #0f172a !important;
             color: #0f172a !important;
             font-size: 18px !important;
+            font-weight: 800 !important;
         }
         .notif-bell-btn {
             background: #f5f4ef !important;
@@ -2136,7 +2138,6 @@
             }
         }
 
-        .left-command-sidebar,
         .stage-main-card,
         .benefit-box,
         .user-screen-banner,
@@ -2144,7 +2145,6 @@
         .portal-modal-box,
         .dash-header-card,
         .dash-section-card,
-        .dash-action-bar,
         .course-index-wrap,
         .course-module-card,
         .dash-reading-card,
@@ -2158,6 +2158,21 @@
             background-image: none !important;
             color: #0f172a !important;
             border-color: #cbd5e1 !important;
+        }
+        /* Electric Blue Sidebar with smooth Hover Color Shift */
+        .left-command-sidebar,
+        .dash-action-bar {
+            background: linear-gradient(160deg, #0052d4 0%, #0072ff 52%, #0284c7 100%) !important;
+            border: 2px solid #38bdf8 !important;
+            color: #ffffff !important;
+            box-shadow: 0 14px 36px rgba(0, 114, 255, 0.35) !important;
+            transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease !important;
+        }
+        .left-command-sidebar:hover,
+        .dash-action-bar:hover {
+            background: linear-gradient(160deg, #003cb3 0%, #025ce6 55%, #0ea5e9 100%) !important;
+            border-color: #fbbf24 !important;
+            box-shadow: 0 18px 44px rgba(0, 114, 255, 0.5) !important;
         }
         .support-alert-box {
             background: #f0efe8 !important;
@@ -2175,12 +2190,15 @@
             filter: none !important;
         }
         .join-team-title { color: #1d4ed8 !important; font-size: 20px !important; }
-        .dock-title { color: #0f172a !important; font-size: 18px !important; }
+        .dock-title { color: #ffffff !important; font-size: 18px !important; }
+        .left-command-sidebar .dock-header-label {
+            border-bottom-color: rgba(255, 255, 255, 0.28) !important;
+        }
 
         .btn-stack-action {
-            background: #f5f4ef !important;
-            color: #0f172a !important;
-            border: 1.5px solid #cbd5e1 !important;
+            background: rgba(255, 255, 255, 0.15) !important;
+            color: #ffffff !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
             font-size: 18px !important;
             padding: 11px 14px !important;
             flex-shrink: 0 !important;
@@ -2190,14 +2208,28 @@
             white-space: normal !important;
             word-break: break-word !important;
             line-height: 1.35 !important;
+            transition: all 0.25s ease !important;
         }
+        .btn-stack-action span { color: #ffffff !important; }
+        .btn-stack-action.active-page,
         .btn-stack-action:hover,
-        .btn-stack-action:hover * { color: #ffffff !important; }
+        .btn-stack-action:focus-visible {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+            color: #0f172a !important;
+            border-color: #ffffff !important;
+            box-shadow: 0 8px 22px rgba(251, 191, 36, 0.5) !important;
+            transform: translateX(4px);
+        }
+        .btn-stack-action.active-page span,
+        .btn-stack-action:hover span,
+        .btn-stack-action:focus-visible span {
+            color: #0f172a !important;
+        }
 
         .dash-nav-btn {
-            background: #f5f4ef !important;
-            color: #0f172a !important;
-            border: 1.5px solid #cbd5e1 !important;
+            background: rgba(255, 255, 255, 0.15) !important;
+            color: #ffffff !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
             font-size: 18px !important;
             flex-shrink: 0 !important;
             height: auto !important;
@@ -2205,12 +2237,20 @@
             white-space: normal !important;
             word-break: break-word !important;
             line-height: 1.3 !important;
+            transition: all 0.25s ease !important;
         }
         .dash-nav-btn.active,
+        .dash-nav-btn:hover,
+        .dash-website-btn:hover {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+            color: #0f172a !important;
+            border-color: #ffffff !important;
+            box-shadow: 0 6px 18px rgba(251, 191, 36, 0.45) !important;
+        }
         .dash-website-btn {
-            background: linear-gradient(135deg, #0284c7, #2563eb) !important;
+            background: linear-gradient(135deg, #10b981, #059669) !important;
             color: #ffffff !important;
-            border-color: #2563eb !important;
+            border-color: #6ee7b7 !important;
         }
 
         .stage-desc,
@@ -2419,7 +2459,7 @@
             </div>
 
             <!-- 0. Home Portal -->
-            <a href="index.html" class="btn-stack-action" style="background:#dbeafe !important; border-color:#2563eb !important;">
+            <a href="index.html" class="btn-stack-action active-page">
                 <span class="icon-label">🏠 HOME PORTAL</span>
                 <span class="arrow-symbol">✓</span>
             </a>
