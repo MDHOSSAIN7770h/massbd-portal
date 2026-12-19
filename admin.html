@@ -958,6 +958,9 @@
                         <button type="button" id="btnAdminAddUser" onclick="openAddUserFromSidebar()" class="admin-side-btn">
                             <span>➕ Add New User</span><span>➔</span>
                         </button>
+                        <button type="button" id="btnAdminAddVideo" onclick="openAddVideoFromSidebar()" class="admin-side-btn">
+                            <span>🎬 ADD VIDEO</span><span>➔</span>
+                        </button>
                         <button type="button" onclick="refreshAdminCloudSync()" class="admin-side-btn">
                             <span>🔄 Refresh Cloud Users</span><span>➔</span>
                         </button>
@@ -1006,13 +1009,18 @@
                 <!-- Protected Data View -->
                 <div id="adminDataSection" class="admin-card-container" style="display: none;">
                     <section class="admin-right-stage">
-                    <div style="margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.1);">
-                        <div class="modal-heading" style="color: #818cf8;">
-                            🛡️ ADMIN APPROVAL &amp; FINANCIAL SUITE
+                    <div style="margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                        <div>
+                            <div class="modal-heading" style="color: #818cf8;">
+                                🛡️ ADMIN APPROVAL &amp; FINANCIAL SUITE
+                            </div>
+                            <div class="modal-subline" style="margin-bottom:0;">
+                                সকল ইউজারের তালিকা, অনুমোদন (Approve), পেমেন্ট, ভিডিও, নোট, ডকুমেন্ট এবং পারমিশন ক্লাউড ডেটাবেসে অটো-সেভ হয়
+                            </div>
                         </div>
-                        <div class="modal-subline" style="margin-bottom:0;">
-                            সকল ইউজারের তালিকা, অনুমোদন (Approve), পেমেন্ট, ভিডিও, নোট, ডকুমেন্ট এবং পারমিশন ক্লাউড ডেটাবেসে অটো-সেভ হয়
-                        </div>
+                        <button type="button" id="btnAdminHeaderAddVideo" onclick="openAddVideoFromSidebar()" class="btn-tbl-sm" style="background:linear-gradient(135deg, #e11d48, #f97316); border:none; color:#ffffff; padding:10px 18px; border-radius:11px; font-weight:900; font-size:16px; cursor:pointer; white-space:nowrap;">
+                            🎬 ADD VIDEO ➔
+                        </button>
                     </div>
 
             <!-- TAB 1: USERS & FINANCIAL AUDIT -->
@@ -1151,10 +1159,13 @@
             <!-- TAB 2: VIDEO LECTURE PAGE (ADMIN ONLY POSTING) -->
             <div id="adminTabVideos" style="display: none;">
                 <div class="admin-video-post-card">
-                    <div class="admin-editor-header">
+                    <div class="admin-editor-header" style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
                         <div class="admin-editor-title" id="videoPostFormTitle" style="color: #fda4af;">
-                            🎬 Video Lecture Page — নতুন বাটন ও URL লিংক পোস্ট করুন (Admin Only)
+                            🎬 ADD VIDEO CLASS — নতুন ভিডিও ক্লাস ও URL লিংক যোগ করুন (Admin Only)
                         </div>
+                        <button type="button" onclick="openAddCourseVideoUploadFromSidebar()" class="btn-tbl-sm" style="background:linear-gradient(135deg, #0284c7, #2563eb); border:none; color:#fff; padding:8px 14px; border-radius:9px; font-size:14px; font-weight:800;">
+                            📦 Upload Video + Topics + Remarks + Note ➔
+                        </button>
                     </div>
                     <form onsubmit="saveAdminVideoPost(event)">
                         <input type="hidden" id="videoPostIndex" value="-1">
@@ -1998,6 +2009,23 @@
             await switchAdminTab('users');
             openAddUserPanel();
             document.getElementById('adminUserEditor')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        async function openAddVideoFromSidebar() {
+            await switchAdminTab('videos');
+            cancelAdminVideoEdit();
+            const panel = document.getElementById('adminTabVideos');
+            panel?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('videoPostName')?.focus();
+        }
+
+        async function openAddCourseVideoUploadFromSidebar() {
+            await switchAdminTab('courses');
+            cancelAdminCourseMaterialEdit();
+            const typeSel = document.getElementById('courseMatType');
+            if (typeSel) typeSel.value = 'VIDEO';
+            document.getElementById('adminTabCourses')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('courseMatTitle')?.focus();
         }
 
         async function refreshAdminCloudSync() {
