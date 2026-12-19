@@ -922,12 +922,22 @@
                 .replace(/'/g, '&#39;');
         }
 
+        const ADMIN_EMAIL = "mrahaman27@gmail.com";
+        const ADMIN_MOBILE = "+8801758871568";
+
         function normalizePhoneValue(phone) {
-            return String(phone || '').replace(/[\s\-()]/g, '').trim();
+            let digits = String(phone || '').replace(/[\s\-()+]/g, '').trim();
+            if (digits.startsWith('880') && digits.length === 13) digits = digits.slice(2);
+            return digits;
         }
 
         function normalizeEmailValue(email) {
             return String(email || '').trim().toLowerCase();
+        }
+
+        function isAdminIdentityMatch(email, phone) {
+            return normalizeEmailValue(email) === normalizeEmailValue(ADMIN_EMAIL) &&
+                normalizePhoneValue(phone) === normalizePhoneValue(ADMIN_MOBILE);
         }
 
         function isValidAdminPassword(rawPass) {
@@ -1038,6 +1048,19 @@
             const email = normalizeEmailValue(document.getElementById('courseLoginEmail').value);
             const phone = normalizePhoneValue(document.getElementById('courseLoginPhone').value);
             const noticeEl = document.getElementById('courseAccessNotice');
+
+            if (isAdminIdentityMatch(email, phone)) {
+                localStorage.setItem(ACTIVE_USER_KEY, JSON.stringify({
+                    name: 'ADMIN ACCESS',
+                    email: ADMIN_EMAIL,
+                    phone: ADMIN_MOBILE,
+                    status: 'VERIFIED',
+                    assignedCourses: ['ALL_APPROVED_PANEL', ...OFFICIAL_COURSES.map(c => c.id)],
+                    isAdminSession: true
+                }));
+                await initCoursePortalState();
+                return;
+            }
 
             noticeEl.style.display = 'block';
             noticeEl.innerHTML = '⏳ আপনার ইমেইল, মোবাইল নম্বর ও অ্যাডমিন কোর্স অ্যাসাইনমেন্ট যাচাই করা হচ্ছে...';

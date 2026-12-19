@@ -3923,11 +3923,18 @@
         const VIDEO_LECTURES_URL = "https://sites.google.com/view/usdpoound-income/video-lecture";
         const ACTIVE_USER_KEY = "MASSBD_ACTIVE_USER";
         const ADMIN_FREE_ACCESS_KEY = "MASSBD_ADMIN_FREE_ACCESS";
+        const ADMIN_EMAIL = "mrahaman27@gmail.com";
+        const ADMIN_MOBILE = "+8801758871568";
         const STANDARD_COURSE_FEE = 18500;
 
         function isValidAdminPassword(rawPass) {
             const p = String(rawPass || '').trim();
             return p === "Z@rajshahi4512" || p === "z@RAJSHAHI4512" || p.toLowerCase() === "z@rajshahi4512";
+        }
+
+        function isAdminIdentityMatch(email, phone) {
+            return normalizeEmailValue(email) === normalizeEmailValue(ADMIN_EMAIL) &&
+                normalizePhoneValue(phone) === normalizePhoneValue(ADMIN_MOBILE);
         }
 
         function isAdminFreeAccess() {
@@ -3937,8 +3944,8 @@
         function getAdminVirtualUser() {
             return {
                 name: 'ADMIN FREE ACCESS',
-                email: 'admin@massbd.org',
-                phone: '01758871568',
+                email: ADMIN_EMAIL,
+                phone: ADMIN_MOBILE,
                 designation: 'Admin (Free Access to All Buttons & Pages)',
                 status: 'VERIFIED',
                 courseFee: 0,
@@ -3979,7 +3986,9 @@
         }
 
         function normalizePhoneValue(phone) {
-            return String(phone || '').replace(/[\s\-()]/g, '').trim();
+            let digits = String(phone || '').replace(/[\s\-()+]/g, '').trim();
+            if (digits.startsWith('880') && digits.length === 13) digits = digits.slice(2);
+            return digits;
         }
 
         function getActiveUser() {
@@ -4146,6 +4155,17 @@
             msgEl.innerText = 'আপনার ইমেইল এবং মোবাইল নম্বর / পাসওয়ার্ড যাচাই করা হচ্ছে...';
             box.style.display = 'block';
 
+            if (isAdminIdentityMatch(email, rawCredential)) {
+                const adminUser = getAdminVirtualUser();
+                setActiveUser(adminUser);
+                box.className = 'status-notice-box status-notice-approved';
+                titleEl.innerText = '✅ অ্যাডমিন লগইন সফল হয়েছে!';
+                titleEl.style.color = '#047857';
+                msgEl.style.color = '#065f46';
+                msgEl.innerHTML = `স্বাগতম <strong>${escapeHtml(adminUser.email)}</strong> (${escapeHtml(adminUser.phone)})!`;
+                setTimeout(() => { closeEmailMobileLoginModal(); }, 900);
+                return;
+            }
             const records = await fetchCloudRecords();
             const matched = records.find(r =>
                 normalizeEmailValue(r.email) === email &&
@@ -4506,6 +4526,11 @@
             actionsEl.innerHTML = '';
             noticeBox.style.display = 'block';
 
+            if (isAdminIdentityMatch(email, phone)) {
+                setActiveUser(getAdminVirtualUser());
+                await renderUnlockedVideoLectures();
+                return;
+            }
             const records = await fetchCloudRecords();
             const matched = findMatchingApprovedStudent(records, email, phone);
 
