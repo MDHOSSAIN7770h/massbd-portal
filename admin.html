@@ -1189,12 +1189,20 @@
                                 </select>
                             </div>
                             <div class="admin-editor-field">
-                                <label>Button Name (বাটনের নাম)</label>
-                                <input type="text" id="videoPostName" placeholder="e.g. Class 01 - Writing Intro" required>
+                                <label>VIDEO LECTURE NO (লেকচার নং)</label>
+                                <input type="text" id="videoPostNo" placeholder="e.g. Lecture 01 / Class 03" required>
                             </div>
                             <div class="admin-editor-field">
-                                <label>URL Link (ভিডিও / ক্লাস লিংক)</label>
-                                <input type="url" id="videoPostUrl" placeholder="https://..." required>
+                                <label>TOPICS (ONLY LINK — ভিডিও লিংক দিন)</label>
+                                <input type="url" id="videoPostUrl" placeholder="https://youtu.be/... বা ভিডিও লিংক" required>
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>REMARKS (রিমার্কস / মন্তব্য)</label>
+                                <input type="text" id="videoPostRemarks" placeholder="e.g. Important Class • Watch Full Video">
+                            </div>
+                            <div class="admin-editor-field">
+                                <label>Topics Short Label (ঐচ্ছিক নাম)</label>
+                                <input type="text" id="videoPostName" placeholder="ঐচ্ছিক — শুধু লিংক দিলেও চলবে">
                             </div>
                         </div>
                         <div class="admin-editor-actions">
@@ -1223,9 +1231,9 @@
                             <thead>
                                 <tr>
                                     <th>#</th>
-                                    <th>Posted Date</th>
-                                    <th>Button Name</th>
-                                    <th>URL Link</th>
+                                    <th>VIDEO LECTURE NO</th>
+                                    <th>TOPICS (LINK)</th>
+                                    <th>REMARKS</th>
                                     <th>অ্যাকশন (OPEN / EDIT / DELETE)</th>
                                 </tr>
                             </thead>
@@ -1249,9 +1257,9 @@
                             <thead>
                                 <tr>
                                     <th>#</th>
-                                    <th>Posted Date</th>
-                                    <th>Button Name</th>
-                                    <th>URL Link</th>
+                                    <th>VIDEO LECTURE NO</th>
+                                    <th>TOPICS (LINK)</th>
+                                    <th>REMARKS</th>
                                     <th>অ্যাকশন (OPEN / EDIT / DELETE)</th>
                                 </tr>
                             </thead>
@@ -2019,7 +2027,7 @@
             cancelAdminVideoEdit();
             const panel = document.getElementById('adminTabVideos');
             panel?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            document.getElementById('videoPostName')?.focus();
+            (document.getElementById('videoPostNo') || document.getElementById('videoPostName'))?.focus();
         }
 
         async function openAddCourseVideoUploadFromSidebar() {
@@ -2129,15 +2137,19 @@
             {
                 category: "UK CONTENT",
                 courseId: "ALL",
+                lectureNo: "Lecture 01",
                 name: "CONTENT VIDEO LECTURE 01 : WELCOME SPEECH",
                 url: "https://youtu.be/LVkgpZRI3B0",
+                remarks: "Official Welcome Speech & Course Launch",
                 timestamp: "Official Course Launch"
             },
             {
                 category: "BANGLA CONTENT",
                 courseId: "ALL",
+                lectureNo: "Lecture 02",
                 name: "VIDEO LECTURE 02: ফেসবুক পেজ কীভাবে সেট করবেন? আপনার অনলাইন শপ কীভাবে তৈরি করবেন? কীভাবে শুরু করবেন? (How to Set Facebook Page & Create Online Shop)",
                 url: "https://youtu.be/7wFT5WqHv2U",
+                remarks: "Facebook Page & Online Shop Setup Guide in Bangla",
                 timestamp: "Facebook Page & Online Shop Guide"
             }
         ];
@@ -2679,7 +2691,7 @@
         function prepareVideoCategoryPost(category) {
             cancelAdminVideoEdit();
             document.getElementById('videoPostCategory').value = normalizeVideoCategory(category);
-            document.getElementById('videoPostName').focus();
+            (document.getElementById('videoPostNo') || document.getElementById('videoPostName'))?.focus();
         }
 
         function renderAdminVideoCategoryRows(tbody, indexedItems, emptyMsg) {
@@ -2691,18 +2703,24 @@
             tbody.innerHTML = indexedItems.map(({ item, trueIdx }, displayIdx) => {
                 const safeUrl = escapeHtml(normalizeExternalUrl(item.url));
                 const permCourse = item.courseId && item.courseId !== 'ALL' ? getCourseLabelById(item.courseId) : '🌐 All Approved Users';
+                const lectureNoLabel = item.lectureNo || `Lecture ${String(displayIdx + 1).padStart(2, '0')}`;
+                const remarksText = item.remarks || item.timestamp || '-';
                 return `
                     <tr>
                         <td>${displayIdx + 1}</td>
-                        <td style="font-size:11px; color:#94a3b8;">${escapeHtml(item.timestamp || 'N/A')}</td>
                         <td>
-                            <div><strong>🎬 ${escapeHtml(item.name || 'Untitled')}</strong></div>
-                            <div style="font-size:11px; color:#fde047; margin-top:2px;">🔐 ${escapeHtml(permCourse)}</div>
+                            <div style="font-weight:900; color:#0369a1;">🎬 ${escapeHtml(lectureNoLabel)}</div>
+                            <div style="font-size:12px; color:#b45309; margin-top:2px;">🔐 ${escapeHtml(permCourse)}</div>
+                            <div style="font-size:11px; color:#64748b; margin-top:2px;">${escapeHtml(item.timestamp || '')}</div>
                         </td>
                         <td>
-                            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; text-decoration:underline; word-break:break-all; font-size:12px;">
-                                ${safeUrl}
+                            ${item.name ? `<div style="font-weight:800; margin-bottom:3px;">${escapeHtml(item.name)}</div>` : ''}
+                            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8; text-decoration:underline; word-break:break-all; font-size:13px; font-weight:700;">
+                                🔗 ${safeUrl}
                             </a>
+                        </td>
+                        <td>
+                            <div style="font-size:14px; font-weight:700; color:#0f172a;">${escapeHtml(remarksText)}</div>
                         </td>
                         <td>
                             <div class="btn-admin-action-group">
@@ -2750,12 +2768,15 @@
             const idx = parseInt(document.getElementById('videoPostIndex').value, 10);
             const category = normalizeVideoCategory(document.getElementById('videoPostCategory').value);
             const courseId = document.getElementById('videoPostCourseId')?.value || 'ALL';
-            const name = document.getElementById('videoPostName').value.trim();
+            const lectureNo = (document.getElementById('videoPostNo')?.value || '').trim();
             const rawUrl = document.getElementById('videoPostUrl').value.trim();
             const url = normalizeExternalUrl(rawUrl);
+            const remarks = (document.getElementById('videoPostRemarks')?.value || '').trim();
+            const rawName = (document.getElementById('videoPostName')?.value || '').trim();
+            const name = rawName || (lectureNo ? `${lectureNo} — Topic Video` : 'Topic Video');
 
-            if (!name || url === '#') {
-                alert('সঠিক Button Name এবং বৈধ URL Link (https://...) লিখুন।');
+            if (!lectureNo || url === '#') {
+                alert('সঠিক VIDEO LECTURE NO এবং TOPICS Video URL Link (https://...) লিখুন।');
                 return;
             }
 
@@ -2765,16 +2786,20 @@
                     ...items[idx],
                     category,
                     courseId,
+                    lectureNo,
                     name,
                     url,
+                    remarks,
                     updatedAt: new Date().toLocaleString()
                 };
             } else {
                 items.push({
                     category,
                     courseId,
+                    lectureNo,
                     name,
                     url,
+                    remarks,
                     timestamp: new Date().toLocaleString()
                 });
             }
@@ -2795,12 +2820,18 @@
             if (document.getElementById('videoPostCourseId')) {
                 document.getElementById('videoPostCourseId').value = target.courseId || 'ALL';
             }
-            document.getElementById('videoPostName').value = target.name || '';
+            if (document.getElementById('videoPostNo')) {
+                document.getElementById('videoPostNo').value = target.lectureNo || '';
+            }
             document.getElementById('videoPostUrl').value = target.url || '';
-            document.getElementById('videoPostFormTitle').innerText = `✏️ বাটন এডিট: ${target.name || ''}`;
-            document.getElementById('videoPostBtnSubmit').innerText = '💾 Update Video Lecture Button';
+            if (document.getElementById('videoPostRemarks')) {
+                document.getElementById('videoPostRemarks').value = target.remarks || '';
+            }
+            document.getElementById('videoPostName').value = target.name || '';
+            document.getElementById('videoPostFormTitle').innerText = `✏️ ভিডিও ক্লাস এডিট: ${target.lectureNo || target.name || ''}`;
+            document.getElementById('videoPostBtnSubmit').innerText = '💾 Update Video Class';
             document.getElementById('videoPostCancelBtn').style.display = 'inline-block';
-            document.getElementById('videoPostName').focus();
+            (document.getElementById('videoPostNo') || document.getElementById('videoPostUrl'))?.focus();
         }
 
         function cancelAdminVideoEdit() {
@@ -2808,9 +2839,15 @@
             if (document.getElementById('videoPostCourseId')) {
                 document.getElementById('videoPostCourseId').value = 'ALL';
             }
-            document.getElementById('videoPostName').value = '';
+            if (document.getElementById('videoPostNo')) {
+                document.getElementById('videoPostNo').value = '';
+            }
             document.getElementById('videoPostUrl').value = '';
-            document.getElementById('videoPostFormTitle').innerText = '🎬 Video Lecture Page — নতুন বাটন ও URL লিংক পোস্ট করুন (Admin Only)';
+            if (document.getElementById('videoPostRemarks')) {
+                document.getElementById('videoPostRemarks').value = '';
+            }
+            document.getElementById('videoPostName').value = '';
+            document.getElementById('videoPostFormTitle').innerText = '🎬 ADD VIDEO CLASS — নতুন ভিডিও ক্লাস ও URL লিংক যোগ করুন (Admin Only)';
             document.getElementById('videoPostBtnSubmit').innerText = '➕ Post Video Lecture Button';
             document.getElementById('videoPostCancelBtn').style.display = 'none';
         }

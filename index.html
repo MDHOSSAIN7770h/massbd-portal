@@ -4352,8 +4352,15 @@
                     ? '🇧🇩 BANGLA CONTENT'
                     : '🇬🇧 UK CONTENT';
                 const isDone = Boolean(watchedMap[getLectureStorageKey(activeLecture)]);
-                if (stageCat) stageCat.innerText = catLabel;
-                if (stageTitle) stageTitle.innerText = `🎬 ${activeLecture.name || 'Lecture'}`;
+                const lecNo = activeLecture.lectureNo || `Lecture #${hubActiveIndex + 1}`;
+                const lecRemarks = activeLecture.remarks || activeLecture.timestamp || '';
+                if (stageCat) stageCat.innerText = `${catLabel} • ${lecNo}`;
+                if (stageTitle) stageTitle.innerText = `🎬 ${lecNo} ➔ ${activeLecture.name || 'Topics Video'}`;
+                const remarksEl = document.getElementById('hubActiveLectureRemarks');
+                if (remarksEl) {
+                    remarksEl.style.display = lecRemarks ? 'block' : 'none';
+                    remarksEl.innerText = lecRemarks ? `💬 Remarks: ${lecRemarks}` : '';
+                }
                 if (toggleBtn) {
                     toggleBtn.innerText = isDone ? '✅ Watched (Mark Incomplete)' : '☑️ Mark as Watched';
                     toggleBtn.style.background = isDone
@@ -4381,10 +4388,13 @@
                 const isActive = idx === hubActiveIndex;
                 const isDone = Boolean(watchedMap[getLectureStorageKey(item)]);
                 const catTag = String(item.category || '').toUpperCase() === 'BANGLA CONTENT' ? '🇧🇩 BANGLA' : '🇬🇧 UK';
+                const lecNo = item.lectureNo || `Lecture ${String(pos + 1).padStart(2, '0')}`;
+                const remarksLine = item.remarks ? `<div style="font-size:12px; color:#b45309; font-weight:700; margin-top:2px;">💬 ${escapeHtml(item.remarks)}</div>` : '';
                 return `<button type="button" class="hub-lecture-btn ${isActive ? 'active' : ''}" onclick="playLearningHubVideo(${idx})">
                     <div style="min-width:0;">
-                        <div style="font-size:10.5px; color:#94a3b8; font-weight:800; margin-bottom:2px;">#${pos + 1} • ${catTag}</div>
-                        <div style="font-size:13px; font-weight:800; line-height:1.35;">${escapeHtml(item.name || 'Lecture')}</div>
+                        <div style="font-size:11px; color:#0369a1; font-weight:900; margin-bottom:2px;">${escapeHtml(lecNo)} • ${catTag}</div>
+                        <div style="font-size:13px; font-weight:800; line-height:1.35;">📌 ${escapeHtml(item.name || 'Topic Video')}</div>
+                        ${remarksLine}
                     </div>
                     <span class="hub-watch-badge ${isDone ? 'done' : 'play'}">${isDone ? '✓ DONE' : (isActive ? '▶ PLAYING' : '▶ WATCH')}</span>
                 </button>`;
@@ -4470,6 +4480,7 @@
                                 <span style="font-size:11px; font-weight:800; color:#fda4af;">🔒 Watch Only • No Download</span>
                             </div>
                             <div id="hubActiveLectureTitle" style="font-size:16px; font-weight:900; color:#ffffff;">🎬 Loading...</div>
+                            <div id="hubActiveLectureRemarks" style="display:none; font-size:14px; font-weight:700; color:#b45309; background:#fef3c7; border:1px solid #fcd34d; border-radius:8px; padding:6px 10px; margin-top:4px;"></div>
                             <div id="hubPlayerStageContainer" data-rendered-idx=""></div>
                             <div class="learning-hub-controls">
                                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -4799,15 +4810,19 @@
             {
                 category: "UK CONTENT",
                 courseId: "ALL",
+                lectureNo: "Lecture 01",
                 name: "CONTENT VIDEO LECTURE 01 : WELCOME SPEECH",
                 url: "https://youtu.be/LVkgpZRI3B0",
+                remarks: "Official Welcome Speech & Course Launch",
                 timestamp: "Official Course Launch"
             },
             {
                 category: "BANGLA CONTENT",
                 courseId: "ALL",
+                lectureNo: "Lecture 02",
                 name: "VIDEO LECTURE 02: ফেসবুক পেজ কীভাবে সেট করবেন? আপনার অনলাইন শপ কীভাবে তৈরি করবেন? কীভাবে শুরু করবেন? (How to Set Facebook Page & Create Online Shop)",
                 url: "https://youtu.be/7wFT5WqHv2U",
+                remarks: "Facebook Page & Online Shop Setup Guide in Bangla",
                 timestamp: "Facebook Page & Online Shop Guide"
             }
         ];
