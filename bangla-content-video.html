@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="robots" content="noarchive">
+    <title>BANGLA CONTENT WRITING VIDEO | MASSBD.ORG</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://post-facto-approval-default-rtdb.firebaseio.com">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet"></noscript>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+        img, video, iframe { -webkit-user-drag: none; user-drag: none; }
+        input, select, textarea { -webkit-user-select: text; -moz-user-select: text; user-select: text; }
+        @media print { html, body { display: none !important; visibility: hidden !important; } }
+
+        html, body {
+            background: #f5f4ef !important;
+            color: #0f172a !important;
+            font-family: 'Outfit', 'Hind Siliguri', sans-serif;
+            font-size: 18px !important;
+            min-height: 100vh;
+            width: 100%;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cyber-shield-toast {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(16px);
+            background: #0f172a; color: #fde047; border: 2px solid #f59e0b; padding: 10px 18px;
+            border-radius: 12px; font-size: 16px !important; font-weight: 800; z-index: 99999;
+            opacity: 0; pointer-events: none; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.45);
+            transition: opacity 0.2s ease, transform 0.2s ease; max-width: 92vw; text-align: center;
+        }
+        .cyber-shield-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        .topbar {
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #facc15 100%) !important;
+            border-bottom: 2px solid #b45309 !important;
+            box-shadow: 0 6px 22px rgba(217, 119, 6, 0.3) !important;
+            padding: 14px clamp(14px, 2.5vw, 32px);
+            width: 100%;
+        }
+        .topbar-inner {
+            width: 100%; display: flex; align-items: center; justify-content: space-between;
+            gap: 12px; flex-wrap: wrap;
+        }
+        .brand {
+            font-size: 22px; font-weight: 900; color: #0f172a !important;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .brand span { color: #7c2d12 !important; }
+        .btn-home {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, #0284c7, #2563eb); color: #ffffff !important;
+            text-decoration: none; padding: 9px 18px; border-radius: 12px;
+            font-size: 18px !important; font-weight: 800; border: none; cursor: pointer;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35); touch-action: manipulation;
+        }
+
+        .page-main {
+            width: 100%; max-width: 100%; margin: 0;
+            padding: 20px clamp(12px, 2.5vw, 32px) 44px; flex: 1;
+            display: grid; grid-template-columns: 330px minmax(0, 1fr);
+            gap: 22px; align-items: start;
+        }
+        .left-command-sidebar {
+            background: linear-gradient(160deg, #0052d4 0%, #0072ff 52%, #0284c7 100%) !important;
+            border: 2px solid #38bdf8 !important; color: #ffffff !important;
+            box-shadow: 0 14px 36px rgba(0, 114, 255, 0.35) !important;
+            border-radius: 20px; padding: 18px 14px;
+            display: flex; flex-direction: column; gap: 10px;
+            transition: background 0.35s ease, border-color 0.35s ease;
+        }
+        .left-command-sidebar:hover {
+            background: linear-gradient(160deg, #003cb3 0%, #025ce6 55%, #0ea5e9 100%) !important;
+            border-color: #fbbf24 !important;
+        }
+        .dock-header-label {
+            display: flex; align-items: center; justify-content: space-between;
+            padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.28); margin-bottom: 2px;
+        }
+        .dock-title { font-size: 18px !important; font-weight: 800; letter-spacing: 1px; color: #ffffff !important; }
+        .dock-indicator { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; }
+        .btn-stack-action {
+            display: flex; align-items: center; justify-content: space-between; width: 100%;
+            padding: 11px 13px; border-radius: 12px; font-size: 18px !important; font-weight: 700;
+            text-decoration: none; color: #ffffff !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
+            background: rgba(255, 255, 255, 0.15) !important;
+            white-space: normal; word-break: break-word; line-height: 1.35;
+            transition: all 0.22s ease; touch-action: manipulation;
+        }
+        .btn-stack-action span { color: #ffffff !important; }
+        .btn-stack-action:hover, .btn-stack-action.active-page, .btn-stack-action:focus-visible {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+            color: #0f172a !important; border-color: #ffffff !important;
+            box-shadow: 0 8px 22px rgba(251, 191, 36, 0.5) !important; transform: translateX(4px);
+        }
+        .btn-stack-action:hover span, .btn-stack-action.active-page span, .btn-stack-action:focus-visible span {
+            color: #0f172a !important;
+        }
+
+        .right-stage { min-width: 0; width: 100%; display: flex; flex-direction: column; gap: 22px; }
+        .stage-card {
+            background: #faf9f5; border: 1.5px solid #cbd5e1; border-radius: 22px;
+            padding: clamp(20px, 3vw, 34px); box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+            width: 100%; min-width: 0;
+        }
+        .hero-pill {
+            display: inline-block; background: #059669; color: #ffffff;
+            font-size: 14px; font-weight: 800; padding: 6px 16px; border-radius: 999px;
+            margin-bottom: 12px; letter-spacing: 0.6px;
+        }
+        .hero-title { font-size: clamp(22px, 2.5vw, 34px); font-weight: 900; color: #0f172a; line-height: 1.3; margin-bottom: 10px; }
+        .hero-sub { font-size: 18px !important; color: #334155; line-height: 1.65; margin-bottom: 18px; }
+
+        .form-grid-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .portal-label { display: block; font-size: 18px !important; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+        .portal-input {
+            width: 100%; background: #ffffff; border: 1.5px solid #94a3b8; border-radius: 10px;
+            padding: 11px 13px; color: #0f172a; font-size: 18px !important; outline: none;
+        }
+        .btn-primary {
+            padding: 11px 20px; border-radius: 11px; border: none;
+            background: linear-gradient(135deg, #059669, #10b981); color: #ffffff;
+            font-size: 18px !important; font-weight: 800; cursor: pointer; touch-action: manipulation;
+        }
+
+        .video-split { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: start; }
+        .video-stage-box {
+            background: #f5f4ef; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 16px; min-width: 0;
+        }
+        .protected-video-frame {
+            position: relative; width: 100%; padding-top: 56.25%; border-radius: 12px;
+            overflow: hidden; background: #000000; margin-top: 12px; border: 1.5px solid #94a3b8;
+        }
+        .protected-video-frame iframe, .protected-video-frame video {
+            position: absolute; inset: 0; width: 100%; height: 100%; border: none;
+        }
+        .video-top-shield { position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 5; background: transparent; }
+        .video-corner-shield { position: absolute; bottom: 0; right: 46px; width: 118px; height: 46px; z-index: 5; background: transparent; }
+
+        .playlist-box {
+            background: #f5f4ef; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 14px;
+            display: flex; flex-direction: column; gap: 10px; max-height: 500px;
+            overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+        }
+        .lecture-item-btn {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px;
+            background: #ffffff; border: 1.5px solid #cbd5e1; color: #0f172a;
+            cursor: pointer; font-weight: 700; font-size: 18px !important; touch-action: manipulation;
+        }
+        .lecture-item-btn.active {
+            background: #dcfce7; border-color: #16a34a; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.16);
+        }
+
+        @media (max-width: 900px) {
+            .page-main { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+            .video-split, .form-grid-two { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 640px) {
+            .page-main { padding: 12px 10px 30px; }
+            .btn-home, .btn-primary { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;" ondragstart="return false;">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="index.html" class="brand">🚀 MASSBD<span>.ORG</span></a>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <a href="us-content-video.html" class="btn-home">🇺🇸 US Video Page ➔</a>
+                <a href="admin.html" target="_blank" rel="noopener noreferrer" class="btn-home" style="background:linear-gradient(135deg, #6366f1, #4f46e5);">🛡️ Admin Panel</a>
+                <a href="index.html" class="btn-home">🏠 Back to Home Portal</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <aside class="left-command-sidebar">
+            <div class="dock-header-label">
+                <span class="dock-title">⚡ QUICK ACCESS DOCK</span>
+                <span class="dock-indicator"></span>
+            </div>
+            <a href="index.html" class="btn-stack-action"><span>🏠 HOME PORTAL</span><span>➔</span></a>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSc1JtMUwLybLrOja9NM0TeZpWbrHduJCoQqYQdY0Clbu7yYtw/viewform" target="_blank" rel="noopener noreferrer" class="btn-stack-action"><span>✍️ REGISTRATION</span><span>➔</span></a>
+            <a href="https://sites.google.com/view/news-protal/home" target="_blank" rel="noopener noreferrer" class="btn-stack-action"><span>📖 READ MAGAZINE</span><span>➔</span></a>
+            <a href="index.html?open=cert" class="btn-stack-action"><span>📜 CERTIFICATE VERIFICATION</span><span>➔</span></a>
+            <a href="index.html?open=videos" class="btn-stack-action"><span>🎬 VIDEO LECTURES 🔒</span><span>➔</span></a>
+            <a href="us-content-video.html" class="btn-stack-action"><span>🇺🇸 US CONTENT WRITING JOB VIDEO</span><span>➔</span></a>
+            <a href="bangla-content-video.html" class="btn-stack-action active-page"><span>🇧🇩 BANGLA CONTENT WRITING VIDEO</span><span>✓</span></a>
+            <a href="index.html?open=dashboard" class="btn-stack-action"><span>💻 DASHBOARD</span><span>➔</span></a>
+            <a href="index.html?open=mycourses" class="btn-stack-action"><span>📚 VIDEO, NOTE &amp; DOCS PANEL 🔒</span><span>➔</span></a>
+            <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" class="btn-stack-action"><span>✍️ WRITING AND USD INCOME</span><span>➔</span></a>
+            <a href="https://ais-pre-3343xe6d2b3bnhpgphmm44-81456094261.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" class="btn-stack-action"><span>📝 BANGLA CONTENT WRITING</span><span>➔</span></a>
+            <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" class="btn-stack-action"><span>📱 FOR MOBILE</span><span>➔</span></a>
+            <a href="https://sites.google.com/view/dgdgdfgdgdfg/home" target="_blank" rel="noopener noreferrer" class="btn-stack-action"><span>💼 MARKET PLACE</span><span>➔</span></a>
+            <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" rel="noopener noreferrer" class="btn-stack-action"><span>💳 MAKE PAYMENT (পেমেন্ট পেজ)</span><span>➔</span></a>
+            <a href="https://sites.google.com/view/ai-based-marketing-/training-list?authuser=2" target="_blank" rel="noopener noreferrer" class="btn-stack-action"><span>🎓 OTHER TRAINING</span><span>➔</span></a>
+            <a href="https://sites.google.com/view/aibased-trainign-program/ai-automation" target="_blank" rel="noopener noreferrer" class="btn-stack-action"><span>🤖 AI TRAINING</span><span>➔</span></a>
+            <a href="https://www.youtube.com/@CONTENTWRITINGPOUNDINCOME" target="_blank" rel="noopener noreferrer" class="btn-stack-action"><span>▶️ YOUTUBE CHANNEL</span><span>➔</span></a>
+            <a href="bdt-content-writing.html" class="btn-stack-action"><span>✍️ BDT WRITING &amp; 4 COURSES</span><span>➔</span></a>
+            <a href="admin.html" target="_blank" rel="noopener noreferrer" class="btn-stack-action"><span>🛡️ DIRECT ADMIN LOGIN</span><span>➔</span></a>
+        </aside>
+
+        <div class="right-stage">
+            <section class="stage-card">
+                <div class="hero-pill">🇧🇩 SEPARATE VIDEO PORTAL • WATCH ONLY</div>
+                <h1 class="hero-title">BANGLA CONTENT WRITING VIDEO</h1>
+                <p class="hero-sub">
+                    বাংলা কন্টেন্ট রাইটিং ভিডিও লেকচারসমূহ (VIDEO LECTURE NO ➔ TOPICS ➔ REMARKS)। শুধুমাত্র অ্যাডমিন অনুমোদিত শিক্ষার্থীরা পোর্টালের ভেতরে ভিডিও দেখতে পারবেন (ডাউনলোড ও কপি নিষিদ্ধ)।
+                </p>
+                <div id="pageUserBadge" style="font-weight:800; color:#047857;">⏳ স্ট্যাটাস যাচাই হচ্ছে...</div>
+            </section>
+
+            <!-- Approval Gate -->
+            <section class="stage-card" id="videoPageAuthBox" style="display:none;">
+                <h2 style="font-size:22px; font-weight:900; margin-bottom:10px;">🔐 Approved User / Admin Login</h2>
+                <form onsubmit="loginVideoPageStudent(event)">
+                    <div class="form-grid-two" style="margin-bottom:12px;">
+                        <div>
+                            <label class="portal-label">Email Address</label>
+                            <input type="email" id="vpLoginEmail" class="portal-input" placeholder="name@example.com" required>
+                        </div>
+                        <div>
+                            <label class="portal-label">Mobile No / Password</label>
+                            <input type="text" id="vpLoginPhone" class="portal-input" placeholder="017XXXXXXXX" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">🔓 Login &amp; Watch Bangla Videos</button>
+                </form>
+                <div id="vpNotice" style="display:none; margin-top:12px; padding:12px; border-radius:10px; background:#fef3c7; border:1px solid #f59e0b; color:#92400e; font-weight:700;"></div>
+
+                <div style="margin-top:16px; padding-top:14px; border-top:1px dashed #cbd5e1;">
+                    <label class="portal-label">🛡️ Admin Password Unlock (Free Access)</label>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <input type="password" id="vpAdminPass" class="portal-input" style="flex:1; min-width:190px;" placeholder="Admin Password দিন...">
+                        <button type="button" onclick="unlockVideoPageAdmin()" class="btn-primary" style="background:linear-gradient(135deg,#4f46e5,#6366f1);">🔓 Admin Unlock</button>
+                    </div>
+                    <div id="vpAdminErr" style="display:none; color:#dc2626; font-weight:800; margin-top:6px;">❌ ভুল অ্যাডমিন পাসওয়ার্ড!</div>
+                </div>
+            </section>
+
+            <!-- Video Player & Playlist Stage -->
+            <section class="stage-card" id="videoPageHubBox" style="display:none;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+                    <h2 style="font-size:22px; font-weight:900;">🇧🇩 BANGLA CONTENT VIDEO LECTURES (<span id="vpTotalCount">0</span>)</h2>
+                    <button type="button" onclick="logoutVideoPageUser()" class="btn-home" style="background:#dc2626;">🚪 লগআউট</button>
+                </div>
+                <div class="video-split">
+                    <div class="video-stage-box">
+                        <div id="vpActiveLectureNo" style="font-weight:900; color:#047857;">🎬 Lecture</div>
+                        <div id="vpActiveTopics" style="font-size:20px; font-weight:900; color:#0f172a; margin-top:4px;">তালিকা থেকে একটি ভিডিও নির্বাচন করুন</div>
+                        <div id="vpActiveRemarks" style="display:none; margin-top:8px; padding:8px 12px; border-radius:8px; background:#fef3c7; border:1px solid #fcd34d; color:#b45309; font-weight:700;"></div>
+                        <div id="vpPlayerFrameWrap"></div>
+                    </div>
+                    <div class="playlist-box" id="vpPlaylistWrap"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const PAGE_MODE = 'BANGLA'; // Bangla Content Writing Videos
+        const CLOUD_SYNC_ENDPOINT = "https://post-facto-approval-default-rtdb.firebaseio.com/massbd_portal/students.json";
+        const VIDEO_LECTURES_CLOUD_ENDPOINT = "https://post-facto-approval-default-rtdb.firebaseio.com/massbd_portal/video_lectures.json";
+        const STUDENT_STORAGE_KEY = "MASSBD_LOGIN_SPREADSHEET";
+        const VIDEO_LECTURES_STORAGE_KEY = "MASSBD_VIDEO_LECTURES";
+        const ACTIVE_USER_KEY = "MASSBD_ACTIVE_USER";
+        const ADMIN_FREE_ACCESS_KEY = "MASSBD_ADMIN_FREE_ACCESS";
+        const ADMIN_EMAIL = "mrahaman27@gmail.com";
+        const ADMIN_MOBILE = "+8801758871568";
+
+        const DEFAULT_VIDEO_LECTURES = [
+            {
+                category: "UK CONTENT",
+                courseId: "ALL",
+                lectureNo: "Lecture 01",
+                name: "CONTENT VIDEO LECTURE 01 : WELCOME SPEECH",
+                url: "https://youtu.be/LVkgpZRI3B0",
+                remarks: "Official Welcome Speech & Course Launch",
+                timestamp: "Official Course Launch"
+            },
+            {
+                category: "BANGLA CONTENT",
+                courseId: "ALL",
+                lectureNo: "Lecture 02",
+                name: "VIDEO LECTURE 02: ফেসবুক পেজ কীভাবে সেট করবেন? আপনার অনলাইন শপ কীভাবে তৈরি করবেন? কীভাবে শুরু করবেন? (How to Set Facebook Page & Create Online Shop)",
+                url: "https://youtu.be/7wFT5WqHv2U",
+                remarks: "Facebook Page & Online Shop Setup Guide in Bangla",
+                timestamp: "Facebook Page & Online Shop Guide"
+            }
+        ];
+
+        function escapeHtml(v) {
+            return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+        }
+        function normalizeEmailValue(e) { return String(e || '').trim().toLowerCase(); }
+        function normalizePhoneValue(p) {
+            let d = String(p || '').replace(/[\s\-()+]/g, '').trim();
+            if (d.startsWith('880') && d.length === 13) d = d.slice(2);
+            return d;
+        }
+        function isValidAdminPassword(p) {
+            const s = String(p || '').trim().toLowerCase();
+            return s === 'z@rajshahi4512';
+        }
+        function isAdminIdentityMatch(email, phone) {
+            return normalizeEmailValue(email) === normalizeEmailValue(ADMIN_EMAIL) && normalizePhoneValue(phone) === normalizePhoneValue(ADMIN_MOBILE);
+        }
+        function isAdminFreeAccess() { return localStorage.getItem(ADMIN_FREE_ACCESS_KEY) === '1'; }
+        function matchesCategory(cat) {
+            const c = String(cat || '').toUpperCase();
+            return PAGE_MODE === 'BANGLA' ? c === 'BANGLA CONTENT' : c !== 'BANGLA CONTENT';
+        }
+
+        async function fetchCloudArr(endpoint, storageKey) {
+            try {
+                const sep = endpoint.includes('?') ? '&' : '?';
+                const res = await fetch(`${endpoint}${sep}t=${Date.now()}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    const arr = data === null ? [] : (Array.isArray(data) ? data.filter(Boolean) : Object.values(data).filter(Boolean));
+                    localStorage.setItem(storageKey, JSON.stringify(arr));
+                    return arr;
+                }
+            } catch (_) {}
+            try {
+                const loc = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                return Array.isArray(loc) ? loc.filter(Boolean) : [];
+            } catch (_) { return []; }
+        }
+
+        function extractYouTubeId(rawUrl) {
+            const m = String(rawUrl || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
+            return m ? m[1] : null;
+        }
+
+        function buildWatchOnlyVideoHtml(url) {
+            const ytId = extractYouTubeId(url);
+            if (ytId) {
+                const src = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0&modestbranding=1&iv_load_policy=3&disablekb=1`;
+                return `<div class="protected-video-frame" oncontextmenu="return false;">
+                    <div class="video-top-shield" oncontextmenu="return false;"></div>
+                    <div class="video-corner-shield" oncontextmenu="return false;"></div>
+                    <iframe src="${escapeHtml(src)}" title="Protected Video Lecture" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>`;
+            }
+            if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+                return `<div class="protected-video-frame" oncontextmenu="return false;">
+                    <video src="${escapeHtml(url)}" controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;"></video>
+                </div>`;
+            }
+            return `<div class="protected-video-frame" oncontextmenu="return false;">
+                <div class="video-top-shield" oncontextmenu="return false;"></div>
+                <iframe src="${escapeHtml(url)}" title="Protected Video Lecture" allowfullscreen></iframe>
+            </div>`;
+        }
+
+        let pageVideos = [];
+        let selectedIdx = 0;
+
+        async function initVideoPage() {
+            const badge = document.getElementById('pageUserBadge');
+            const authBox = document.getElementById('videoPageAuthBox');
+            const hubBox = document.getElementById('videoPageHubBox');
+            authBox.style.display = 'none';
+            hubBox.style.display = 'none';
+
+            let active = null;
+            try { active = JSON.parse(localStorage.getItem(ACTIVE_USER_KEY) || 'null'); } catch (_) {}
+
+            let unlocked = isAdminFreeAccess();
+            if (!unlocked && active && active.email) {
+                if (active.isAdminSession || isAdminIdentityMatch(active.email, active.phone)) {
+                    unlocked = true;
+                } else {
+                    const students = await fetchCloudArr(CLOUD_SYNC_ENDPOINT, STUDENT_STORAGE_KEY);
+                    const matched = students.find(s => normalizeEmailValue(s.email) === normalizeEmailValue(active.email) && normalizePhoneValue(s.phone) === normalizePhoneValue(active.phone));
+                    const cur = matched || active;
+                    if (matched) localStorage.setItem(ACTIVE_USER_KEY, JSON.stringify(matched));
+                    unlocked = cur.status === 'VERIFIED';
+                    if (!unlocked) {
+                        badge.innerText = `⏳ ${cur.name || cur.email} (Pending Approval)`;
+                        authBox.style.display = 'block';
+                        const notice = document.getElementById('vpNotice');
+                        notice.style.display = 'block';
+                        notice.innerText = '⏳ আপনার অ্যাকাউন্ট এখনও অ্যাডমিন অনুমোদন (Approval) দেননি। কল করুন: +8801758871568।';
+                        return;
+                    }
+                }
+            }
+
+            if (!unlocked) {
+                badge.innerText = '🔒 Approved Login Required';
+                authBox.style.display = 'block';
+                return;
+            }
+
+            badge.innerText = isAdminFreeAccess() ? '🛡️ ADMIN ACCESS — UNLOCKED' : `✅ ${active?.name || active?.email || 'Approved Member'} — UNLOCKED`;
+            hubBox.style.display = 'block';
+            const all = await fetchCloudArr(VIDEO_LECTURES_CLOUD_ENDPOINT, VIDEO_LECTURES_STORAGE_KEY);
+            const source = all.length ? all : DEFAULT_VIDEO_LECTURES;
+            pageVideos = source.filter(v => matchesCategory(v.category));
+            document.getElementById('vpTotalCount').innerText = pageVideos.length;
+            selectedIdx = 0;
+            renderVideoPlaylistAndPlayer();
+        }
+
+        function renderVideoPlaylistAndPlayer() {
+            const listEl = document.getElementById('vpPlaylistWrap');
+            if (pageVideos.length === 0) {
+                listEl.innerHTML = '<div style="padding:18px; text-align:center; color:#475569;">এই ক্যাটাগরিতে এখনও কোনো ভিডিও যোগ করা হয়নি।</div>';
+                document.getElementById('vpActiveTopics').innerText = 'এখনও কোনো ভিডিও নেই';
+                document.getElementById('vpPlayerFrameWrap').innerHTML = '';
+                return;
+            }
+            listEl.innerHTML = pageVideos.map((v, i) => {
+                const lecNo = v.lectureNo || `Lecture ${String(i + 1).padStart(2, '0')}`;
+                const rem = v.remarks ? `<div style="font-size:15px; color:#b45309; margin-top:2px;">💬 ${escapeHtml(v.remarks)}</div>` : '';
+                return `<button type="button" class="lecture-item-btn ${i === selectedIdx ? 'active' : ''}" onclick="selectVideoAt(${i})">
+                    <div style="min-width:0;">
+                        <div style="color:#047857; font-weight:900;">🎬 ${escapeHtml(lecNo)}</div>
+                        <div style="font-weight:800; margin-top:2px;">📌 ${escapeHtml(v.name || 'Topic Video')}</div>
+                        ${rem}
+                    </div>
+                    <span>▶ WATCH</span>
+                </button>`;
+            }).join('');
+            selectVideoAt(selectedIdx);
+        }
+
+        function selectVideoAt(i) {
+            if (!pageVideos[i]) return;
+            selectedIdx = i;
+            document.querySelectorAll('#vpPlaylistWrap .lecture-item-btn').forEach((b, idx) => b.classList.toggle('active', idx === i));
+            const v = pageVideos[i];
+            const lecNo = v.lectureNo || `Lecture ${String(i + 1).padStart(2, '0')}`;
+            document.getElementById('vpActiveLectureNo').innerText = `🎬 ${lecNo}`;
+            document.getElementById('vpActiveTopics').innerText = `📌 ${v.name || 'Topic Video'}`;
+            const remEl = document.getElementById('vpActiveRemarks');
+            if (v.remarks) {
+                remEl.style.display = 'block';
+                remEl.innerText = `💬 Remarks: ${v.remarks}`;
+            } else {
+                remEl.style.display = 'none';
+            }
+            document.getElementById('vpPlayerFrameWrap').innerHTML = buildWatchOnlyVideoHtml(v.url);
+        }
+
+        async function loginVideoPageStudent(e) {
+            e.preventDefault();
+            const email = normalizeEmailValue(document.getElementById('vpLoginEmail').value);
+            const phone = normalizePhoneValue(document.getElementById('vpLoginPhone').value);
+            const notice = document.getElementById('vpNotice');
+            if (isAdminIdentityMatch(email, phone)) {
+                localStorage.setItem(ACTIVE_USER_KEY, JSON.stringify({ name: 'ADMIN ACCESS', email: ADMIN_EMAIL, phone: ADMIN_MOBILE, status: 'VERIFIED', isAdminSession: true }));
+                await initVideoPage();
+                return;
+            }
+            const students = await fetchCloudArr(CLOUD_SYNC_ENDPOINT, STUDENT_STORAGE_KEY);
+            const matched = students.find(s => normalizeEmailValue(s.email) === email && normalizePhoneValue(s.phone) === phone);
+            if (!matched) {
+                notice.style.display = 'block';
+                notice.innerText = '❌ ইমেইল বা মোবাইল নম্বর সঠিক নয় অথবা অনুমোদিত তালিকায় পাওয়া যায়নি।';
+                return;
+            }
+            localStorage.setItem(ACTIVE_USER_KEY, JSON.stringify(matched));
+            await initVideoPage();
+        }
+
+        function unlockVideoPageAdmin() {
+            const p = document.getElementById('vpAdminPass').value;
+            if (isValidAdminPassword(p)) {
+                localStorage.setItem(ADMIN_FREE_ACCESS_KEY, '1');
+                document.getElementById('vpAdminErr').style.display = 'none';
+                document.getElementById('vpAdminPass').value = '';
+                initVideoPage();
+            } else {
+                document.getElementById('vpAdminErr').style.display = 'block';
+            }
+        }
+
+        function logoutVideoPageUser() {
+            localStorage.removeItem(ADMIN_FREE_ACCESS_KEY);
+            localStorage.removeItem(ACTIVE_USER_KEY);
+            document.getElementById('vpPlayerFrameWrap').innerHTML = '';
+            initVideoPage();
+        }
+
+        // Cyber Protection Rules: No Copy | No Right Mouse | No Inspect | Anti-Clickjacking
+        (function () {
+            if (window.top !== window.self) { try { window.top.location = window.self.location; } catch (_) {} }
+            let tTimer = null;
+            function toast(m) {
+                let el = document.getElementById('cyberShieldToast');
+                if (!el) { el = document.createElement('div'); el.id = 'cyberShieldToast'; el.className = 'cyber-shield-toast'; document.body.appendChild(el); }
+                el.textContent = m; el.classList.add('show'); clearTimeout(tTimer); tTimer = setTimeout(() => el.classList.remove('show'), 2200);
+            }
+            const ed = (el) => Boolean(el && ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
+            document.addEventListener('contextmenu', e => { e.preventDefault(); toast('🔒 Right-Click Disabled (MASSBD Cyber Protection)'); return false; });
+            document.addEventListener('copy', e => { if (!ed(e.target)) { e.preventDefault(); toast('🔒 Copy Disabled (MASSBD Cyber Protection)'); } });
+            document.addEventListener('cut', e => { if (!ed(e.target)) { e.preventDefault(); toast('🔒 Cut Disabled (MASSBD Cyber Protection)'); } });
+            document.addEventListener('dragstart', e => { e.preventDefault(); return false; });
+            document.addEventListener('selectstart', e => { if (!ed(e.target)) { e.preventDefault(); return false; } });
+            window.addEventListener('beforeprint', e => { e.preventDefault(); toast('🔒 Print Blocked (MASSBD Cyber Protection)'); });
+            document.addEventListener('keydown', e => {
+                const k = String(e.key || '').toLowerCase(); const mod = e.ctrlKey || e.metaKey;
+                if (e.key === 'F12' || (mod && e.shiftKey && ['i','j','c','k','e','m'].includes(k)) || (e.metaKey && e.altKey && ['i','j','c','k','u'].includes(k)) || (mod && ['u','s','p'].includes(k)) || (mod && !ed(e.target) && ['c','x','a'].includes(k))) {
+                    e.preventDefault(); e.stopPropagation(); toast('🔒 Inspect & Copy Blocked!'); return false;
+                }
+            }, true);
+        })();
+
+        document.addEventListener('DOMContentLoaded', initVideoPage);
+    </script>
+</body>
+</html>

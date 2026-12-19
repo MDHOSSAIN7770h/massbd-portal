@@ -904,6 +904,8 @@
                     <a href="https://sites.google.com/view/news-protal/home" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>📖 READ MAGAZINE</span><span>➔</span></a>
                     <a href="index.html?open=cert" class="admin-side-btn"><span>📜 CERTIFICATE VERIFICATION</span><span>➔</span></a>
                     <a href="index.html?open=videos" class="admin-side-btn"><span>🎬 VIDEO LECTURES 🔒</span><span>➔</span></a>
+                    <a href="us-content-video.html" class="admin-side-btn"><span>🇺🇸 US CONTENT WRITING JOB VIDEO</span><span>➔</span></a>
+                    <a href="bangla-content-video.html" class="admin-side-btn"><span>🇧🇩 BANGLA CONTENT WRITING VIDEO</span><span>➔</span></a>
                     <a href="index.html?open=dashboard" class="admin-side-btn"><span>💻 DASHBOARD</span><span>➔</span></a>
                     <a href="index.html?open=mycourses" class="admin-side-btn"><span>📚 VIDEO, NOTE &amp; DOCS PANEL 🔒</span><span>➔</span></a>
                     <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>✍️ WRITING AND USD INCOME</span><span>➔</span></a>
@@ -939,8 +941,14 @@
                         <button type="button" class="admin-tab-btn" id="tabBtnWithdrawals" onclick="switchAdminTab('withdrawals')">
                             <span>🏦 Work Received &amp; Withdrawals</span><span>➔</span>
                         </button>
-                        <button type="button" class="admin-tab-btn" id="tabBtnVideos" onclick="switchAdminTab('videos')">
+                        <button type="button" class="admin-tab-btn" id="tabBtnVideos" onclick="openAdminFilteredVideoSection('ALL')">
                             <span>🎬 Video Lecture Page</span><span>➔</span>
+                        </button>
+                        <button type="button" class="admin-tab-btn" id="tabBtnUsVideos" onclick="openAdminFilteredVideoSection('UK CONTENT')">
+                            <span>🇺🇸 US Content Writing Job Video</span><span>➔</span>
+                        </button>
+                        <button type="button" class="admin-tab-btn" id="tabBtnBanglaVideos" onclick="openAdminFilteredVideoSection('BANGLA CONTENT')">
+                            <span>🇧🇩 Bangla Content Writing Video</span><span>➔</span>
                         </button>
                         <button type="button" class="admin-tab-btn" id="tabBtnCourses" onclick="switchAdminTab('courses')">
                             <span>📚 Video, Note &amp; Docs Panel</span><span>➔</span>
@@ -1174,8 +1182,8 @@
                             <div class="admin-editor-field">
                                 <label>Video Category (ক্যাটাগরি)</label>
                                 <select id="videoPostCategory" required>
-                                    <option value="UK CONTENT">🇬🇧 UK CONTENT</option>
-                                    <option value="BANGLA CONTENT">🇧🇩 BANGLA CONTENT</option>
+                                    <option value="UK CONTENT">🇺🇸 US / UK CONTENT WRITING JOB VIDEO</option>
+                                    <option value="BANGLA CONTENT">🇧🇩 BANGLA CONTENT WRITING VIDEO</option>
                                 </select>
                             </div>
                             <div class="admin-editor-field">
@@ -1216,15 +1224,20 @@
                     </form>
                 </div>
 
-                <!-- VIDEO SECTION 1: UK CONTENT -->
-                <div style="margin-bottom: 22px;">
+                <!-- VIDEO SECTION 1: US / UK CONTENT WRITING JOB VIDEO -->
+                <div id="adminVideoUsSection" style="margin-bottom: 22px;">
                     <div class="admin-toolbar-row" style="margin-bottom: 10px;">
                         <div style="font-size: 15px; font-weight: 900; color: #38bdf8; display:flex; align-items:center; gap:8px;">
-                            🇬🇧 UK CONTENT — Video Lectures (<span id="ukVideoCount">0</span>)
+                            🇺🇸 US CONTENT WRITING JOB VIDEO — Lectures (<span id="ukVideoCount">0</span>)
                         </div>
-                        <button type="button" onclick="prepareVideoCategoryPost('UK CONTENT')" style="background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border:none; padding: 7px 14px; border-radius: 9px; font-weight:800; font-size: 12px; cursor:pointer;">
-                            ➕ Add UK CONTENT Video
-                        </button>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <a href="us-content-video.html" target="_blank" rel="noopener noreferrer" class="btn-tbl-sm" style="background:linear-gradient(135deg,#0f766e,#0d9488); text-decoration:none; padding:7px 14px; font-size:13px;">
+                                🔗 Open Separate US Page ➔
+                            </a>
+                            <button type="button" onclick="prepareVideoCategoryPost('UK CONTENT')" style="background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border:none; padding: 7px 14px; border-radius: 9px; font-weight:800; font-size: 13px; cursor:pointer;">
+                                ➕ Add US Video
+                            </button>
+                        </div>
                     </div>
                     <div class="admin-table-container">
                         <table class="admin-table">
@@ -1242,15 +1255,20 @@
                     </div>
                 </div>
 
-                <!-- VIDEO SECTION 2: BANGLA CONTENT -->
-                <div>
+                <!-- VIDEO SECTION 2: BANGLA CONTENT WRITING VIDEO -->
+                <div id="adminVideoBanglaSection">
                     <div class="admin-toolbar-row" style="margin-bottom: 10px;">
                         <div style="font-size: 15px; font-weight: 900; color: #34d399; display:flex; align-items:center; gap:8px;">
-                            🇧🇩 BANGLA CONTENT — Video Lectures (<span id="banglaVideoCount">0</span>)
+                            🇧🇩 BANGLA CONTENT WRITING VIDEO — Lectures (<span id="banglaVideoCount">0</span>)
                         </div>
-                        <button type="button" onclick="prepareVideoCategoryPost('BANGLA CONTENT')" style="background: linear-gradient(135deg, #059669, #10b981); color: #fff; border:none; padding: 7px 14px; border-radius: 9px; font-weight:800; font-size: 12px; cursor:pointer;">
-                            ➕ Add BANGLA CONTENT Video
-                        </button>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <a href="bangla-content-video.html" target="_blank" rel="noopener noreferrer" class="btn-tbl-sm" style="background:linear-gradient(135deg,#0f766e,#0d9488); text-decoration:none; padding:7px 14px; font-size:13px;">
+                                🔗 Open Separate Bangla Page ➔
+                            </a>
+                            <button type="button" onclick="prepareVideoCategoryPost('BANGLA CONTENT')" style="background: linear-gradient(135deg, #059669, #10b981); color: #fff; border:none; padding: 7px 14px; border-radius: 9px; font-weight:800; font-size: 13px; cursor:pointer;">
+                                ➕ Add BANGLA Video
+                            </button>
+                        </div>
                     </div>
                     <div class="admin-table-container">
                         <table class="admin-table">
@@ -1972,7 +1990,7 @@
             const addUserBtn = document.getElementById('btnAdminAddUser');
 
             [usersPanel, paymentsPanel, jobsPanel, withdrawalsPanel, videosPanel, coursesPanel, examsSchedPanel, msgPanel].forEach(p => { if (p) p.style.display = 'none'; });
-            [tabBtnUsers, tabBtnPayments, tabBtnJobs, tabBtnWithdrawals, tabBtnVideos, tabBtnCourses, tabBtnExamsSchedule, tabBtnMsg].forEach(b => { if (b) b.classList.remove('active'); });
+            [tabBtnUsers, tabBtnPayments, tabBtnJobs, tabBtnWithdrawals, tabBtnVideos, document.getElementById('tabBtnUsVideos'), document.getElementById('tabBtnBanglaVideos'), tabBtnCourses, tabBtnExamsSchedule, tabBtnMsg].forEach(b => { if (b) b.classList.remove('active'); });
 
             if (tab === 'videos') {
                 videosPanel.style.display = 'block';
@@ -2023,11 +2041,36 @@
         }
 
         async function openAddVideoFromSidebar() {
-            await switchAdminTab('videos');
+            await openAdminFilteredVideoSection('ALL');
             cancelAdminVideoEdit();
             const panel = document.getElementById('adminTabVideos');
             panel?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             (document.getElementById('videoPostNo') || document.getElementById('videoPostName'))?.focus();
+        }
+
+        async function openAdminFilteredVideoSection(mode) {
+            await switchAdminTab('videos');
+            const usSec = document.getElementById('adminVideoUsSection');
+            const bnSec = document.getElementById('adminVideoBanglaSection');
+            const btnAll = document.getElementById('tabBtnVideos');
+            const btnUs = document.getElementById('tabBtnUsVideos');
+            const btnBn = document.getElementById('tabBtnBanglaVideos');
+            [btnAll, btnUs, btnBn].forEach(b => b && b.classList.remove('active'));
+            if (mode === 'UK CONTENT') {
+                if (usSec) usSec.style.display = 'block';
+                if (bnSec) bnSec.style.display = 'none';
+                if (btnUs) btnUs.classList.add('active');
+                document.getElementById('videoPostCategory').value = 'UK CONTENT';
+            } else if (mode === 'BANGLA CONTENT') {
+                if (usSec) usSec.style.display = 'none';
+                if (bnSec) bnSec.style.display = 'block';
+                if (btnBn) btnBn.classList.add('active');
+                document.getElementById('videoPostCategory').value = 'BANGLA CONTENT';
+            } else {
+                if (usSec) usSec.style.display = 'block';
+                if (bnSec) bnSec.style.display = 'block';
+                if (btnAll) btnAll.classList.add('active');
+            }
         }
 
         async function openAddCourseVideoUploadFromSidebar() {
