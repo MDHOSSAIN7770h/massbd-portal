@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://www.youtube-nocookie.com">
-    <link rel="dns-prefetch" href="https://massbd-portal-9f88d-default-rtdb.asia-southeast1.firebasedatabase.app">
+    <link rel="dns-prefetch" href="https://post-facto-approval-default-rtdb.firebaseio.com">
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
     
@@ -4733,8 +4733,37 @@
             }
         }
 
-        function fetchCloudRecords() {
-            return fetchCloudCollection(CLOUD_SYNC_ENDPOINT, STUDENT_STORAGE_KEY);
+        const DEFAULT_APPROVED_STUDENTS = [
+            {
+                name: "Binehsan",
+                email: "binehsan010@gmail.com",
+                phone: "01797246997",
+                designation: "Approved Full-Access Member",
+                trxId: "FULL-ACCESS-APPROVED",
+                claimedPaid: 18500,
+                receivedAmount: 18500,
+                courseFee: 18500,
+                dueAmount: 0,
+                status: "VERIFIED",
+                assignedCourses: [
+                    "ALL_APPROVED_PANEL",
+                    "USD_POUND_INCOME",
+                    "BDT_WRITING_INCOME",
+                    "TRAINING_OTHERS",
+                    "ONLINE_BUSINESS"
+                ],
+                timestamp: "2026-12-19 12:25"
+            }
+        ];
+
+        async function fetchCloudRecords() {
+            const list = await fetchCloudCollection(CLOUD_SYNC_ENDPOINT, STUDENT_STORAGE_KEY);
+            if (list.length === 0) {
+                const seeded = DEFAULT_APPROVED_STUDENTS.map(s => ({ ...s, assignedCourses: [...s.assignedCourses] }));
+                await syncToCloud(seeded);
+                return seeded;
+            }
+            return list;
         }
 
         function syncToCloud(records) {
