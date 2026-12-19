@@ -1082,7 +1082,8 @@
             if (latest) localStorage.setItem(ACTIVE_USER_KEY, JSON.stringify(latest));
 
             const isApproved = currentStudent.status === 'VERIFIED';
-            const assigned = Array.isArray(currentStudent.assignedCourses) ? currentStudent.assignedCourses.filter(Boolean) : [];
+            const rawAssigned = Array.isArray(currentStudent.assignedCourses) ? currentStudent.assignedCourses.filter(Boolean) : [];
+            const assigned = isApproved ? Array.from(new Set(['ALL_APPROVED_PANEL', ...rawAssigned])) : rawAssigned;
             authPanel.style.display = 'block';
 
             if (!isApproved) {
@@ -1194,12 +1195,14 @@
                 const mType = String(m.materialType || 'VIDEO').toUpperCase();
                 const isDoc = mType === 'DOC' || mType === 'NOTE';
                 const label = mType === 'NOTE' ? '📝 LECTURE NOTE' : (mType === 'DOC' ? '📄 DOC FILE' : '🎬 VIDEO LECTURE');
+                const topicsBadge = m.topics ? `<div style="font-size:12px; color:#0369a1; margin-top:2px;">📌 ${escapeHtml(m.topics)}</div>` : '';
                 return `<button type="button" class="mat-item-btn" onclick="openProtectedCourseMaterial(${trueIdx})">
                     <div>
                         <div style="font-size:10.5px; color:${isDoc ? '#fde047' : '#7dd3fc'}; font-weight:800;">#${idx + 1} • ${label}</div>
                         <div style="margin-top:2px;">${escapeHtml(m.title || 'Untitled')}</div>
+                        ${topicsBadge}
                     </div>
-                    <span style="font-size:11px; color:#34d399;">${isDoc ? 'READ ➔' : 'WATCH ➔'}</span>
+                    <span style="font-size:11px; color:#34d399;">${isDoc ? 'READ ➔' : 'WATCH ONLY ➔'}</span>
                 </button>`;
             }).join('');
         }
@@ -1234,6 +1237,12 @@
             titleEl.innerText = `${isDoc ? '📄' : '🎬'} ${item.title || 'Lesson'}`;
 
             let html = '';
+            if (item.topics || item.remarks) {
+                html += `<div style="padding:12px 14px; border-radius:12px; background:#f5f4ef; border:1.5px solid #cbd5e1; margin-bottom:10px;">
+                    ${item.topics ? `<div style="font-size:16px; font-weight:800; color:#0369a1; margin-bottom:4px;">📌 Topics: ${escapeHtml(item.topics)}</div>` : ''}
+                    ${item.remarks ? `<div style="font-size:16px; font-weight:700; color:#b45309;">💬 Remarks: ${escapeHtml(item.remarks)}</div>` : ''}
+                </div>`;
+            }
             if (isDoc) {
                 if (item.fileDataUrl && item.fileDataUrl.startsWith('data:image/')) {
                     html += `<img src="${escapeHtml(item.fileDataUrl)}" alt="Protected Document" style="width:100%; border-radius:12px; margin-top:10px; pointer-events:none;">`;

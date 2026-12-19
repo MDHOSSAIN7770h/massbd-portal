@@ -3748,13 +3748,13 @@
                 </div>
             </div>
 
-            <!-- TAB 6: VIDEO, NOTE & DOCUMENT LEARNING PANEL (ADMIN APPROVED: WATCH + READ + DOWNLOAD) -->
-            <div id="dashTabMyCourses" class="dash-section-card" style="display:none; user-select:text;">
+            <!-- TAB 6: VIDEO, NOTE & DOCUMENT LEARNING PANEL (ADMIN APPROVED ONLY: WATCH + DOWNLOAD VIDEO + NOTE) -->
+            <div id="dashTabMyCourses" class="dash-section-card" style="display:none;">
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
                     <div style="font-size: 17px; font-weight: 800; color: #6ee7b7;">🎬 VIDEO, NOTE &amp; DOCUMENT LEARNING PANEL</div>
-                    <button type="button" onclick="refreshDashboardApprovalAndPanel()" class="btn-tbl-sm" style="background:rgba(56,189,248,0.2); border:1px solid rgba(56,189,248,0.45); color:#7dd3fc; padding:6px 12px; font-size:12px;">🔄 Refresh Panel</button>
+                    <button type="button" onclick="refreshDashboardApprovalAndPanel()" class="btn-tbl-sm" style="background:linear-gradient(135deg, #0284c7, #2563eb); border:none; color:#ffffff; padding:8px 14px; font-size:14px; font-weight:800; border-radius:9px;">🔄 Refresh Panel</button>
                 </div>
-                <div style="font-size: 12.5px; color: #94a3b8; margin-bottom: 14px;">অ্যাডমিন অনুমোদিত (Approved) শিক্ষার্থীরা এখান থেকে সব Video Lecture দেখতে এবং Note ও Document সরাসরি পড়তে ও Download করতে পারবেন।</div>
+                <div style="font-size: 12.5px; color: #94a3b8; margin-bottom: 14px;">শুধুমাত্র অ্যাডমিন অনুমোদিত (Approved) ইউজাররা এখান থেকে Video Lecture, Topics, Remarks ও Note দেখতে এবং Video + Note ডাউনলোড করতে পারবেন। অন্য কেউ কোনো ভিডিও ডাউনলোড করতে পারবে না।</div>
                 <div id="dashMyCoursesLockNotice" style="display:none; padding:18px; border-radius:12px; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.45); color:#fde047; font-size:13.5px; font-weight:700;"></div>
                 <div id="dashMyCoursesContent" style="display:none;">
                     <div id="dashMyCoursesApprovedBanner" style="margin-bottom:12px; padding:10px 14px; border-radius:10px; background:rgba(16,185,129,0.14); border:1px solid rgba(52,211,153,0.4); color:#a7f3d0; font-size:12.5px; font-weight:800;">
@@ -3762,7 +3762,7 @@
                     </div>
                     <div id="dashMyCoursesGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-bottom:16px;"></div>
                     <div class="learning-hub-grid">
-                        <div class="learning-hub-stage" style="user-select:text;">
+                        <div class="learning-hub-stage">
                             <div id="dashCourseMatTitle" style="font-size:15.5px; font-weight:900; color:#ffffff;">তালিকা থেকে একটি Video, Note বা Document নির্বাচন করুন</div>
                             <div id="dashCourseMatViewer" style="margin-top:8px;">
                                 <div style="padding:28px 14px; text-align:center; color:#94a3b8; font-size:13px; border:1px dashed rgba(255,255,255,0.15); border-radius:12px;">ডান পাশের তালিকা থেকে Video বা Document সিলেক্ট করুন।</div>
@@ -4913,6 +4913,15 @@
             return getActiveUserAssignedCourseIds(user).length > 0;
         }
 
+        function isApprovedUserForDownloads(user, item) {
+            if (!user) return false;
+            const verified = Boolean(user.status === 'VERIFIED' || user.isAdminSession || isAdminFreeAccess());
+            if (!verified) return false;
+            if (!item) return true;
+            const assignedIds = getActiveUserAssignedCourseIds(user);
+            return assignedIds.includes(item.courseId);
+        }
+
         function getActiveUserAssignedCourseIds(user) {
             if (!user) return [];
             if (user.isAdminSession || isAdminFreeAccess()) {
@@ -4922,7 +4931,8 @@
                 return [];
             }
             const assigned = Array.isArray(user.assignedCourses) ? user.assignedCourses : [];
-            return Array.from(new Set(assigned.filter(Boolean)));
+            // Every Admin Approved user automatically gets ALL_APPROVED_PANEL uploads in their own panel
+            return Array.from(new Set(['ALL_APPROVED_PANEL', ...assigned.filter(Boolean)]));
         }
 
         function denyLockedCourseOpen() {
@@ -5012,12 +5022,14 @@
                     const mType = String(m.materialType || 'VIDEO').toUpperCase();
                     const typeTag = mType === 'DOC' ? '📄 DOC FILE' : (mType === 'NOTE' ? '📝 LECTURE NOTE' : '🎬 VIDEO');
                     const typeColor = mType === 'DOC' ? '#fde047' : (mType === 'NOTE' ? '#6ee7b7' : '#7dd3fc');
-                    const badgeLabel = mType === 'DOC' ? 'READ & DL' : (mType === 'NOTE' ? 'READ NOTE' : 'WATCH');
+                    const badgeLabel = mType === 'DOC' ? 'READ & DL' : (mType === 'NOTE' ? 'READ & DL' : 'WATCH & DL');
                     const isActItem = trueIdx === dashSelectedMaterialIdx;
+                    const topicLine = m.topics ? `<div style="font-size:12px; color:#334155; font-weight:600; margin-top:2px;">📌 ${escapeHtml(m.topics)}</div>` : '';
                     return `<button type="button" class="hub-lecture-btn ${isActItem ? 'active' : ''}" onclick="openDashCourseMaterial(${trueIdx})">
                         <div>
                             <div style="font-size:10.5px; color:${typeColor}; font-weight:800;">#${idx + 1} • ${typeTag}</div>
                             <div style="font-size:13px; font-weight:800;">${escapeHtml(m.title || 'Lesson')}</div>
+                            ${topicLine}
                         </div>
                         <span class="hub-watch-badge play">${badgeLabel}</span>
                     </button>`;
@@ -5120,8 +5132,12 @@
 
         async function downloadUploadedMaterialFile(trueIdx) {
             const item = dashCourseMaterialsCache[trueIdx];
+            if (!isApprovedUserForDownloads(getActiveUser(), item)) {
+                alert('⛔ শুধুমাত্র Admin Approved ইউজাররাই Video এবং Note ডাউনলোড করতে পারবেন!');
+                return;
+            }
             if (!item || !item.fileDataUrl) return;
-            const filename = item.fileName || ((item.title || 'MASSBD_Document').replace(/[^a-zA-Z0-9._-]+/g, '_'));
+            const filename = item.fileName || ((item.title || 'MASSBD_Material').replace(/[^a-zA-Z0-9._-]+/g, '_'));
             try {
                 const res = await fetch(item.fileDataUrl);
                 const blob = await res.blob();
@@ -5143,27 +5159,79 @@
             }
         }
 
+        function downloadApprovedVideoUrlFile(trueIdx) {
+            const item = dashCourseMaterialsCache[trueIdx];
+            if (!isApprovedUserForDownloads(getActiveUser(), item)) {
+                alert('⛔ শুধুমাত্র Admin Approved ইউজাররাই Video এবং Note ডাউনলোড করতে পারবেন!');
+                return;
+            }
+            if (!item) return;
+            if (item.fileDataUrl && item.fileDataUrl.startsWith('data:video/')) {
+                downloadUploadedMaterialFile(trueIdx);
+                return;
+            }
+            if (item.url && item.url !== '#') {
+                const dlLink = buildApprovedDocDownloadUrl(item.url);
+                const a = document.createElement('a');
+                a.href = dlLink;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.download = (item.title || 'MASSBD_Video').replace(/[^a-zA-Z0-9._-]+/g, '_');
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }
+        }
+
         function downloadMaterialNoteAsTxt(trueIdx) {
             const item = dashCourseMaterialsCache[trueIdx];
-            if (!item || !item.note) return;
+            if (!isApprovedUserForDownloads(getActiveUser(), item)) {
+                alert('⛔ শুধুমাত্র Admin Approved ইউজাররাই Video এবং Note ডাউনলোড করতে পারবেন!');
+                return;
+            }
+            if (!item || (!item.note && !item.topics && !item.remarks)) return;
             const safeName = String(item.title || 'Lecture_Note').trim().replace(/[^a-zA-Z0-9\u0980-\u09FF._-]+/g, '_');
-            const textBody = `${item.title || 'MASSBD Lecture Note'}\nDate: ${item.updatedAt || item.timestamp || ''}\n========================================\n\n${item.note}\n`;
+            const textBody = [
+                `Title: ${item.title || 'MASSBD Lecture Note'}`,
+                item.topics ? `Topics: ${item.topics}` : '',
+                item.remarks ? `Remarks: ${item.remarks}` : '',
+                `Date: ${item.updatedAt || item.timestamp || ''}`,
+                '========================================',
+                '',
+                item.note || ''
+            ].filter((line, idx) => line !== '' || idx >= 4).join('\n') + '\n';
             const blob = new Blob([textBody], { type: 'text/plain;charset=utf-8' });
             const blobUrl = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = blobUrl;
-            a.download = `${safeName}_Note.txt`;
+            a.download = `${safeName}_Topics_Remarks_Note.txt`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
         }
 
+        async function downloadApprovedVideoAndNote(trueIdx) {
+            const item = dashCourseMaterialsCache[trueIdx];
+            if (!isApprovedUserForDownloads(getActiveUser(), item)) {
+                alert('⛔ শুধুমাত্র Admin Approved ইউজাররাই Video এবং Note ডাউনলোড করতে পারবেন!');
+                return;
+            }
+            if (!item) return;
+            if (item.fileDataUrl) {
+                await downloadUploadedMaterialFile(trueIdx);
+            } else if (item.url && item.url !== '#' && !extractYouTubeVideoId(item.url)) {
+                downloadApprovedVideoUrlFile(trueIdx);
+            }
+            if (item.note || item.topics || item.remarks) {
+                downloadMaterialNoteAsTxt(trueIdx);
+            }
+        }
+
         function openDashCourseMaterial(trueIdx, skipPlaylistHighlight = false) {
             const item = dashCourseMaterialsCache[trueIdx];
             const active = getActiveUser();
-            const assignedIds = getActiveUserAssignedCourseIds(active);
-            if (!item || !assignedIds.includes(item.courseId)) {
+            if (!isApprovedUserForDownloads(active, item)) {
                 if (!skipPlaylistHighlight) denyLockedCourseOpen();
                 return;
             }
@@ -5183,25 +5251,44 @@
             titleEl.innerText = `${icon} ${item.title || 'Material'}`;
 
             let actionBtns = '';
-            if (item.fileDataUrl) {
+            const hasUploadedVideo = Boolean(item.fileDataUrl && item.fileDataUrl.startsWith('data:video/'));
+            const extLink = (item.url && item.url !== '#') ? normalizeExternalUrl(item.url) : '';
+            const isYouTubeUrl = Boolean(extLink && extractYouTubeVideoId(extLink));
+            const hasDirectVideoDl = hasUploadedVideo || (mType === 'VIDEO' && extLink && !isYouTubeUrl);
+            const hasTextPack = Boolean(item.note || item.topics || item.remarks);
+
+            if ((hasDirectVideoDl || item.fileDataUrl) && hasTextPack) {
+                actionBtns += `<button type="button" onclick="downloadApprovedVideoAndNote(${trueIdx})" class="btn-tbl-sm" style="background:linear-gradient(135deg,#047857,#0284c7); padding:8px 14px; font-size:14px;">📦 Download Video + Note</button>`;
+            }
+            if (hasUploadedVideo) {
+                actionBtns += `<button type="button" onclick="downloadUploadedMaterialFile(${trueIdx})" class="btn-tbl-sm" style="background:linear-gradient(135deg,#059669,#10b981); padding:8px 14px; font-size:14px;">⬇️ Download Video (${escapeHtml(item.fileName || 'Video')})</button>`;
+            } else if (item.fileDataUrl) {
                 const dlName = item.fileName ? ` (${escapeHtml(item.fileName)})` : '';
-                actionBtns += `<button type="button" onclick="downloadUploadedMaterialFile(${trueIdx})" class="btn-tbl-sm" style="background:linear-gradient(135deg,#059669,#10b981); padding:8px 14px; font-size:12.5px;">⬇️ Download Document${dlName}</button>`;
+                actionBtns += `<button type="button" onclick="downloadUploadedMaterialFile(${trueIdx})" class="btn-tbl-sm" style="background:linear-gradient(135deg,#059669,#10b981); padding:8px 14px; font-size:14px;">⬇️ Download Document${dlName}</button>`;
             }
-            if (item.url && item.url !== '#') {
-                const dlLink = buildApprovedDocDownloadUrl(item.url);
-                const extLink = normalizeExternalUrl(item.url);
-                if (mType !== 'VIDEO' || !extractYouTubeVideoId(extLink)) {
-                    actionBtns += `<a href="${escapeHtml(dlLink)}" target="_blank" rel="noopener noreferrer" download class="btn-tbl-sm" style="background:linear-gradient(135deg,#0284c7,#2563eb); padding:8px 14px; font-size:12.5px; text-decoration:none; display:inline-flex; align-items:center;">⬇️ Download Link File</a>`;
+            if (extLink) {
+                const dlLink = buildApprovedDocDownloadUrl(extLink);
+                if (mType === 'VIDEO' && !isYouTubeUrl) {
+                    actionBtns += `<a href="${escapeHtml(dlLink)}" target="_blank" rel="noopener noreferrer" download class="btn-tbl-sm" style="background:linear-gradient(135deg,#0284c7,#2563eb); padding:8px 14px; font-size:14px; text-decoration:none; display:inline-flex; align-items:center;">⬇️ Download Video</a>`;
+                } else if (mType !== 'VIDEO') {
+                    actionBtns += `<a href="${escapeHtml(dlLink)}" target="_blank" rel="noopener noreferrer" download class="btn-tbl-sm" style="background:linear-gradient(135deg,#0284c7,#2563eb); padding:8px 14px; font-size:14px; text-decoration:none; display:inline-flex; align-items:center;">⬇️ Download Link File</a>`;
                 }
-                actionBtns += `<a href="${escapeHtml(extLink)}" target="_blank" rel="noopener noreferrer" class="btn-tbl-sm" style="background:#334155; padding:8px 14px; font-size:12.5px; text-decoration:none; display:inline-flex; align-items:center;">🔗 Open Link</a>`;
+                actionBtns += `<a href="${escapeHtml(extLink)}" target="_blank" rel="noopener noreferrer" class="btn-tbl-sm" style="background:#334155; padding:8px 14px; font-size:14px; text-decoration:none; display:inline-flex; align-items:center;">🔗 Open Link</a>`;
             }
-            if (item.note) {
-                actionBtns += `<button type="button" onclick="downloadMaterialNoteAsTxt(${trueIdx})" class="btn-tbl-sm" style="background:linear-gradient(135deg,#d97706,#ea580c); padding:8px 14px; font-size:12.5px;">⬇️ Download Note (.txt)</button>`;
+            if (hasTextPack) {
+                actionBtns += `<button type="button" onclick="downloadMaterialNoteAsTxt(${trueIdx})" class="btn-tbl-sm" style="background:linear-gradient(135deg,#d97706,#ea580c); padding:8px 14px; font-size:14px;">⬇️ Download Note (.txt)</button>`;
             }
 
             let html = '';
             if (actionBtns) {
                 html += `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">${actionBtns}</div>`;
+            }
+
+            if (item.topics || item.remarks) {
+                html += `<div style="padding:12px 14px; border-radius:12px; background:#f5f4ef; border:1.5px solid #cbd5e1; margin-bottom:12px;">
+                    ${item.topics ? `<div style="font-size:16px; font-weight:800; color:#0369a1; margin-bottom:4px;">📌 Topics: ${escapeHtml(item.topics)}</div>` : ''}
+                    ${item.remarks ? `<div style="font-size:16px; font-weight:700; color:#b45309;">💬 Remarks: ${escapeHtml(item.remarks)}</div>` : ''}
+                </div>`;
             }
 
             // Video Preview (URL or uploaded video file)
