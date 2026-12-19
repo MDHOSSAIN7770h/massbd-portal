@@ -2785,13 +2785,13 @@
             </button>
 
             <!-- 6. WRITING AND USD INCOME -->
-            <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" class="btn-stack-action btn-writing-income-stack">
+            <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" onclick="return guardTrackLinkAccess(event, 'USD')" class="btn-stack-action btn-writing-income-stack">
                 <span class="icon-label">✍️ WRITING AND USD INCOME</span>
                 <span class="arrow-symbol">➔</span>
             </a>
 
             <!-- 6B. BANGLA CONTENT WRITING -->
-            <a href="https://ais-pre-3343xe6d2b3bnhpgphmm44-81456094261.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" class="btn-stack-action btn-bangla-writing-stack">
+            <a href="https://ais-pre-3343xe6d2b3bnhpgphmm44-81456094261.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" onclick="return guardTrackLinkAccess(event, 'BANGLA')" class="btn-stack-action btn-bangla-writing-stack">
                 <span class="icon-label">📝 BANGLA CONTENT WRITING</span>
                 <span class="arrow-symbol">➔</span>
             </a>
@@ -3235,7 +3235,7 @@
                 <button type="button" class="dash-nav-btn" id="dashNavMdMsg" onclick="switchUserDashboardTab('mdmsg')">✉️ MESSAGE TO MD &amp; CEO</button>
                 <button type="button" class="dash-nav-btn" id="dashNavCourseIndex" onclick="switchUserDashboardTab('courseindex')" style="border-color: rgba(251, 191, 36, 0.5); color: #fde047;">📖 COURSE INDEX</button>
                 <button type="button" class="dash-nav-btn" id="dashNavReading" onclick="switchUserDashboardTab('reading')">📚 MORE READING</button>
-                <a href="https://ais-pre-3343xe6d2b3bnhpgphmm44-81456094261.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" class="dash-nav-btn" style="border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc;">📝 BANGLA CONTENT WRITING ➔</a>
+                <a href="https://ais-pre-3343xe6d2b3bnhpgphmm44-81456094261.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" onclick="return guardTrackLinkAccess(event, 'BANGLA')" class="dash-nav-btn" style="border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc;">📝 BANGLA CONTENT WRITING ➔</a>
                 <a href="https://www.massbd.org" target="_blank" rel="noopener noreferrer" class="dash-nav-btn dash-website-btn">🌐 WWW.MASSBD.ORG ➔</a>
             </div>
             <div class="dash-stage-content">
@@ -3618,11 +3618,11 @@
                         <div style="font-size: 15px; font-weight: 800; color: #fdba74;">📖 READ MAGAZINE</div>
                         <div style="font-size: 12.5px; color: #94a3b8;">নিউজ পোর্টাল ও আর্টিকেল পড়ুন</div>
                     </a>
-                    <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" class="dash-reading-card">
+                    <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" onclick="return guardTrackLinkAccess(event, 'USD')" class="dash-reading-card">
                         <div style="font-size: 15px; font-weight: 800; color: #38bdf8;">✍️ WRITING &amp; USD INCOME</div>
                         <div style="font-size: 12.5px; color: #94a3b8;">কন্টেন্ট রাইটিং ও ইউএসডি ইনকাম ই-বুক</div>
                     </a>
-                    <a href="https://ais-pre-3343xe6d2b3bnhpgphmm44-81456094261.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" class="dash-reading-card" style="border-color: rgba(56, 189, 248, 0.55); background: linear-gradient(135deg, rgba(14,165,233,0.18), rgba(99,102,241,0.15));">
+                    <a href="https://ais-pre-3343xe6d2b3bnhpgphmm44-81456094261.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" onclick="return guardTrackLinkAccess(event, 'BANGLA')" class="dash-reading-card" style="border-color: rgba(56, 189, 248, 0.55); background: linear-gradient(135deg, rgba(14,165,233,0.18), rgba(99,102,241,0.15));">
                         <div style="font-size: 15px; font-weight: 800; color: #7dd3fc;">📝 BANGLA CONTENT WRITING</div>
                         <div style="font-size: 12.5px; color: #cbd5e1;">বাংলা কন্টেন্ট রাইটিং অ্যাপ ওয়ার্কস্পেস</div>
                     </a>
@@ -4060,7 +4060,15 @@
                     screenMeta.innerText = [user.email, user.phone].filter(Boolean).join(' • ');
                     screenStatus.innerText = user.isAdminSession
                         ? '🛡️ ADMIN FREE ACCESS (ALL UNLOCKED)'
-                        : (isApproved ? '✅ APPROVED (ALL ACCESS)' : '⏳ PENDING APPROVAL');
+                        : (isApproved
+                            ? (hasUsdWritingPermission(user) && hasBanglaWritingPermission(user)
+                                ? '✅ APPROVED (USD + BANGLA)'
+                                : (hasUsdWritingPermission(user)
+                                    ? '✅ APPROVED (🇺🇸 USD CONTENT ONLY)'
+                                    : (hasBanglaWritingPermission(user)
+                                        ? '✅ APPROVED (🇧🇩 BANGLA CONTENT ONLY)'
+                                        : '⏳ APPROVED (AWAITING ADMIN CONTENT PERMISSION)')))
+                            : '⏳ PENDING APPROVAL');
                     screenStatus.className = 'user-session-status ' + (isApproved ? 'approved' : 'pending');
                     if (user.stampPhoto) {
                         screenAvatar.innerHTML = `<img src="${escapeHtml(user.stampPhoto)}" alt="User Photo">`;
@@ -4079,6 +4087,40 @@
         function logoutStudent() {
             localStorage.removeItem(ADMIN_FREE_ACCESS_KEY);
             setActiveUser(null);
+        }
+
+        function hasUsdWritingPermission(user) {
+            if (!user) return isAdminFreeAccess();
+            if (user.isAdminSession || isAdminFreeAccess() || isAdminIdentityMatch(user.email, user.phone)) return true;
+            if (user.status !== 'VERIFIED') return false;
+            if (!user.accessPermissions && normalizeEmailValue(user.email) === 'binehsan010@gmail.com') return true;
+            return Boolean(user.accessPermissions && user.accessPermissions.usVideo === true);
+        }
+
+        function hasBanglaWritingPermission(user) {
+            if (!user) return isAdminFreeAccess();
+            if (user.isAdminSession || isAdminFreeAccess() || isAdminIdentityMatch(user.email, user.phone)) return true;
+            if (user.status !== 'VERIFIED') return false;
+            if (!user.accessPermissions && normalizeEmailValue(user.email) === 'binehsan010@gmail.com') return true;
+            return Boolean(user.accessPermissions && user.accessPermissions.banglaVideo === true);
+        }
+
+        function guardTrackLinkAccess(e, track) {
+            if (isAdminFreeAccess()) return true;
+            const active = getActiveUser();
+            if (!active) {
+                if (e) e.preventDefault();
+                openEmailMobileLoginModal();
+                return false;
+            }
+            const ok = track === 'BANGLA' ? hasBanglaWritingPermission(active) : hasUsdWritingPermission(active);
+            if (!ok) {
+                if (e) e.preventDefault();
+                const label = track === 'BANGLA' ? 'Bangla Content Writing' : 'USD Content Writing';
+                alert(`⛔ আপনার অ্যাকাউন্টে Admin এখনও "${label}" পারমিশন দেননি! (শুধুমাত্র অ্যাডমিন যাকে যে সেকশনের পারমিশন দেবেন তিনিই সেটি দেখতে পারবেন। যোগাযোগ: +8801758871568)`);
+                return false;
+            }
+            return true;
         }
 
         function requireStudentLogin(e) {
@@ -4314,6 +4356,9 @@
             if (user.isAdminSession || isAdminFreeAccess()) return true;
             if (user.status !== 'VERIFIED') return false;
             if (user.accessPermissions && user.accessPermissions.videoLectures === false) return false;
+            const cat = String(lecture.category || '').toUpperCase() === 'BANGLA CONTENT' ? 'BANGLA CONTENT' : 'UK CONTENT';
+            if (cat === 'BANGLA CONTENT' && !hasBanglaWritingPermission(user)) return false;
+            if (cat === 'UK CONTENT' && !hasUsdWritingPermission(user)) return false;
             const assignedIds = getActiveUserAssignedCourseIds(user);
             if (assignedIds.length === 0) return false;
             if (lecture.courseId && lecture.courseId !== 'ALL') {
@@ -4477,8 +4522,8 @@
                             <button type="button" class="hub-filter-btn active" data-cat="ALL" onclick="filterLearningHubCategory('ALL')">📚 ALL (${hubAllLectures.length})</button>
                             <button type="button" class="hub-filter-btn" data-cat="UK CONTENT" onclick="filterLearningHubCategory('UK CONTENT')">🇺🇸 US / UK CONTENT</button>
                             <button type="button" class="hub-filter-btn" data-cat="BANGLA CONTENT" onclick="filterLearningHubCategory('BANGLA CONTENT')">🇧🇩 BANGLA CONTENT</button>
-                            <a href="us-content-video.html" class="hub-filter-btn" style="text-decoration:none; display:inline-flex; align-items:center;">🇺🇸 Separate US Page ➔</a>
-                            <a href="bangla-content-video.html" class="hub-filter-btn" style="text-decoration:none; display:inline-flex; align-items:center;">🇧🇩 Separate Bangla Page ➔</a>
+                            <a href="us-content-video.html" onclick="return guardTrackLinkAccess(event, 'USD')" class="hub-filter-btn" style="text-decoration:none; display:inline-flex; align-items:center;">🇺🇸 Separate US Page ➔</a>
+                            <a href="bangla-content-video.html" onclick="return guardTrackLinkAccess(event, 'BANGLA')" class="hub-filter-btn" style="text-decoration:none; display:inline-flex; align-items:center;">🇧🇩 Separate Bangla Page ➔</a>
                         </div>
                         <div class="hub-progress-wrap">
                             <div class="hub-progress-track"><div class="hub-progress-fill" id="hubProgressFill"></div></div>
@@ -4794,6 +4839,14 @@
                 courseFee: 18500,
                 dueAmount: 0,
                 status: "VERIFIED",
+                accessPermissions: {
+                    videoLectures: true,
+                    usVideo: true,
+                    banglaVideo: true,
+                    docsDownload: true,
+                    dashboard: true,
+                    bdtClassroom: true
+                },
                 assignedCourses: [
                     "ALL_APPROVED_PANEL",
                     "USD_POUND_INCOME",

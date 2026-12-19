@@ -908,8 +908,8 @@
                     <a href="bangla-content-video.html" class="admin-side-btn"><span>🇧🇩 BANGLA CONTENT WRITING VIDEO</span><span>➔</span></a>
                     <a href="index.html?open=dashboard" class="admin-side-btn"><span>💻 DASHBOARD</span><span>➔</span></a>
                     <a href="index.html?open=mycourses" class="admin-side-btn"><span>📚 VIDEO, NOTE &amp; DOCS PANEL 🔒</span><span>➔</span></a>
-                    <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>✍️ WRITING AND USD INCOME</span><span>➔</span></a>
-                    <a href="https://ais-pre-3343xe6d2b3bnhpgphmm44-81456094261.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>📝 BANGLA CONTENT WRITING</span><span>➔</span></a>
+                    <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" onclick="return guardAdminDockTrackLink(event, 'USD')" class="admin-side-btn"><span>✍️ WRITING AND USD INCOME</span><span>➔</span></a>
+                    <a href="https://ais-pre-3343xe6d2b3bnhpgphmm44-81456094261.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" onclick="return guardAdminDockTrackLink(event, 'BANGLA')" class="admin-side-btn"><span>📝 BANGLA CONTENT WRITING</span><span>➔</span></a>
                     <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>📱 FOR MOBILE</span><span>➔</span></a>
                     <a href="https://sites.google.com/view/dgdgdfgdgdfg/home" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>💼 MARKET PLACE</span><span>➔</span></a>
                     <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" rel="noopener noreferrer" class="admin-side-btn"><span>💳 MAKE PAYMENT (পেমেন্ট পেজ)</span><span>➔</span></a>
@@ -1129,6 +1129,13 @@
                                     <label style="display:flex; align-items:center; gap:6px; margin:0; text-transform:none; color:#e2e8f0; cursor:pointer;"><input type="checkbox" class="edit-user-course-chk" value="BDT_WRITING_INCOME" style="width:auto;"> 2&gt; BDT INCOME BY WRITING CONTENT</label>
                                     <label style="display:flex; align-items:center; gap:6px; margin:0; text-transform:none; color:#e2e8f0; cursor:pointer;"><input type="checkbox" class="edit-user-course-chk" value="TRAINING_OTHERS" style="width:auto;"> 3&gt; TRAINING OTHERS</label>
                                     <label style="display:flex; align-items:center; gap:6px; margin:0; text-transform:none; color:#e2e8f0; cursor:pointer;"><input type="checkbox" class="edit-user-course-chk" value="ONLINE_BUSINESS" style="width:auto;"> 4&gt; ONLINE BUSINESS</label>
+                                </div>
+                            </div>
+                            <div class="admin-editor-field" style="grid-column: 1 / -1;">
+                                <label>🔐 USD vs Bangla Content Writing Access (ইউজার ভেদে অ্যাডমিন পারমিশন নির্ধারণ করুন)</label>
+                                <div style="display:flex; gap:16px; flex-wrap:wrap; padding:10px 12px; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.35); border-radius:8px;">
+                                    <label style="display:flex; align-items:center; gap:8px; margin:0; text-transform:none; color:#0369a1; font-weight:800; cursor:pointer;"><input type="checkbox" id="editUserPermUs" style="width:18px; height:18px;"> 🇺🇸 USD Content Writing (&amp; US Video)</label>
+                                    <label style="display:flex; align-items:center; gap:8px; margin:0; text-transform:none; color:#047857; font-weight:800; cursor:pointer;"><input type="checkbox" id="editUserPermBn" style="width:18px; height:18px;"> 🇧🇩 Bangla Content Writing (&amp; Bangla Video)</label>
                                 </div>
                             </div>
                         </div>
@@ -1925,12 +1932,12 @@
                                 <th>User (Name / Email / Phone)</th>
                                 <th>Login Access</th>
                                 <th>🎬 Video Hub</th>
-                                <th>🇺🇸 US Video Page</th>
-                                <th>🇧🇩 Bangla Video Page</th>
+                                <th>🇺🇸 USD Writing &amp; Video</th>
+                                <th>🇧🇩 Bangla Writing &amp; Video</th>
                                 <th>📦 Docs / Download</th>
                                 <th>💻 Dashboard</th>
                                 <th>✍️ BDT 4-Courses</th>
-                                <th>Actions (Save / Full / Revoke)</th>
+                                <th>Track Quick Grant &amp; Actions</th>
                             </tr>
                         </thead>
                         <tbody id="adminAccessControlBody"></tbody>
@@ -2219,6 +2226,14 @@
                 courseFee: 18500,
                 dueAmount: 0,
                 status: "VERIFIED",
+                accessPermissions: {
+                    videoLectures: true,
+                    usVideo: true,
+                    banglaVideo: true,
+                    docsDownload: true,
+                    dashboard: true,
+                    bdtClassroom: true
+                },
                 assignedCourses: [
                     "ALL_APPROVED_PANEL",
                     "USD_POUND_INCOME",
@@ -2589,6 +2604,13 @@
                     ? '<span class="badge-status badge-verified">✅ APPROVED</span>'
                     : '<span class="badge-status badge-pending">⏳ PENDING</span>';
 
+                const permObj = normalizeUserAccessPerms(rec);
+                const trackTags = [
+                    permObj.usVideo ? '🇺🇸 USD Writing' : '',
+                    permObj.banglaVideo ? '🇧🇩 Bangla Writing' : ''
+                ].filter(Boolean);
+                const trackSummary = trackTags.length > 0 ? trackTags.join(' + ') : '🔒 No USD/Bangla Perm';
+
                 return `
                     <tr>
                         <td>${displayIdx + 1}</td>
@@ -2601,6 +2623,7 @@
                                     ${rec.designation ? `<div style="font-size:11px; color:#a5b4fc;">💼 ${escapeHtml(rec.designation)}</div>` : ''}
                                     ${rec.payoutAccount ? `<div style="font-size:11px; color:#6ee7b7;">🏦 ${escapeHtml(rec.payoutMethod || 'Payout')}: ${escapeHtml(rec.payoutAccount)}</div>` : ''}
                                     ${(Array.isArray(rec.assignedCourses) && rec.assignedCourses.length > 0) ? `<div style="font-size:10.5px; color:#fde047;">🎓 Courses: ${escapeHtml(rec.assignedCourses.map(id => getCourseLabelById(id)).join(', '))}</div>` : ''}
+                                    <div style="font-size:11px; font-weight:800; color:${trackTags.length ? '#047857' : '#b45309'}; margin-top:2px;">🔐 ${escapeHtml(trackSummary)}</div>
                                 </div>
                             </div>
                         </td>
@@ -2648,6 +2671,8 @@
             document.getElementById('editUserReceived').value = '0';
             document.getElementById('editUserStatus').value = 'PENDING';
             document.querySelectorAll('.edit-user-course-chk').forEach(chk => { chk.checked = false; });
+            if (document.getElementById('editUserPermUs')) document.getElementById('editUserPermUs').checked = false;
+            if (document.getElementById('editUserPermBn')) document.getElementById('editUserPermBn').checked = false;
             document.getElementById('adminUserEditor').classList.add('active');
         }
 
@@ -2673,6 +2698,9 @@
             document.querySelectorAll('.edit-user-course-chk').forEach(chk => {
                 chk.checked = assigned.includes(chk.value);
             });
+            const ep = normalizeUserAccessPerms(rec);
+            if (document.getElementById('editUserPermUs')) document.getElementById('editUserPermUs').checked = Boolean(ep.usVideo);
+            if (document.getElementById('editUserPermBn')) document.getElementById('editUserPermBn').checked = Boolean(ep.banglaVideo);
             document.getElementById('adminUserEditor').classList.add('active');
         }
 
@@ -2698,11 +2726,14 @@
             if (status === 'VERIFIED' && !assignedCourses.includes('ALL_APPROVED_PANEL')) {
                 assignedCourses.unshift('ALL_APPROVED_PANEL');
             }
+            const permUs = Boolean(document.getElementById('editUserPermUs')?.checked);
+            const permBn = Boolean(document.getElementById('editUserPermBn')?.checked);
             const dueAmount = Math.max(0, courseFee - receivedAmount);
 
             let records = await fetchCloudRecords();
 
             if (idx >= 0 && records[idx]) {
+                const prevPerms = normalizeUserAccessPerms(records[idx]);
                 records[idx] = {
                     ...records[idx],
                     name,
@@ -2717,6 +2748,14 @@
                     receivedAmount,
                     dueAmount,
                     assignedCourses,
+                    accessPermissions: {
+                        videoLectures: prevPerms.videoLectures || permUs || permBn,
+                        usVideo: permUs,
+                        banglaVideo: permBn,
+                        docsDownload: prevPerms.docsDownload,
+                        dashboard: prevPerms.dashboard,
+                        bdtClassroom: prevPerms.bdtClassroom
+                    },
                     status,
                     updatedAt: new Date().toLocaleString()
                 };
@@ -2735,6 +2774,14 @@
                     courseFee,
                     dueAmount,
                     assignedCourses,
+                    accessPermissions: {
+                        videoLectures: status === 'VERIFIED' || permUs || permBn,
+                        usVideo: permUs,
+                        banglaVideo: permBn,
+                        docsDownload: status === 'VERIFIED',
+                        dashboard: true,
+                        bdtClassroom: status === 'VERIFIED'
+                    },
                     timestamp: new Date().toLocaleString(),
                     status
                 });
@@ -3876,15 +3923,24 @@
         // ==========================================
         // ADMIN: USER ACCESS CONTROL PANEL
         // ==========================================
+        function guardAdminDockTrackLink(e, track) {
+            if (isAdminLoggedIn || localStorage.getItem('MASSBD_ADMIN_FREE_ACCESS') === '1') return true;
+            if (e) e.preventDefault();
+            const label = track === 'USD' ? 'USD Content Writing' : 'Bangla Content Writing';
+            alert(`🔒 শুধু অ্যাডমিন (Admin Login) বা অনুমোদিত ইউজার এই ${label} সেকশনে প্রবেশ করতে পারবেন। অনুগ্রহ করে প্রথমে Admin Login করুন।`);
+            return false;
+        }
+
         function normalizeUserAccessPerms(rec) {
             const isVerified = Boolean(rec && rec.status === 'VERIFIED');
+            const isSpecialFull = String(rec?.email || '').trim().toLowerCase() === 'binehsan010@gmail.com';
             const p = (rec && rec.accessPermissions && typeof rec.accessPermissions === 'object') ? rec.accessPermissions : null;
             return {
                 loginApproved: isVerified,
-                videoLectures: p ? p.videoLectures !== false : isVerified,
-                usVideo: p ? p.usVideo !== false : isVerified,
-                banglaVideo: p ? p.banglaVideo !== false : isVerified,
-                docsDownload: p ? p.docsDownload !== false : isVerified,
+                videoLectures: p ? p.videoLectures === true : (isSpecialFull ? true : isVerified),
+                usVideo: p ? p.usVideo === true : isSpecialFull,
+                banglaVideo: p ? p.banglaVideo === true : isSpecialFull,
+                docsDownload: p ? p.docsDownload === true : (isSpecialFull ? true : isVerified),
                 dashboard: p ? p.dashboard !== false : true,
                 bdtClassroom: p ? p.bdtClassroom !== false : isVerified
             };
@@ -3924,12 +3980,20 @@
 
             body.innerHTML = rows.map(({ s, trueIdx }, idx) => {
                 const p = normalizeUserAccessPerms(s);
+                const trackBadge = (p.usVideo && p.banglaVideo)
+                    ? '<span style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:#dbeafe;color:#1e40af;font-size:12px;font-weight:900;">🌐 BOTH (USD + BANGLA)</span>'
+                    : (p.usVideo
+                        ? '<span style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:#e0f2fe;color:#0369a1;font-size:12px;font-weight:900;">🇺🇸 USD WRITING ONLY</span>'
+                        : (p.banglaVideo
+                            ? '<span style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:#d1fae5;color:#047857;font-size:12px;font-weight:900;">🇧🇩 BANGLA WRITING ONLY</span>'
+                            : '<span style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:#fee2e2;color:#b91c1c;font-size:12px;font-weight:900;">🔒 NO CONTENT ACCESS</span>'));
                 return `<tr>
                     <td>${idx + 1}</td>
                     <td>
                         <div style="font-weight:800;">${escapeHtml(getDisplayName(s))}</div>
                         <div style="font-size:14px;">${escapeHtml(s.email || '')}</div>
                         <div style="font-size:14px; color:#0369a1; font-weight:700;">${escapeHtml(s.phone || '')}</div>
+                        <div>${trackBadge}</div>
                     </td>
                     <td style="text-align:center;">
                         <input type="checkbox" id="ac_login_${trueIdx}" ${p.loginApproved ? 'checked' : ''} style="width:20px;height:20px;cursor:pointer;">
@@ -3943,6 +4007,9 @@
                     <td style="text-align:center;"><input type="checkbox" id="ac_bdt_${trueIdx}" ${p.bdtClassroom ? 'checked' : ''} style="width:20px;height:20px;cursor:pointer;"></td>
                     <td>
                         <div class="btn-admin-action-group">
+                            <button type="button" onclick="setUserContentTrackPermission(${trueIdx}, 'USD')" class="btn-tbl-sm" style="background:#0369a1;">🇺🇸 USD Only</button>
+                            <button type="button" onclick="setUserContentTrackPermission(${trueIdx}, 'BANGLA')" class="btn-tbl-sm" style="background:#047857;">🇧🇩 Bangla Only</button>
+                            <button type="button" onclick="setUserContentTrackPermission(${trueIdx}, 'BOTH')" class="btn-tbl-sm" style="background:#6d28d9;">🌐 Both</button>
                             <button type="button" onclick="saveRowUserAccessPermissions(${trueIdx})" class="btn-tbl-sm" style="background:#0284c7;">💾 Save</button>
                             <button type="button" onclick="grantFullNonAdminAccess(${trueIdx})" class="btn-tbl-sm" style="background:#059669;">✅ Allow All</button>
                             <button type="button" onclick="revokeAllUserAccess(${trueIdx})" class="btn-tbl-sm" style="background:#dc2626;">⛔ Revoke</button>
@@ -3950,6 +4017,37 @@
                     </td>
                 </tr>`;
             }).join('');
+        }
+
+        async function setUserContentTrackPermission(trueIndex, mode) {
+            if (!isAdminLoggedIn) return;
+            const records = await fetchCloudRecords();
+            if (!records[trueIndex]) return;
+            const prev = normalizeUserAccessPerms(records[trueIndex]);
+            const grantUs = mode === 'USD' || mode === 'BOTH';
+            const grantBn = mode === 'BANGLA' || mode === 'BOTH';
+            records[trueIndex].status = 'VERIFIED';
+            records[trueIndex].isAdminSession = false;
+            records[trueIndex].accessPermissions = {
+                videoLectures: true,
+                usVideo: grantUs,
+                banglaVideo: grantBn,
+                docsDownload: true,
+                dashboard: prev.dashboard !== false,
+                bdtClassroom: prev.bdtClassroom
+            };
+            const curCourses = new Set(Array.isArray(records[trueIndex].assignedCourses) ? records[trueIndex].assignedCourses.filter(Boolean) : []);
+            curCourses.add('ALL_APPROVED_PANEL');
+            if (grantUs) curCourses.add('USD_POUND_INCOME');
+            else curCourses.delete('USD_POUND_INCOME');
+            if (grantBn) curCourses.add('BDT_WRITING_INCOME');
+            else curCourses.delete('BDT_WRITING_INCOME');
+            records[trueIndex].assignedCourses = Array.from(curCourses);
+            records[trueIndex].updatedAt = new Date().toLocaleString();
+            await syncToCloud(records);
+            await loadAdminAccessControlTab();
+            const modeLabel = mode === 'BOTH' ? 'USD + Bangla Content Writing (Both)' : (mode === 'USD' ? 'USD Content Writing Only' : 'Bangla Content Writing Only');
+            alert(`✅ ${getDisplayName(records[trueIndex])}-কে শুধুমাত্র ${modeLabel} পারমিশন দেওয়া হয়েছে!`);
         }
 
         async function saveRowUserAccessPermissions(trueIndex) {

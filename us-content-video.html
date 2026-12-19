@@ -209,8 +209,8 @@
             <a href="bangla-content-video.html" class="btn-stack-action"><span>🇧🇩 BANGLA CONTENT WRITING VIDEO</span><span>➔</span></a>
             <a href="index.html?open=dashboard" class="btn-stack-action"><span>💻 DASHBOARD</span><span>➔</span></a>
             <a href="index.html?open=mycourses" class="btn-stack-action"><span>📚 VIDEO, NOTE &amp; DOCS PANEL 🔒</span><span>➔</span></a>
-            <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" class="btn-stack-action"><span>✍️ WRITING AND USD INCOME</span><span>➔</span></a>
-            <a href="https://ais-pre-3343xe6d2b3bnhpgphmm44-81456094261.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" class="btn-stack-action"><span>📝 BANGLA CONTENT WRITING</span><span>➔</span></a>
+            <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" onclick="return guardTrackLinkAccess(event, 'USD')" class="btn-stack-action"><span>✍️ WRITING AND USD INCOME</span><span>➔</span></a>
+            <a href="https://ais-pre-3343xe6d2b3bnhpgphmm44-81456094261.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" onclick="return guardTrackLinkAccess(event, 'BANGLA')" class="btn-stack-action"><span>📝 BANGLA CONTENT WRITING</span><span>➔</span></a>
             <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" class="btn-stack-action"><span>📱 FOR MOBILE</span><span>➔</span></a>
             <a href="https://sites.google.com/view/dgdgdfgdgdfg/home" target="_blank" rel="noopener noreferrer" class="btn-stack-action"><span>💼 MARKET PLACE</span><span>➔</span></a>
             <a href="https://sites.google.com/view/massbd-payment/payment?authuser=1" target="_blank" rel="noopener noreferrer" class="btn-stack-action"><span>💳 MAKE PAYMENT (পেমেন্ট পেজ)</span><span>➔</span></a>
@@ -283,7 +283,7 @@
         const CLOUD_SYNC_ENDPOINT = "https://post-facto-approval-default-rtdb.firebaseio.com/massbd_portal/students.json";
         const VIDEO_LECTURES_CLOUD_ENDPOINT = "https://post-facto-approval-default-rtdb.firebaseio.com/massbd_portal/video_lectures.json";
         const STUDENT_STORAGE_KEY = "MASSBD_LOGIN_SPREADSHEET";
-        const VIDEO_LECTURES_STORAGE_KEY = "MASSBD_VIDEO_LECTURES";
+        const VIDEO_LECTURES_STORAGE_KEY = "MASSBD_VIDEO_LECTURE_BUTTONS";
         const ACTIVE_USER_KEY = "MASSBD_ACTIVE_USER";
         const ADMIN_FREE_ACCESS_KEY = "MASSBD_ADMIN_FREE_ACCESS";
         const ADMIN_EMAIL = "mrahaman27@gmail.com";
@@ -327,6 +327,29 @@
             return normalizeEmailValue(email) === normalizeEmailValue(ADMIN_EMAIL) && normalizePhoneValue(phone) === normalizePhoneValue(ADMIN_MOBILE);
         }
         function isAdminFreeAccess() { return localStorage.getItem(ADMIN_FREE_ACCESS_KEY) === '1'; }
+        function guardTrackLinkAccess(e, track) {
+            if (isAdminFreeAccess()) return true;
+            let active = null;
+            try { active = JSON.parse(localStorage.getItem(ACTIVE_USER_KEY) || 'null'); } catch (_) {}
+            if (!active || !active.email) {
+                if (e) e.preventDefault();
+                alert('🔐 এই সেকশনে প্রবেশ করতে অনুমোদিত ইমেইল ও মোবাইল নম্বর দিয়ে লগইন করুন। অ্যাডমিন শুধুমাত্র যাকে পারমিশন দেবেন তিনিই এক্সেস পাবেন।');
+                return false;
+            }
+            if (active.isAdminSession || isAdminIdentityMatch(active.email, active.phone)) return true;
+            const isSpecialFullUser = !active.accessPermissions && normalizeEmailValue(active.email) === 'binehsan010@gmail.com';
+            const hasPerm = active.status === 'VERIFIED' && (
+                isSpecialFullUser ||
+                (active.accessPermissions && (track === 'BANGLA' ? active.accessPermissions.banglaVideo === true : active.accessPermissions.usVideo === true))
+            );
+            if (!hasPerm) {
+                if (e) e.preventDefault();
+                const label = track === 'BANGLA' ? 'Bangla Content Writing' : 'USD Content Writing';
+                alert(`⛔ আপনার অ্যাকাউন্টে Admin এখনও "${label}" পারমিশন দেননি! (শুধুমাত্র অ্যাডমিন যাকে যে সেকশনের পারমিশন দেবেন তিনিই সেটি দেখতে পারবেন। যোগাযোগ: +8801758871568)`);
+                return false;
+            }
+            return true;
+        }
         function matchesCategory(cat) {
             const c = String(cat || '').toUpperCase();
             return PAGE_MODE === 'BANGLA' ? c === 'BANGLA CONTENT' : c !== 'BANGLA CONTENT';
@@ -397,15 +420,17 @@
                     const matched = students.find(s => normalizeEmailValue(s.email) === normalizeEmailValue(active.email) && normalizePhoneValue(s.phone) === normalizePhoneValue(active.phone));
                     const cur = matched || active;
                     if (matched) localStorage.setItem(ACTIVE_USER_KEY, JSON.stringify(matched));
-                    unlocked = cur.status === 'VERIFIED' && (!cur.accessPermissions || cur.accessPermissions.usVideo !== false);
+                    const isSpecialFullUser = !cur.accessPermissions && normalizeEmailValue(cur.email) === 'binehsan010@gmail.com';
+                    const hasUsPerm = isSpecialFullUser || Boolean(cur.accessPermissions && cur.accessPermissions.usVideo === true);
+                    unlocked = cur.status === 'VERIFIED' && hasUsPerm;
                     if (!unlocked) {
-                        const blockedByPerm = cur.status === 'VERIFIED' && cur.accessPermissions && cur.accessPermissions.usVideo === false;
-                        badge.innerText = blockedByPerm ? `⛔ ${cur.name || cur.email} (US Video Access Blocked)` : `⏳ ${cur.name || cur.email} (Pending Approval)`;
+                        const blockedByPerm = cur.status === 'VERIFIED' && !hasUsPerm;
+                        badge.innerText = blockedByPerm ? `⛔ ${cur.name || cur.email} (USD Content Permission Needed)` : `⏳ ${cur.name || cur.email} (Pending Approval)`;
                         authBox.style.display = 'block';
                         const notice = document.getElementById('vpNotice');
                         notice.style.display = 'block';
                         notice.innerText = blockedByPerm
-                            ? '⛔ অ্যাডমিন আপনার US Content Writing Job Video পেজের পারমিশন বন্ধ রেখেছেন। কল করুন: +8801758871568।'
+                            ? '⛔ অ্যাডমিন আপনাকে এখনও USD Content Writing (US Video) পেজের পারমিশন দেননি। শুধুমাত্র অ্যাডমিন পারমিশন দিলে এক্সেস পাবেন। কল করুন: +8801758871568।'
                             : '⏳ আপনার অ্যাকাউন্ট এখনও অ্যাডমিন অনুমোদন (Approval) দেননি। কল করুন: +8801758871568।';
                         return;
                     }

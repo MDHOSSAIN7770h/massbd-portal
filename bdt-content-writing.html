@@ -761,10 +761,10 @@
             <a href="index.html?open=mycourses" class="btn-stack-action" style="border-color:rgba(16,185,129,0.5); color:#a7f3d0;">
                 <span>📚 VIDEO, NOTE &amp; DOCS PANEL 🔒</span><span>➔</span>
             </a>
-            <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" class="btn-stack-action">
+            <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" onclick="return guardTrackLinkAccess(event, 'USD')" class="btn-stack-action">
                 <span>✍️ WRITING AND USD INCOME</span><span>➔</span>
             </a>
-            <a href="https://ais-pre-3343xe6d2b3bnhpgphmm44-81456094261.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" class="btn-stack-action">
+            <a href="https://ais-pre-3343xe6d2b3bnhpgphmm44-81456094261.asia-southeast1.run.app/" target="_blank" rel="noopener noreferrer" onclick="return guardTrackLinkAccess(event, 'BANGLA')" class="btn-stack-action">
                 <span>📝 BANGLA CONTENT WRITING</span><span>➔</span>
             </a>
             <a href="https://sites.google.com/view/ebookforusd/home" target="_blank" rel="noopener noreferrer" class="btn-stack-action">
@@ -994,6 +994,14 @@
                     courseFee: 18500,
                     dueAmount: 0,
                     status: "VERIFIED",
+                    accessPermissions: {
+                        videoLectures: true,
+                        usVideo: true,
+                        banglaVideo: true,
+                        docsDownload: true,
+                        dashboard: true,
+                        bdtClassroom: true
+                    },
                     assignedCourses: ["ALL_APPROVED_PANEL", "USD_POUND_INCOME", "BDT_WRITING_INCOME", "TRAINING_OTHERS", "ONLINE_BUSINESS"],
                     timestamp: "2026-12-19 12:25"
                 }];
@@ -1163,6 +1171,30 @@
 
         function denyLockedCourseAccess() {
             alert('⛔ এই কোর্স/ক্লাসে আপনার পারমিশন নেই! অ্যাডমিন আপনাকে শুধুমাত্র যে কোর্স ও ক্লাসের পারমিশন দিয়েছেন, সেটিই ওপেন করতে পারবেন।');
+        }
+
+        function guardTrackLinkAccess(e, track) {
+            if (isAdminFreeAccess()) return true;
+            let active = null;
+            try { active = JSON.parse(localStorage.getItem(ACTIVE_USER_KEY) || 'null'); } catch (_) {}
+            if (!active || !active.email) {
+                if (e) e.preventDefault();
+                alert('🔐 এই সেকশনে প্রবেশ করতে অনুমোদিত ইমেইল ও মোবাইল নম্বর দিয়ে লগইন করুন। অ্যাডমিন শুধুমাত্র যাকে পারমিশন দেবেন তিনিই এক্সেস পাবেন।');
+                return false;
+            }
+            if (active.isAdminSession || isAdminIdentityMatch(active.email, active.phone)) return true;
+            const isSpecialFullUser = !active.accessPermissions && normalizeEmailValue(active.email) === 'binehsan010@gmail.com';
+            const hasPerm = active.status === 'VERIFIED' && (
+                isSpecialFullUser ||
+                (active.accessPermissions && (track === 'BANGLA' ? active.accessPermissions.banglaVideo === true : active.accessPermissions.usVideo === true))
+            );
+            if (!hasPerm) {
+                if (e) e.preventDefault();
+                const label = track === 'BANGLA' ? 'Bangla Content Writing' : 'USD Content Writing';
+                alert(`⛔ আপনার অ্যাকাউন্টে Admin এখনও "${label}" পারমিশন দেননি! (শুধুমাত্র অ্যাডমিন যাকে যে সেকশনের পারমিশন দেবেন তিনিই সেটি দেখতে পারবেন। যোগাযোগ: +8801758871568)`);
+                return false;
+            }
+            return true;
         }
 
         async function loadAndRenderCourseClassroom() {
