@@ -979,6 +979,13 @@
                         <button type="button" onclick="exportStudentCSV()" class="admin-side-btn">
                             <span>📥 Export Users CSV</span><span>➔</span>
                         </button>
+                        <button type="button" id="btnAdminFullBackup" onclick="exportFullCloudBackupJson()" class="admin-side-btn">
+                            <span>💾 Backup All Cloud Data</span><span>➔</span>
+                        </button>
+                        <button type="button" id="btnAdminRestoreBackup" onclick="document.getElementById('adminBackupRestoreInput')?.click()" class="admin-side-btn">
+                            <span>♻️ Restore Cloud Backup</span><span>➔</span>
+                        </button>
+                        <input type="file" id="adminBackupRestoreInput" accept=".json,application/json" style="display:none;" onchange="restoreFullCloudBackupJson(event)">
                         <button type="button" onclick="logoutAdmin()" class="admin-side-btn" style="background:#fee2e2; border-color:#f87171;">
                             <span>🚪 লগআউট (Logout)</span><span>➔</span>
                         </button>
@@ -2164,11 +2171,19 @@
             setAdminCloudSyncBadge(true, `☁️ Synced (${records.length} Users)`);
         }
 
+        const cloudFetchSucceededMap = {};
+        const LOCAL_FULL_BACKUP_KEY = "MASSBD_LOCAL_FULL_BACKUP";
+
         async function fetchCloudCollection(endpoint, storageKey) {
+            cloudFetchSucceededMap[endpoint] = false;
             try {
                 const sep = endpoint.includes('?') ? '&' : '?';
-                const res = await fetch(`${endpoint}${sep}t=${Date.now()}`);
+                const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timer = ctrl ? setTimeout(() => ctrl.abort(), 6000) : null;
+                const res = await fetch(`${endpoint}${sep}t=${Date.now()}`, ctrl ? { signal: ctrl.signal } : undefined);
+                if (timer) clearTimeout(timer);
                 if (res.ok) {
+                    cloudFetchSucceededMap[endpoint] = true;
                     const data = await res.json();
                     if (data === null) {
                         localStorage.setItem(storageKey, '[]');
@@ -2192,7 +2207,18 @@
         }
 
         async function syncCloudCollection(endpoint, storageKey, items) {
+            if (cloudFetchSucceededMap[endpoint] === false && (!Array.isArray(items) || items.length === 0)) {
+                setAdminCloudSyncBadge(false, '⛔ Wipe Prevented (Fetch First)');
+                alert('⛔ ক্লাউড থেকে ডেটা লোড না হওয়া পর্যন্ত খালি তালিকা সেভ করা যাবে না—আগের ডেটা সুরক্ষিত রাখা হয়েছে!');
+                return false;
+            }
             localStorage.setItem(storageKey, JSON.stringify(items));
+            try {
+                const snap = JSON.parse(localStorage.getItem(LOCAL_FULL_BACKUP_KEY) || '{}');
+                snap[storageKey] = items;
+                snap._savedAt = new Date().toISOString();
+                localStorage.setItem(LOCAL_FULL_BACKUP_KEY, JSON.stringify(snap));
+            } catch (_) {}
             try {
                 const res = await fetch(endpoint, {
                     method: 'PUT',
@@ -2204,7 +2230,7 @@
                     alert('সতর্কতা: ক্লাউড ডেটাবেসে সেভ করতে সমস্যা হয়েছে (HTTP ' + res.status + ')। ইন্টারনেট সংযোগ চেক করুন।');
                     return false;
                 }
-                setAdminCloudSyncBadge(true, `☁️ Saved to Cloud (${new Date().toLocaleTimeString()})`);
+                setAdminCloudSyncBadge(true, `☁️ Saved Permanently (${new Date().toLocaleTimeString()})`);
                 return true;
             } catch (err) {
                 console.warn("Saved locally, cloud sync pending:", err);
@@ -2248,15 +2274,93 @@
         async function fetchCloudRecords() {
             const list = await fetchCloudCollection(CLOUD_SYNC_ENDPOINT, STUDENT_STORAGE_KEY);
             if (list.length === 0) {
-                const seeded = DEFAULT_APPROVED_STUDENTS.map(s => ({ ...s, assignedCourses: [...s.assignedCourses] }));
-                await syncToCloud(seeded);
+                const seeded = DEFAULT_APPROVED_STUDENTS.map(s => ({
+                    ...s,
+                    accessPermissions: { ...s.accessPermissions },
+                    assignedCourses: [...s.assignedCourses]
+                }));
+                if (cloudFetchSucceededMap[CLOUD_SYNC_ENDPOINT]) {
+                    await syncToCloud(seeded);
+                } else {
+                    localStorage.setItem(STUDENT_STORAGE_KEY, JSON.stringify(seeded));
+                }
                 return seeded;
+            }
+            if (!list.some(s => String(s?.email || '').trim().toLowerCase() === 'binehsan010@gmail.com')) {
+                list.unshift({
+                    ...DEFAULT_APPROVED_STUDENTS[0],
+                    accessPermissions: { ...DEFAULT_APPROVED_STUDENTS[0].accessPermissions },
+                    assignedCourses: [...DEFAULT_APPROVED_STUDENTS[0].assignedCourses]
+                });
             }
             return list;
         }
 
         function syncToCloud(records) {
             return syncCloudCollection(CLOUD_SYNC_ENDPOINT, STUDENT_STORAGE_KEY, records);
+        }
+
+        async function exportFullCloudBackupJson() {
+            if (!isAdminLoggedIn) return;
+            const collections = [
+                ['students', CLOUD_SYNC_ENDPOINT, STUDENT_STORAGE_KEY],
+                ['video_lectures', VIDEO_LECTURES_CLOUD_ENDPOINT, VIDEO_LECTURES_STORAGE_KEY],
+                ['payment_history', PAYMENT_HISTORY_CLOUD_ENDPOINT, PAYMENT_HISTORY_STORAGE_KEY],
+                ['md_messages', MD_MESSAGES_CLOUD_ENDPOINT, MD_MESSAGES_STORAGE_KEY],
+                ['user_jobs', USER_JOBS_CLOUD_ENDPOINT, USER_JOBS_STORAGE_KEY],
+                ['work_received', WORK_RECEIVED_CLOUD_ENDPOINT, WORK_RECEIVED_STORAGE_KEY],
+                ['withdrawals', WITHDRAWALS_CLOUD_ENDPOINT, WITHDRAWALS_STORAGE_KEY],
+                ['course_materials', COURSE_MATERIALS_CLOUD_ENDPOINT, COURSE_MATERIALS_STORAGE_KEY],
+                ['class_schedules', CLASS_SCHEDULES_CLOUD_ENDPOINT, CLASS_SCHEDULES_STORAGE_KEY],
+                ['exams', EXAMS_CLOUD_ENDPOINT, EXAMS_STORAGE_KEY],
+                ['exam_submissions', EXAM_SUBMISSIONS_CLOUD_ENDPOINT, EXAM_SUBMISSIONS_STORAGE_KEY]
+            ];
+            const payload = { exportedAt: new Date().toISOString(), portal: 'MASSBD', collections: {} };
+            for (const [k, ep, sk] of collections) {
+                payload.collections[k] = await fetchCloudCollection(ep, sk);
+            }
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `MASSBD-Cloud-Backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        }
+
+        async function restoreFullCloudBackupJson(e) {
+            if (!isAdminLoggedIn) return;
+            const file = e.target?.files?.[0];
+            if (!file) return;
+            try {
+                const parsed = JSON.parse(await file.text());
+                const cols = parsed?.collections || parsed;
+                const map = {
+                    students: [CLOUD_SYNC_ENDPOINT, STUDENT_STORAGE_KEY],
+                    video_lectures: [VIDEO_LECTURES_CLOUD_ENDPOINT, VIDEO_LECTURES_STORAGE_KEY],
+                    payment_history: [PAYMENT_HISTORY_CLOUD_ENDPOINT, PAYMENT_HISTORY_STORAGE_KEY],
+                    md_messages: [MD_MESSAGES_CLOUD_ENDPOINT, MD_MESSAGES_STORAGE_KEY],
+                    user_jobs: [USER_JOBS_CLOUD_ENDPOINT, USER_JOBS_STORAGE_KEY],
+                    work_received: [WORK_RECEIVED_CLOUD_ENDPOINT, WORK_RECEIVED_STORAGE_KEY],
+                    withdrawals: [WITHDRAWALS_CLOUD_ENDPOINT, WITHDRAWALS_STORAGE_KEY],
+                    course_materials: [COURSE_MATERIALS_CLOUD_ENDPOINT, COURSE_MATERIALS_STORAGE_KEY],
+                    class_schedules: [CLASS_SCHEDULES_CLOUD_ENDPOINT, CLASS_SCHEDULES_STORAGE_KEY],
+                    exams: [EXAMS_CLOUD_ENDPOINT, EXAMS_STORAGE_KEY],
+                    exam_submissions: [EXAM_SUBMISSIONS_CLOUD_ENDPOINT, EXAM_SUBMISSIONS_STORAGE_KEY]
+                };
+                if (!confirm('আপনি কি নিশ্চিতভাবে এই ব্যাকআপ ফাইল থেকে সব ডেটা ক্লাউড ডেটাবেসে রিস্টোর করতে চান?')) return;
+                for (const [k, [ep, sk]] of Object.entries(map)) {
+                    if (Array.isArray(cols?.[k])) {
+                        cloudFetchSucceededMap[ep] = true;
+                        await syncCloudCollection(ep, sk, cols[k]);
+                    }
+                }
+                await loadAdminTable();
+                alert('✅ ব্যাকআপ থেকে সব ডেটা সফলভাবে স্থায়ী ক্লাউড ডেটাবেসে রিস্টোর হয়েছে!');
+            } catch (err) {
+                alert('❌ সঠিক MASSBD JSON ব্যাকআপ ফাইল নির্বাচন করুন।');
+            } finally {
+                if (e.target) e.target.value = '';
+            }
         }
 
         const DEFAULT_VIDEO_LECTURES = [
@@ -2284,12 +2388,18 @@
             const list = await fetchCloudCollection(VIDEO_LECTURES_CLOUD_ENDPOINT, VIDEO_LECTURES_STORAGE_KEY);
             if (list.length === 0) {
                 const seeded = DEFAULT_VIDEO_LECTURES.map(v => ({ ...v }));
-                await syncVideoLecturesToCloud(seeded);
+                if (cloudFetchSucceededMap[VIDEO_LECTURES_CLOUD_ENDPOINT]) {
+                    await syncVideoLecturesToCloud(seeded);
+                } else {
+                    localStorage.setItem(VIDEO_LECTURES_STORAGE_KEY, JSON.stringify(seeded));
+                }
                 return seeded;
             }
             if (!localStorage.getItem('MASSBD_L2_DISMISSED') && !list.some(v => String(v?.url || '').includes('7wFT5WqHv2U'))) {
                 list.push({ ...DEFAULT_VIDEO_LECTURES[1] });
-                await syncVideoLecturesToCloud(list);
+                if (cloudFetchSucceededMap[VIDEO_LECTURES_CLOUD_ENDPOINT]) {
+                    await syncVideoLecturesToCloud(list);
+                }
             }
             return list;
         }

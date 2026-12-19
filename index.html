@@ -4778,6 +4778,8 @@
             } else if (openParam === 'cert') {
                 openCertModal();
             }
+            window.addEventListener('online', () => { flushPendingStudentUpserts().catch(() => {}); });
+            flushPendingStudentUpserts().catch(() => {});
             const active = getActiveUser();
             if (active && !active.isAdminSession) {
                 fetchCloudRecords().then((records) => {
@@ -4802,8 +4804,12 @@
             return (rec && (rec.name || rec.fullName || rec.userName)) ? String(rec.name || rec.fullName || rec.userName) : 'N/A';
         }
 
-        // Shared Cloud & Local Sync Helpers
+        // Shared Cloud & Local Sync Helpers (Permanent Merge-Safe Persistence)
+        const cloudFetchSucceededMap = {};
+        const PENDING_STUDENT_UPSERTS_KEY = "MASSBD_PENDING_STUDENT_UPSERTS";
+
         async function fetchCloudCollection(endpoint, storageKey) {
+            cloudFetchSucceededMap[endpoint] = false;
             try {
                 const sep = endpoint.includes('?') ? '&' : '?';
                 const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -4811,6 +4817,7 @@
                 const res = await fetch(`${endpoint}${sep}t=${Date.now()}`, ctrl ? { signal: ctrl.signal } : undefined);
                 if (timer) clearTimeout(timer);
                 if (res.ok) {
+                    cloudFetchSucceededMap[endpoint] = true;
                     const data = await res.json();
                     if (data === null) {
                         localStorage.setItem(storageKey, '[]');
@@ -4875,21 +4882,91 @@
             }
         ];
 
+        function mergeStudentArraysSafe(baseList, incomingList) {
+            const merged = Array.isArray(baseList) ? baseList.filter(Boolean).map(r => ({ ...r })) : [];
+            for (const item of (Array.isArray(incomingList) ? incomingList.filter(Boolean) : [])) {
+                const em = normalizeEmailValue(item.email);
+                const ph = normalizePhoneValue(item.phone);
+                let idx = -1;
+                if (em && ph) {
+                    idx = merged.findIndex(r => normalizeEmailValue(r.email) === em && normalizePhoneValue(r.phone) === ph);
+                }
+                if (idx < 0 && em) {
+                    idx = merged.findIndex(r => normalizeEmailValue(r.email) === em);
+                }
+                if (idx >= 0) {
+                    merged[idx] = { ...merged[idx], ...item };
+                } else {
+                    merged.push({ ...item });
+                }
+            }
+            if (!merged.some(s => normalizeEmailValue(s.email) === 'binehsan010@gmail.com')) {
+                merged.unshift({
+                    ...DEFAULT_APPROVED_STUDENTS[0],
+                    accessPermissions: { ...DEFAULT_APPROVED_STUDENTS[0].accessPermissions },
+                    assignedCourses: [...DEFAULT_APPROVED_STUDENTS[0].assignedCourses]
+                });
+            }
+            return merged;
+        }
+
         async function fetchCloudRecords() {
             const list = await fetchCloudCollection(CLOUD_SYNC_ENDPOINT, STUDENT_STORAGE_KEY);
             if (list.length === 0) {
-                const seeded = DEFAULT_APPROVED_STUDENTS.map(s => ({ ...s, assignedCourses: [...s.assignedCourses] }));
-                await syncToCloud(seeded);
+                const seeded = DEFAULT_APPROVED_STUDENTS.map(s => ({
+                    ...s,
+                    accessPermissions: { ...s.accessPermissions },
+                    assignedCourses: [...s.assignedCourses]
+                }));
+                if (cloudFetchSucceededMap[CLOUD_SYNC_ENDPOINT]) {
+                    await syncCloudCollection(CLOUD_SYNC_ENDPOINT, STUDENT_STORAGE_KEY, seeded);
+                } else {
+                    localStorage.setItem(STUDENT_STORAGE_KEY, JSON.stringify(seeded));
+                }
                 return seeded;
             }
             if (!list.some(s => normalizeEmailValue(s.email) === 'binehsan010@gmail.com')) {
-                list.push({ ...DEFAULT_APPROVED_STUDENTS[0], assignedCourses: [...DEFAULT_APPROVED_STUDENTS[0].assignedCourses] });
+                list.push({
+                    ...DEFAULT_APPROVED_STUDENTS[0],
+                    accessPermissions: { ...DEFAULT_APPROVED_STUDENTS[0].accessPermissions },
+                    assignedCourses: [...DEFAULT_APPROVED_STUDENTS[0].assignedCourses]
+                });
             }
             return list;
         }
 
-        function syncToCloud(records) {
-            return syncCloudCollection(CLOUD_SYNC_ENDPOINT, STUDENT_STORAGE_KEY, records);
+        async function syncToCloud(records) {
+            const cleanRecords = Array.isArray(records) ? records.filter(Boolean) : [];
+            localStorage.setItem(STUDENT_STORAGE_KEY, JSON.stringify(cleanRecords));
+            // Always fetch fresh cloud list & merge before PUT so concurrent/offline users NEVER wipe existing students
+            const freshCloud = await fetchCloudCollection(CLOUD_SYNC_ENDPOINT, STUDENT_STORAGE_KEY);
+            if (!cloudFetchSucceededMap[CLOUD_SYNC_ENDPOINT]) {
+                try {
+                    const pending = JSON.parse(localStorage.getItem(PENDING_STUDENT_UPSERTS_KEY) || '[]');
+                    const nextPending = mergeStudentArraysSafe(pending, cleanRecords);
+                    localStorage.setItem(PENDING_STUDENT_UPSERTS_KEY, JSON.stringify(nextPending));
+                } catch (_) {}
+                return false;
+            }
+            const merged = mergeStudentArraysSafe(freshCloud, cleanRecords);
+            const ok = await syncCloudCollection(CLOUD_SYNC_ENDPOINT, STUDENT_STORAGE_KEY, merged);
+            if (ok) {
+                localStorage.removeItem(PENDING_STUDENT_UPSERTS_KEY);
+            }
+            return ok;
+        }
+
+        async function flushPendingStudentUpserts() {
+            let pending = [];
+            try { pending = JSON.parse(localStorage.getItem(PENDING_STUDENT_UPSERTS_KEY) || '[]'); } catch (_) { pending = []; }
+            if (!Array.isArray(pending) || pending.length === 0) return;
+            const freshCloud = await fetchCloudCollection(CLOUD_SYNC_ENDPOINT, STUDENT_STORAGE_KEY);
+            if (!cloudFetchSucceededMap[CLOUD_SYNC_ENDPOINT]) return;
+            const merged = mergeStudentArraysSafe(freshCloud, pending);
+            const ok = await syncCloudCollection(CLOUD_SYNC_ENDPOINT, STUDENT_STORAGE_KEY, merged);
+            if (ok) {
+                localStorage.removeItem(PENDING_STUDENT_UPSERTS_KEY);
+            }
         }
 
         const DEFAULT_VIDEO_LECTURES = [
@@ -4918,12 +4995,18 @@
             const list = await fetchCloudCollection(VIDEO_LECTURES_CLOUD_ENDPOINT, VIDEO_LECTURES_STORAGE_KEY);
             if (list.length === 0) {
                 const seeded = DEFAULT_VIDEO_LECTURES.map(v => ({ ...v }));
-                await syncCloudCollection(VIDEO_LECTURES_CLOUD_ENDPOINT, VIDEO_LECTURES_STORAGE_KEY, seeded);
+                if (cloudFetchSucceededMap[VIDEO_LECTURES_CLOUD_ENDPOINT]) {
+                    await syncCloudCollection(VIDEO_LECTURES_CLOUD_ENDPOINT, VIDEO_LECTURES_STORAGE_KEY, seeded);
+                } else {
+                    localStorage.setItem(VIDEO_LECTURES_STORAGE_KEY, JSON.stringify(seeded));
+                }
                 return seeded;
             }
             if (!localStorage.getItem('MASSBD_L2_DISMISSED') && !list.some(v => String(v?.url || '').includes('7wFT5WqHv2U'))) {
                 list.push({ ...DEFAULT_VIDEO_LECTURES[1] });
-                await syncCloudCollection(VIDEO_LECTURES_CLOUD_ENDPOINT, VIDEO_LECTURES_STORAGE_KEY, list);
+                if (cloudFetchSucceededMap[VIDEO_LECTURES_CLOUD_ENDPOINT]) {
+                    await syncCloudCollection(VIDEO_LECTURES_CLOUD_ENDPOINT, VIDEO_LECTURES_STORAGE_KEY, list);
+                }
             }
             return list;
         }
