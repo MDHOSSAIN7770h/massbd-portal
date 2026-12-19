@@ -2068,9 +2068,17 @@
         const DEFAULT_VIDEO_LECTURES = [
             {
                 category: "UK CONTENT",
+                courseId: "ALL",
                 name: "CONTENT VIDEO LECTURE 01 : WELCOME SPEECH",
                 url: "https://youtu.be/LVkgpZRI3B0",
                 timestamp: "Official Course Launch"
+            },
+            {
+                category: "BANGLA CONTENT",
+                courseId: "ALL",
+                name: "VIDEO LECTURE 02: ফেসবুক পেজ কীভাবে সেট করবেন? আপনার অনলাইন শপ কীভাবে তৈরি করবেন? কীভাবে শুরু করবেন? (How to Set Facebook Page & Create Online Shop)",
+                url: "https://youtu.be/7wFT5WqHv2U",
+                timestamp: "Facebook Page & Online Shop Guide"
             }
         ];
 
@@ -2080,6 +2088,10 @@
                 const seeded = DEFAULT_VIDEO_LECTURES.map(v => ({ ...v }));
                 await syncVideoLecturesToCloud(seeded);
                 return seeded;
+            }
+            if (!localStorage.getItem('MASSBD_L2_DISMISSED') && !list.some(v => String(v?.url || '').includes('7wFT5WqHv2U'))) {
+                list.push({ ...DEFAULT_VIDEO_LECTURES[1] });
+                await syncVideoLecturesToCloud(list);
             }
             return list;
         }
@@ -2751,6 +2763,9 @@
 
             if (!confirm(`আপনি কি "${target.name}" বাটনটি মুছে ফেলতে চান?`)) {
                 return;
+            }
+            if (String(target.url || '').includes('7wFT5WqHv2U')) {
+                localStorage.setItem('MASSBD_L2_DISMISSED', '1');
             }
             items.splice(trueIndex, 1);
             await syncVideoLecturesToCloud(items);
