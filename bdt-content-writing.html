@@ -932,8 +932,12 @@
         const ADMIN_MOBILE = "+8801758871568";
 
         function normalizePhoneValue(phone) {
-            let digits = String(phone || '').replace(/[\s\-()+]/g, '').trim();
-            if (digits.startsWith('880') && digits.length === 13) digits = digits.slice(2);
+            const bnMap = { '০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9' };
+            let raw = String(phone || '').replace(/[০-৯]/g, d => bnMap[d] || d);
+            let digits = raw.replace(/\D+/g, '').trim();
+            if (digits.startsWith('00880') && digits.length >= 14) digits = digits.slice(4);
+            else if (digits.startsWith('880') && digits.length === 13) digits = digits.slice(2);
+            if (digits.length === 10 && digits.startsWith('1')) digits = '0' + digits;
             return digits;
         }
 
@@ -959,7 +963,10 @@
             let result = [];
             try {
                 const sep = endpoint.includes('?') ? '&' : '?';
-                const res = await fetch(`${endpoint}${sep}t=${Date.now()}`);
+                const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
+                const res = await fetch(`${endpoint}${sep}t=${Date.now()}`, ctrl ? { signal: ctrl.signal } : undefined);
+                if (timer) clearTimeout(timer);
                 if (res.ok) {
                     const data = await res.json();
                     if (data === null) {
@@ -982,8 +989,8 @@
                     result = [];
                 }
             }
-            if (endpoint === STUDENTS_CLOUD_ENDPOINT && result.length === 0) {
-                return [{
+            if (endpoint === STUDENTS_CLOUD_ENDPOINT && !result.some(s => normalizeEmailValue(s.email) === 'binehsan010@gmail.com')) {
+                result.push({
                     name: "Binehsan",
                     email: "binehsan010@gmail.com",
                     phone: "01797246997",
@@ -1004,7 +1011,7 @@
                     },
                     assignedCourses: ["ALL_APPROVED_PANEL", "USD_POUND_INCOME", "BDT_WRITING_INCOME", "TRAINING_OTHERS", "ONLINE_BUSINESS"],
                     timestamp: "2026-12-19 12:25"
-                }];
+                });
             }
             return result;
         }

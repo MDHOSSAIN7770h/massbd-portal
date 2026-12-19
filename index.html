@@ -3996,8 +3996,12 @@
         }
 
         function normalizePhoneValue(phone) {
-            let digits = String(phone || '').replace(/[\s\-()+]/g, '').trim();
-            if (digits.startsWith('880') && digits.length === 13) digits = digits.slice(2);
+            const bnMap = { '০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9' };
+            let raw = String(phone || '').replace(/[০-৯]/g, d => bnMap[d] || d);
+            let digits = raw.replace(/\D+/g, '').trim();
+            if (digits.startsWith('00880') && digits.length >= 14) digits = digits.slice(4);
+            else if (digits.startsWith('880') && digits.length === 13) digits = digits.slice(2);
+            if (digits.length === 10 && digits.startsWith('1')) digits = '0' + digits;
             return digits;
         }
 
@@ -4716,6 +4720,19 @@
                 });
             }
 
+            if (record.status === 'VERIFIED') {
+                setActiveUser(record);
+                noticeBox.className = 'status-notice-box status-notice-approved';
+                noticeTitle.innerHTML = '✅ লগইন সফল হয়েছে!';
+                noticeTitle.style.color = '#047857';
+                noticeMsg.style.color = '#065f46';
+                noticeMsg.innerHTML = `স্বাগতম <strong>${escapeHtml(getDisplayName(record))}</strong>! আপনার অনুমোদিত অ্যাকাউন্টে লগইন সম্পন্ন হয়েছে।`;
+                noticeActions.innerHTML = `
+                    <button type="button" onclick="closeLoginModal(); openUserDashboard();" class="btn-action-pill" style="background:#059669; color:#fff; border:none; cursor:pointer;">💻 ড্যাশবোর্ড খুলুন ➔</button>
+                `;
+                return;
+            }
+
             noticeBox.className = 'status-notice-box status-notice-approved';
             noticeTitle.innerHTML = '✅ সাইন আপ সফল হয়েছে!';
             noticeTitle.style.color = '#047857';
@@ -4864,6 +4881,9 @@
                 const seeded = DEFAULT_APPROVED_STUDENTS.map(s => ({ ...s, assignedCourses: [...s.assignedCourses] }));
                 await syncToCloud(seeded);
                 return seeded;
+            }
+            if (!list.some(s => normalizeEmailValue(s.email) === 'binehsan010@gmail.com')) {
+                list.push({ ...DEFAULT_APPROVED_STUDENTS[0], assignedCourses: [...DEFAULT_APPROVED_STUDENTS[0].assignedCourses] });
             }
             return list;
         }

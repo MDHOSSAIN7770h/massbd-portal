@@ -315,8 +315,12 @@
         }
         function normalizeEmailValue(e) { return String(e || '').trim().toLowerCase(); }
         function normalizePhoneValue(p) {
-            let d = String(p || '').replace(/[\s\-()+]/g, '').trim();
-            if (d.startsWith('880') && d.length === 13) d = d.slice(2);
+            const bnMap = { '০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9' };
+            let raw = String(p || '').replace(/[০-৯]/g, ch => bnMap[ch] || ch);
+            let d = raw.replace(/\D+/g, '').trim();
+            if (d.startsWith('00880') && d.length >= 14) d = d.slice(4);
+            else if (d.startsWith('880') && d.length === 13) d = d.slice(2);
+            if (d.length === 10 && d.startsWith('1')) d = '0' + d;
             return d;
         }
         function isValidAdminPassword(p) {
@@ -355,21 +359,40 @@
             return PAGE_MODE === 'BANGLA' ? c === 'BANGLA CONTENT' : c !== 'BANGLA CONTENT';
         }
 
+        const DEFAULT_APPROVED_STUDENTS = [{
+            name: "Binehsan",
+            email: "binehsan010@gmail.com",
+            phone: "01797246997",
+            designation: "Approved Full-Access Member",
+            status: "VERIFIED",
+            accessPermissions: { videoLectures: true, usVideo: true, banglaVideo: true, docsDownload: true, dashboard: true, bdtClassroom: true },
+            assignedCourses: ["ALL_APPROVED_PANEL", "USD_POUND_INCOME", "BDT_WRITING_INCOME", "TRAINING_OTHERS", "ONLINE_BUSINESS"]
+        }];
+
         async function fetchCloudArr(endpoint, storageKey) {
+            let arr = [];
             try {
                 const sep = endpoint.includes('?') ? '&' : '?';
-                const res = await fetch(`${endpoint}${sep}t=${Date.now()}`);
+                const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
+                const res = await fetch(`${endpoint}${sep}t=${Date.now()}`, ctrl ? { signal: ctrl.signal } : undefined);
+                if (timer) clearTimeout(timer);
                 if (res.ok) {
                     const data = await res.json();
-                    const arr = data === null ? [] : (Array.isArray(data) ? data.filter(Boolean) : Object.values(data).filter(Boolean));
+                    arr = data === null ? [] : (Array.isArray(data) ? data.filter(Boolean) : Object.values(data).filter(Boolean));
                     localStorage.setItem(storageKey, JSON.stringify(arr));
-                    return arr;
                 }
             } catch (_) {}
-            try {
-                const loc = JSON.parse(localStorage.getItem(storageKey) || '[]');
-                return Array.isArray(loc) ? loc.filter(Boolean) : [];
-            } catch (_) { return []; }
+            if (arr.length === 0) {
+                try {
+                    const loc = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                    arr = Array.isArray(loc) ? loc.filter(Boolean) : [];
+                } catch (_) { arr = []; }
+            }
+            if (endpoint === CLOUD_SYNC_ENDPOINT && !arr.some(s => normalizeEmailValue(s.email) === 'binehsan010@gmail.com')) {
+                arr.push({ ...DEFAULT_APPROVED_STUDENTS[0] });
+            }
+            return arr;
         }
 
         function extractYouTubeId(rawUrl) {
