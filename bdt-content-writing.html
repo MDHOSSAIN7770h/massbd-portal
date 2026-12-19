@@ -1131,15 +1131,18 @@
             const currentStudent = latest || active;
             if (latest) localStorage.setItem(ACTIVE_USER_KEY, JSON.stringify(latest));
 
-            const isApproved = currentStudent.status === 'VERIFIED';
+            const isApproved = currentStudent.status === 'VERIFIED' && (!currentStudent.accessPermissions || currentStudent.accessPermissions.bdtClassroom !== false);
             const rawAssigned = Array.isArray(currentStudent.assignedCourses) ? currentStudent.assignedCourses.filter(Boolean) : [];
             const assigned = isApproved ? Array.from(new Set(['ALL_APPROVED_PANEL', ...rawAssigned])) : rawAssigned;
             authPanel.style.display = 'block';
 
             if (!isApproved) {
-                badgeEl.innerText = `⏳ ${currentStudent.name || currentStudent.email} (Pending Approval)`;
+                const blockedByPerm = currentStudent.status === 'VERIFIED' && currentStudent.accessPermissions && currentStudent.accessPermissions.bdtClassroom === false;
+                badgeEl.innerText = blockedByPerm ? `⛔ ${currentStudent.name || currentStudent.email} (Classroom Blocked)` : `⏳ ${currentStudent.name || currentStudent.email} (Pending Approval)`;
                 noticeEl.style.display = 'block';
-                noticeEl.innerHTML = `⏳ স্বাগতম <strong>${escapeHtml(currentStudent.name || currentStudent.email)}</strong>! আপনার অ্যাকাউন্ট এখনও <strong>Admin Approved</strong> হয়নি। অ্যাডমিন Approve ও কোর্স পারমিশন দিলে শুধুমাত্র নির্ধারিত কোর্সের ভিডিও ও ক্লাস ওপেন হবে (কল: <strong>01758871568</strong>)।`;
+                noticeEl.innerHTML = blockedByPerm
+                    ? `⛔ স্বাগতম <strong>${escapeHtml(currentStudent.name || currentStudent.email)}</strong>! অ্যাডমিন বর্তমানে আপনার BDT 4-Courses প্যানেলের পারমিশন বন্ধ রেখেছেন (কল: <strong>01758871568</strong>)।`
+                    : `⏳ স্বাগতম <strong>${escapeHtml(currentStudent.name || currentStudent.email)}</strong>! আপনার অ্যাকাউন্ট এখনও <strong>Admin Approved</strong> হয়নি। অ্যাডমিন Approve ও কোর্স পারমিশন দিলে শুধুমাত্র নির্ধারিত কোর্সের ভিডিও ও ক্লাস ওপেন হবে (কল: <strong>01758871568</strong>)।`;
                 return;
             }
 

@@ -932,6 +932,9 @@
                         <button type="button" class="admin-tab-btn active" id="tabBtnUsers" onclick="switchAdminTab('users')">
                             <span>👥 Users &amp; Payment Panel</span><span>➔</span>
                         </button>
+                        <button type="button" class="admin-tab-btn" id="tabBtnAccessControl" onclick="switchAdminTab('access')">
+                            <span>🔐 User Access Control Panel</span><span>➔</span>
+                        </button>
                         <button type="button" class="admin-tab-btn" id="tabBtnPayments" onclick="switchAdminTab('payments')">
                             <span>💳 Payment History (All Users)</span><span>➔</span>
                         </button>
@@ -1027,9 +1030,14 @@
                                 Admin: <strong>mrahaman27@gmail.com</strong> • Mobile: <strong>+8801758871568</strong> | সকল ইউজার, অনুমোদন, পেমেন্ট ও ভিডিও ক্লাউড ডেটাবেসে অটো-সেভ হয়
                             </div>
                         </div>
-                        <button type="button" id="btnAdminHeaderAddVideo" onclick="openAddVideoFromSidebar()" class="btn-tbl-sm" style="background:linear-gradient(135deg, #e11d48, #f97316); border:none; color:#ffffff; padding:10px 18px; border-radius:11px; font-weight:900; font-size:16px; cursor:pointer; white-space:nowrap;">
-                            🎬 ADD VIDEO ➔
-                        </button>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button type="button" id="btnAdminHeaderAccessControl" onclick="switchAdminTab('access')" class="btn-tbl-sm" style="background:linear-gradient(135deg, #059669, #10b981); border:none; color:#ffffff; padding:10px 16px; border-radius:11px; font-weight:900; font-size:16px; cursor:pointer; white-space:nowrap;">
+                                🔐 ACCESS CONTROL ➔
+                            </button>
+                            <button type="button" id="btnAdminHeaderAddVideo" onclick="openAddVideoFromSidebar()" class="btn-tbl-sm" style="background:linear-gradient(135deg, #e11d48, #f97316); border:none; color:#ffffff; padding:10px 18px; border-radius:11px; font-weight:900; font-size:16px; cursor:pointer; white-space:nowrap;">
+                                🎬 ADD VIDEO ➔
+                            </button>
+                        </div>
                     </div>
 
             <!-- TAB 1: USERS & FINANCIAL AUDIT -->
@@ -1875,6 +1883,60 @@
                     </table>
                 </div>
             </div>
+
+            <!-- TAB 9: USER ACCESS CONTROL PANEL (ADMIN PERMISSION MATRIX) -->
+            <div id="adminTabAccessControl" style="display: none;">
+                <div class="admin-video-post-card" style="border-color: rgba(16, 185, 129, 0.45);">
+                    <div class="admin-editor-header" style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                        <div class="admin-editor-title" style="color:#047857;">
+                            🔐 USER ACCESS CONTROL PANEL — অ্যাডমিন এখান থেকে প্রতিটি ইউজারের লগইন ও পেজ/সেকশন পারমিশন দেবেন (Excluding Admin)
+                        </div>
+                        <button type="button" onclick="loadAdminAccessControlTab()" class="btn-tbl-sm" style="background:linear-gradient(135deg,#0284c7,#2563eb); border:none; padding:8px 14px;">🔄 রিফ্রেশ</button>
+                    </div>
+                    <div class="admin-stat-row" style="margin-bottom:14px;">
+                        <div class="stat-card">
+                            <div class="stat-card-title">TOTAL USERS</div>
+                            <div class="stat-card-val" id="acTotalCount">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-title">APPROVED LOGIN</div>
+                            <div class="stat-card-val" id="acApprovedCount">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-title">PENDING / BLOCKED</div>
+                            <div class="stat-card-val" id="acBlockedCount">0</div>
+                        </div>
+                    </div>
+                    <div class="admin-toolbar-row" style="margin-bottom:0;">
+                        <input type="text" id="acSearchInput" class="admin-search-input" placeholder="🔍 ইউজারের নাম, ইমেইল বা মোবাইল দিয়ে খুঁজুন..." oninput="loadAdminAccessControlTab()">
+                        <select id="acStatusFilter" onchange="loadAdminAccessControlTab()" style="padding:10px 14px; border-radius:10px; border:1.5px solid #94a3b8; font-weight:700;">
+                            <option value="ALL">🌐 All Users</option>
+                            <option value="VERIFIED">✅ Approved Only</option>
+                            <option value="PENDING">⏳ Pending / Blocked Only</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>User (Name / Email / Phone)</th>
+                                <th>Login Access</th>
+                                <th>🎬 Video Hub</th>
+                                <th>🇺🇸 US Video Page</th>
+                                <th>🇧🇩 Bangla Video Page</th>
+                                <th>📦 Docs / Download</th>
+                                <th>💻 Dashboard</th>
+                                <th>✍️ BDT 4-Courses</th>
+                                <th>Actions (Save / Full / Revoke)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminAccessControlBody"></tbody>
+                    </table>
+                </div>
+            </div>
                 </section>
                 </div>
             </div>
@@ -1979,7 +2041,9 @@
             const coursesPanel = document.getElementById('adminTabCourses');
             const examsSchedPanel = document.getElementById('adminTabExamsSchedule');
             const msgPanel = document.getElementById('adminTabMdMessages');
+            const accessPanel = document.getElementById('adminTabAccessControl');
             const tabBtnUsers = document.getElementById('tabBtnUsers');
+            const tabBtnAccessControl = document.getElementById('tabBtnAccessControl');
             const tabBtnPayments = document.getElementById('tabBtnPayments');
             const tabBtnJobs = document.getElementById('tabBtnJobs');
             const tabBtnWithdrawals = document.getElementById('tabBtnWithdrawals');
@@ -1989,10 +2053,14 @@
             const tabBtnMsg = document.getElementById('tabBtnMdMessages');
             const addUserBtn = document.getElementById('btnAdminAddUser');
 
-            [usersPanel, paymentsPanel, jobsPanel, withdrawalsPanel, videosPanel, coursesPanel, examsSchedPanel, msgPanel].forEach(p => { if (p) p.style.display = 'none'; });
-            [tabBtnUsers, tabBtnPayments, tabBtnJobs, tabBtnWithdrawals, tabBtnVideos, document.getElementById('tabBtnUsVideos'), document.getElementById('tabBtnBanglaVideos'), tabBtnCourses, tabBtnExamsSchedule, tabBtnMsg].forEach(b => { if (b) b.classList.remove('active'); });
+            [usersPanel, accessPanel, paymentsPanel, jobsPanel, withdrawalsPanel, videosPanel, coursesPanel, examsSchedPanel, msgPanel].forEach(p => { if (p) p.style.display = 'none'; });
+            [tabBtnUsers, tabBtnAccessControl, tabBtnPayments, tabBtnJobs, tabBtnWithdrawals, tabBtnVideos, document.getElementById('tabBtnUsVideos'), document.getElementById('tabBtnBanglaVideos'), tabBtnCourses, tabBtnExamsSchedule, tabBtnMsg].forEach(b => { if (b) b.classList.remove('active'); });
 
-            if (tab === 'videos') {
+            if (tab === 'access') {
+                if (accessPanel) accessPanel.style.display = 'block';
+                if (tabBtnAccessControl) tabBtnAccessControl.classList.add('active');
+                await loadAdminAccessControlTab();
+            } else if (tab === 'videos') {
                 videosPanel.style.display = 'block';
                 tabBtnVideos.classList.add('active');
                 await loadAdminVideoTable();
@@ -3803,6 +3871,142 @@
             items.splice(trueIndex, 1);
             await syncExamSubmissionsToCloud(items);
             await loadAdminExamsAndScheduleTab();
+        }
+
+        // ==========================================
+        // ADMIN: USER ACCESS CONTROL PANEL
+        // ==========================================
+        function normalizeUserAccessPerms(rec) {
+            const isVerified = Boolean(rec && rec.status === 'VERIFIED');
+            const p = (rec && rec.accessPermissions && typeof rec.accessPermissions === 'object') ? rec.accessPermissions : null;
+            return {
+                loginApproved: isVerified,
+                videoLectures: p ? p.videoLectures !== false : isVerified,
+                usVideo: p ? p.usVideo !== false : isVerified,
+                banglaVideo: p ? p.banglaVideo !== false : isVerified,
+                docsDownload: p ? p.docsDownload !== false : isVerified,
+                dashboard: p ? p.dashboard !== false : true,
+                bdtClassroom: p ? p.bdtClassroom !== false : isVerified
+            };
+        }
+
+        async function loadAdminAccessControlTab() {
+            if (!isAdminLoggedIn) return;
+            const body = document.getElementById('adminAccessControlBody');
+            if (!body) return;
+            const students = await fetchCloudRecords();
+            const q = (document.getElementById('acSearchInput')?.value || '').trim().toLowerCase();
+            const stFilter = document.getElementById('acStatusFilter')?.value || 'ALL';
+
+            const approvedTotal = students.filter(s => s.status === 'VERIFIED').length;
+            const blockedTotal = students.length - approvedTotal;
+            if (document.getElementById('acTotalCount')) document.getElementById('acTotalCount').innerText = students.length;
+            if (document.getElementById('acApprovedCount')) document.getElementById('acApprovedCount').innerText = approvedTotal;
+            if (document.getElementById('acBlockedCount')) document.getElementById('acBlockedCount').innerText = blockedTotal;
+
+            const rows = students
+                .map((s, trueIdx) => ({ s, trueIdx }))
+                .filter(({ s }) => {
+                    if (stFilter === 'VERIFIED' && s.status !== 'VERIFIED') return false;
+                    if (stFilter === 'PENDING' && s.status === 'VERIFIED') return false;
+                    if (q) {
+                        const hay = `${getDisplayName(s)} ${s.email || ''} ${s.phone || ''}`.toLowerCase();
+                        return hay.includes(q);
+                    }
+                    return true;
+                })
+                .reverse();
+
+            if (rows.length === 0) {
+                body.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:20px;">কোনো ইউজার পাওয়া যায়নি।</td></tr>';
+                return;
+            }
+
+            body.innerHTML = rows.map(({ s, trueIdx }, idx) => {
+                const p = normalizeUserAccessPerms(s);
+                return `<tr>
+                    <td>${idx + 1}</td>
+                    <td>
+                        <div style="font-weight:800;">${escapeHtml(getDisplayName(s))}</div>
+                        <div style="font-size:14px;">${escapeHtml(s.email || '')}</div>
+                        <div style="font-size:14px; color:#0369a1; font-weight:700;">${escapeHtml(s.phone || '')}</div>
+                    </td>
+                    <td style="text-align:center;">
+                        <input type="checkbox" id="ac_login_${trueIdx}" ${p.loginApproved ? 'checked' : ''} style="width:20px;height:20px;cursor:pointer;">
+                        <div style="font-size:13px; font-weight:800; color:${p.loginApproved ? '#166534' : '#92400e'};">${p.loginApproved ? 'APPROVED' : 'PENDING'}</div>
+                    </td>
+                    <td style="text-align:center;"><input type="checkbox" id="ac_vid_${trueIdx}" ${p.videoLectures ? 'checked' : ''} style="width:20px;height:20px;cursor:pointer;"></td>
+                    <td style="text-align:center;"><input type="checkbox" id="ac_us_${trueIdx}" ${p.usVideo ? 'checked' : ''} style="width:20px;height:20px;cursor:pointer;"></td>
+                    <td style="text-align:center;"><input type="checkbox" id="ac_bn_${trueIdx}" ${p.banglaVideo ? 'checked' : ''} style="width:20px;height:20px;cursor:pointer;"></td>
+                    <td style="text-align:center;"><input type="checkbox" id="ac_dl_${trueIdx}" ${p.docsDownload ? 'checked' : ''} style="width:20px;height:20px;cursor:pointer;"></td>
+                    <td style="text-align:center;"><input type="checkbox" id="ac_dash_${trueIdx}" ${p.dashboard ? 'checked' : ''} style="width:20px;height:20px;cursor:pointer;"></td>
+                    <td style="text-align:center;"><input type="checkbox" id="ac_bdt_${trueIdx}" ${p.bdtClassroom ? 'checked' : ''} style="width:20px;height:20px;cursor:pointer;"></td>
+                    <td>
+                        <div class="btn-admin-action-group">
+                            <button type="button" onclick="saveRowUserAccessPermissions(${trueIdx})" class="btn-tbl-sm" style="background:#0284c7;">💾 Save</button>
+                            <button type="button" onclick="grantFullNonAdminAccess(${trueIdx})" class="btn-tbl-sm" style="background:#059669;">✅ Allow All</button>
+                            <button type="button" onclick="revokeAllUserAccess(${trueIdx})" class="btn-tbl-sm" style="background:#dc2626;">⛔ Revoke</button>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        async function saveRowUserAccessPermissions(trueIndex) {
+            if (!isAdminLoggedIn) return;
+            const records = await fetchCloudRecords();
+            if (!records[trueIndex]) return;
+            const loginOk = Boolean(document.getElementById(`ac_login_${trueIndex}`)?.checked);
+            const perms = {
+                videoLectures: Boolean(document.getElementById(`ac_vid_${trueIndex}`)?.checked),
+                usVideo: Boolean(document.getElementById(`ac_us_${trueIndex}`)?.checked),
+                banglaVideo: Boolean(document.getElementById(`ac_bn_${trueIndex}`)?.checked),
+                docsDownload: Boolean(document.getElementById(`ac_dl_${trueIndex}`)?.checked),
+                dashboard: Boolean(document.getElementById(`ac_dash_${trueIndex}`)?.checked),
+                bdtClassroom: Boolean(document.getElementById(`ac_bdt_${trueIndex}`)?.checked)
+            };
+            records[trueIndex].status = loginOk ? 'VERIFIED' : 'PENDING';
+            records[trueIndex].accessPermissions = perms;
+            records[trueIndex].isAdminSession = false;
+            if (loginOk && (!Array.isArray(records[trueIndex].assignedCourses) || records[trueIndex].assignedCourses.length === 0)) {
+                records[trueIndex].assignedCourses = ['ALL_APPROVED_PANEL'];
+            }
+            records[trueIndex].updatedAt = new Date().toLocaleString();
+            await syncToCloud(records);
+            await loadAdminAccessControlTab();
+            alert(`✅ ${getDisplayName(records[trueIndex])}-এর Access Control পারমিশন সেভ হয়েছে!`);
+        }
+
+        async function grantFullNonAdminAccess(trueIndex) {
+            if (!isAdminLoggedIn) return;
+            const records = await fetchCloudRecords();
+            if (!records[trueIndex]) return;
+            records[trueIndex].status = 'VERIFIED';
+            records[trueIndex].isAdminSession = false;
+            records[trueIndex].accessPermissions = {
+                videoLectures: true, usVideo: true, banglaVideo: true, docsDownload: true, dashboard: true, bdtClassroom: true
+            };
+            records[trueIndex].assignedCourses = ['ALL_APPROVED_PANEL', ...OFFICIAL_COURSES.map(c => c.id)];
+            records[trueIndex].updatedAt = new Date().toLocaleString();
+            await syncToCloud(records);
+            await loadAdminAccessControlTab();
+            alert(`✅ ${getDisplayName(records[trueIndex])}-কে Admin বাদে সব সেকশনের পারমিশন দেওয়া হয়েছে!`);
+        }
+
+        async function revokeAllUserAccess(trueIndex) {
+            if (!isAdminLoggedIn) return;
+            const records = await fetchCloudRecords();
+            if (!records[trueIndex]) return;
+            records[trueIndex].status = 'PENDING';
+            records[trueIndex].isAdminSession = false;
+            records[trueIndex].accessPermissions = {
+                videoLectures: false, usVideo: false, banglaVideo: false, docsDownload: false, dashboard: false, bdtClassroom: false
+            };
+            records[trueIndex].assignedCourses = [];
+            records[trueIndex].updatedAt = new Date().toLocaleString();
+            await syncToCloud(records);
+            await loadAdminAccessControlTab();
+            alert(`⛔ ${getDisplayName(records[trueIndex])}-এর সব পারমিশন বাতিল (Revoke) করা হয়েছে।`);
         }
 
         // Auto-unlock Admin Panel when Admin Free Access is already active

@@ -4313,6 +4313,7 @@
             if (!user) return isAdminFreeAccess();
             if (user.isAdminSession || isAdminFreeAccess()) return true;
             if (user.status !== 'VERIFIED') return false;
+            if (user.accessPermissions && user.accessPermissions.videoLectures === false) return false;
             const assignedIds = getActiveUserAssignedCourseIds(user);
             if (assignedIds.length === 0) return false;
             if (lecture.courseId && lecture.courseId !== 'ALL') {
@@ -4881,6 +4882,11 @@
         let pendingStampPhotoDataUrl = null;
 
         async function openUserDashboard(initialTab = 'profile') {
+            const curActive = getActiveUser();
+            if (curActive && !curActive.isAdminSession && !isAdminFreeAccess() && curActive.accessPermissions && curActive.accessPermissions.dashboard === false) {
+                alert('⛔ ড্যাশবোর্ডে প্রবেশের জন্য অ্যাডমিন আপনার পারমিশন বন্ধ রেখেছেন! যোগাযোগ করুন: +8801758871568');
+                return;
+            }
             if (initialTab === 'mycourses' || initialTab === 'classschedule' || initialTab === 'exampanel') {
                 if (!getActiveUser() && !isAdminFreeAccess()) {
                     openEmailMobileLoginModal();
@@ -5038,8 +5044,9 @@
 
         function isApprovedUserForDownloads(user, item) {
             if (!user) return false;
-            const verified = Boolean(user.status === 'VERIFIED' || user.isAdminSession || isAdminFreeAccess());
-            if (!verified) return false;
+            if (user.isAdminSession || isAdminFreeAccess()) return true;
+            if (user.status !== 'VERIFIED') return false;
+            if (user.accessPermissions && user.accessPermissions.docsDownload === false) return false;
             if (!item) return true;
             const assignedIds = getActiveUserAssignedCourseIds(user);
             return assignedIds.includes(item.courseId);

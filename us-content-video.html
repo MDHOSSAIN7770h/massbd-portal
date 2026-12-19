@@ -397,13 +397,16 @@
                     const matched = students.find(s => normalizeEmailValue(s.email) === normalizeEmailValue(active.email) && normalizePhoneValue(s.phone) === normalizePhoneValue(active.phone));
                     const cur = matched || active;
                     if (matched) localStorage.setItem(ACTIVE_USER_KEY, JSON.stringify(matched));
-                    unlocked = cur.status === 'VERIFIED';
+                    unlocked = cur.status === 'VERIFIED' && (!cur.accessPermissions || cur.accessPermissions.usVideo !== false);
                     if (!unlocked) {
-                        badge.innerText = `⏳ ${cur.name || cur.email} (Pending Approval)`;
+                        const blockedByPerm = cur.status === 'VERIFIED' && cur.accessPermissions && cur.accessPermissions.usVideo === false;
+                        badge.innerText = blockedByPerm ? `⛔ ${cur.name || cur.email} (US Video Access Blocked)` : `⏳ ${cur.name || cur.email} (Pending Approval)`;
                         authBox.style.display = 'block';
                         const notice = document.getElementById('vpNotice');
                         notice.style.display = 'block';
-                        notice.innerText = '⏳ আপনার অ্যাকাউন্ট এখনও অ্যাডমিন অনুমোদন (Approval) দেননি। কল করুন: +8801758871568।';
+                        notice.innerText = blockedByPerm
+                            ? '⛔ অ্যাডমিন আপনার US Content Writing Job Video পেজের পারমিশন বন্ধ রেখেছেন। কল করুন: +8801758871568।'
+                            : '⏳ আপনার অ্যাকাউন্ট এখনও অ্যাডমিন অনুমোদন (Approval) দেননি। কল করুন: +8801758871568।';
                         return;
                     }
                 }
